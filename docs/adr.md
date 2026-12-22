@@ -2,9 +2,10 @@
 
 | | |
 |---|---|
-| Versi | v1.1 — 2026-12-22 (v1: 2026-12-22) |
-| Penulis | karta (kartu kanban `t_33571316`) |
+| Versi | v1.2 — 2026-12-22 (v1.1: 2026-12-22; v1: 2026-12-22) |
+| Penulis | karta (kartu kanban `t_33571316`; amandemen v1.2 `t_20d9b960`) |
 | Status | Diterima (semua ADR di bawah), kecuali yang ditandai |
+| Revisi v1.2 | Animasi jadi fitur (keputusan Sir 2026-12-22, desain mewah dengan beragam animasi): **ADR-07** (animasi tanpa library — JS vanilla) dan **ADR-08** (tetap statis tanpa framework meski beranimasi) ditambahkan. ADR-01 opsi 1, keputusan, dan alasan diperbarui: JS bukan lagi "minimal" saja, tapi mesin animasi progressive enhancement. Angka CV dan keputusan visual tidak disentuh. |
 | Revisi v1.1 | Nilai IP publik rumah dihapus dari dokumen publik (repo ini publik; IP juga dinamis — dua pengukuran ±7 menit terpisah menghasilkan nilai berbeda). Jumlah repo dikoreksi: `gh repo list LIinz27 --limit 100` → **14 publik** (13 non-fork + 1 fork) dan **8 privat**, total 22. |
 
 Format tiap ADR: **Konteks → Opsi → Keputusan → Alasan → Alternatif yang ditolak**. Keputusan visual (warna, tipografi, layout) sengaja tidak ada di sini; itu `design.md`.
@@ -18,17 +19,18 @@ Format tiap ADR: **Konteks → Opsi → Keputusan → Alasan → Alternatif yang
 **Konteks.** Isinya 6 halaman teks (beranda, CV, proyek × 2 bahasa), tanpa data pengguna, tanpa state, diubah beberapa kali setahun oleh satu orang. Harus tetap terbaca 6 bulan ke depan tanpa disentuh, cepat dibuka dari HP perekrut, dan bisa diaudit dengan `grep`/`curl`.
 
 **Opsi.**
-1. HTML tulisan tangan + satu file CSS, JS minimal (tutup menu di HP).
+1. HTML tulisan tangan + satu file CSS + satu file JS vanilla (mesin animasi progressive enhancement, ADR-07; tutup menu di HP).
 2. Astro / Eleventy (static site generator).
 3. React + Vite (seperti repo lama `Portofolio`).
 4. Next.js.
 
-**Keputusan.** Opsi 1: HTML statis + CSS, tanpa framework JS. File keluaran = file sumber; tidak ada build step wajib.
+**Keputusan.** Opsi 1: HTML statis + CSS + JS vanilla, tanpa framework JS. File keluaran = file sumber; tidak ada build step wajib. JS hanya lapisan: konten terbaca utuh tanpa JS (F-06, G-03, G-13).
 
 **Alasan.**
 - Paling sedikit bagian yang bisa rusak: tanpa `node_modules`, tanpa lockfile yang basi, tanpa hydration.
 - Bisa diverifikasi langsung: `curl`, `grep`, dan hitungan elemen bekerja pada file yang dikirim, bukan pada hasil build.
 - Cepat di HP perekrut secara desain (G-09 ≤ 250 KB, G-10 Lighthouse ≥ 95).
+- Animasi yang diminta Sir (v1.2) tidak mengubah keputusan ini: mesin animasi tetap satu file JS vanilla (IntersectionObserver + rAF + matchMedia), tanpa build step dan tanpa dependensi (ADR-07, ADR-08).
 - Bilingual dua halaman per bahasa (ADR-03) adalah pekerjaan menyalin teks, yang tetap bisa dijaga gerbang paritas tanpa generator.
 
 **Alternatif yang ditolak.**
@@ -171,3 +173,61 @@ Format tiap ADR: **Konteks → Opsi → Keputusan → Alasan → Alternatif yang
 - IP lokal tidak bisa diakses perekrut, cukup untuk verifikasi internal.
 
 **Alternatif yang ditolak.** Opsi 1: sia-sia karena alamatnya akan diganti; layar perekrut tidak boleh menampilkan URL acak yang mati nanti.
+
+---
+
+## ADR-07: Animasi tanpa library (JS vanilla) vs library animasi
+
+**Status:** Diterima (2026-12-22, revisi v1.2).
+
+**Konteks.** Sir menolak 3 varian desain v1 ("terlalu template") dan meminta desain mewah dengan beragam animasi (2026-12-22). `design.md` v2 §4 menetapkan matriks 14 animasi (A1–A14): hero staggered reveal, stroke-draw diagram topologi, scroll reveal, garis aturan menggambar, counter angka, parallax halus, tilt kartu proyek, underline tautan, marquee pita stack, progress bar baca, spotlight kursor, jam WITA, segel berputar, drift glow. Varian P4 (pilihan Sir) memakai 13 di antaranya (A1–A12 + A14). Batas yang tetap berlaku: nol request ke domain luar saat muat (F-08, G-02), konten terbaca tanpa JS (F-06, G-03, G-13), `prefers-reduced-motion` wajib (G-14), berat beranda dijaga (G-09; baseline mockup P4 = 132.071 B).
+
+**Opsi.**
+1. CSS + JS vanilla, satu file: `IntersectionObserver` + `requestAnimationFrame` + `matchMedia('(prefers-reduced-motion: reduce)')` — seperti `ENGINE_JS` di mockup v2.
+2. Library animasi (GSAP, AOS, Lottie), di-vendor atau lewat CDN.
+3. Video hero autoplay (MP4/WebM) untuk gerak utama.
+
+**Keputusan.** Opsi 1: mesin animasi = satu file `assets/js/site.js` vanilla, tanpa library pihak ketiga.
+
+**Alasan.**
+- Semua animasi di matriks §4 bisa ditulis dengan primitif bawaan browser: transisi/animasi CSS + `IntersectionObserver` (trigger saat masuk viewport) + `rAF` (counter, parallax, progress bar, spotlight) + `matchMedia` (reduced-motion). Tidak ada yang butuh timeline kompleks atau fisika.
+- G-02 (nol request pihak ketiga) tetap terjaga tanpa perlu mem-vendor library — vendoring menambah file yang ikut dihitung G-09 dan harus dirawat.
+- Satu tempat mematikan gerak: blok `@media (prefers-reduced-motion: reduce)` di CSS + guard `matchMedia` di JS → G-14 bisa diuji dengan satu skrip.
+- Tidak ada lockfile/versi library yang basi di proyek satu orang yang jarang disentuh — alasan yang sama dengan ADR-01.
+
+**Alternatif yang ditolak.**
+- **GSAP:** timeline dan plugin jauh di luar kebutuhan; CDN melanggar G-02, vendoring menambah file + lisensi yang harus dicek.
+- **AOS:** animasinya satu pola fade/slide; matriks butuh stroke-draw, counter, tilt, marquee yang tetap harus ditulis sendiri, sementara CSS-nya juga harus di-vendor.
+- **Lottie:** butuh file JSON + player untuk animasi vektor yang sudah bisa dikerjakan SVG + CSS (`stroke-dashoffset`); dua artefak tambahan tanpa manfaat.
+- **Video hero autoplay:** rekaman mockup 720p 16–17 dtk = 1,29–1,40 MB per file (`design.md` v2 §6.4) — melipatgandakan G-09, teks di dalamnya tidak terbaca mesin pencari, dan reduced-motion tidak bisa dipenuhi tanpa kontrol tambahan. Tetap non-goal (spec §3).
+
+**Konsekuensi.** Mesin animasi ikut diuji: G-13 (tanpa JS) dan G-14 (reduced-motion). Animasi baru wajib masuk matriks `design.md` §4 dan lulus G-13/G-14 sebelum di-commit. Batasnya jelas: bila nanti ada animasi yang benar-benar butuh timeline berurutan kompleks lintas elemen, ADR ini ditinjau ulang lebih dulu — bukan langsung pasang library.
+
+---
+
+## ADR-08: Tetap statis tanpa framework meski beranimasi
+
+**Status:** Diterima (2026-12-22, revisi v1.2).
+
+**Konteks.** Animasi biasanya jadi alasan memakai framework (React + Framer Motion, Vue, atau Astro + islands) agar state animasi terkelola. Situs ini tetap 6 halaman teks (ADR-01, ADR-03) dengan keputusan visual P4 · Charcoal Ivory (`design.md` v2) dan 13 animasi (ADR-07). Pertanyaannya: apakah animasi mengubah keputusan "statis tanpa framework"?
+
+**Opsi.**
+1. Tetap statis: HTML + CSS + satu file JS vanilla (tanpa framework, tanpa build step wajib).
+2. React + Vite (+ Framer Motion), seperti repo lama `Portofolio`.
+3. Astro (SSG) + island animasi.
+4. Tetap statis, tapi tambah build step (esbuild) untuk mem-bundle `site.js`.
+
+**Keputusan.** Opsi 1: tetap statis, tanpa framework dan tanpa build step. Satu-satunya tambahan dari v1.1: file `assets/js/site.js` (ADR-07).
+
+**Alasan.**
+- Animasi di matriks §4 tidak punya state data: pemicunya posisi scroll, pointer, atau waktu — semuanya DOM-local. Tidak ada alasan menambah model komponen + hydration untuk itu.
+- Keluaran tetap sama dengan sumber → bisa diaudit `grep`/`curl` pada file yang dikirim (alasan ADR-01 tetap berlaku).
+- Kegagalan JS terbatas: tanpa JS halaman tetap utuh (F-06, G-03, G-13). Pada situs ber-framework, hydration yang gagal bisa membuat isi ikut kosong.
+- Nol dependensi build → tidak ada `node_modules`, lockfile, atau pipeline yang basi.
+
+**Alternatif yang ditolak.**
+- **React + Vite:** halaman tanpa state; animasi DOM-local tidak butuh Framer Motion. Bukti penolakan sama dengan ADR-01 (repo lama `Portofolio` berbasis Create React App berhenti dirawat sejak 2025-06-27).
+- **Astro + island:** toolchain + dependensi untuk menghemat penulisan HTML; pemicu tinjau ulang tetap backlog spec §6 (drift bahasa 2× di audit), bukan animasi.
+- **Build step (esbuild) untuk `site.js`:** satu file JS tanpa dependensi tidak perlu bundler; menambah langkah build berarti file sumber ≠ file yang dikirim.
+
+**Konsekuensi.** `site.js` sekarang bagian dari kode yang dirawat: wajib lolos G-13/G-14 dan tidak boleh menambah request luar (G-02). Batas ukuran tetap G-09. Bila pemicu backlog "generator konten" atau "drift bahasa 2×" terpenuhi, ADR ini dan ADR-01 ditinjau ulang bersama — bukan otomatis pindah framework.
