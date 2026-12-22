@@ -48,6 +48,24 @@ Catatan P4: dasar P2 (arang, mono untuk label, diagram topologi, spotlight kurso
 
 Ketiganya (V1 Topologi hijau sinyal `#5FE0A8`, V2 Log Lapangan amber `#FFB454`, V3 Papan Sistem biru `#6CC7FF`) ditolak Sir 2026-12-22: *"gak ada semua jelek terlalu template"*. File HTML + screenshot tetap di repo sebagai riwayat review; token & angka v1 tidak dipakai lagi (tersimpan di riwayat git dokumen ini).
 
+### 1.3 P5 · Dua mode (terang P1 / gelap P4) — **pilihan Sir**
+
+Keputusan Sir 2026-12-22 setelah melihat rekaman scroll P1: jangan pilih salah satu varian, **jadikan dua mode dari satu desain**. Struktur, grid, tipografi, dan 13 animasi diambil dari P4; mode terang memakai palet P1 Editorial Ivory, mode gelap memakai palet P4 Charcoal Ivory. Satu halaman, satu tombol ganti mode.
+
+| | P5 · mode terang (= P1 Editorial Ivory) | P5 · mode gelap (= P4 Charcoal Ivory) |
+|---|---|---|
+| Rasa | editorial cetak di kertas gading, hangat | arang hangat, serif gading, aksen champagne |
+| Permukaan / tinta / aksen | `#F3EFE6` / `#191612` / `#8E4F22` | `#0C0B09` / `#F3EDE1` / `#DCA96E` |
+| Sumber palet | `premium-1.html` `:root` | `premium-4.html` `:root` |
+| Font | Fraunces 600 / Inter 400 / IBM Plex Mono 400 — 3 WOFF2, sama di kedua mode | sama |
+| Toggle | tombol 44×44 px di ujung navbar, ikon matahari/bulan, `aria-pressed`, label `Mode gelap` / `Dark mode` | sama |
+| Default tanpa JS | `@media (prefers-color-scheme: dark)` → gelap; tanpa preferensi → terang | sama |
+| Dengan JS | `localStorage['premium-theme']` + skrip inline di `<head>` yang memasang `data-theme` sebelum paint (tanpa kilatan) | sama |
+| Transisi ganti mode | 180 ms pada warna/latar/border; dimatikan saat `prefers-reduced-motion: reduce` | sama |
+| Status | **dipilih Sir** | **dipilih Sir** |
+
+P5 dibangkitkan, bukan ditulis tangan: `docs/mockup/build_p5.py` membaca `premium-4.html`, mengganti nama token ke set semantik netral (`--ink`→`--fg`, `--ink-2`→`--fg-2`, `--ink-3`→`--muted`, `--line`→`--rule`, `--line-2`→`--rule-2`), menaruh dua blok palet (`:root` + `[data-theme="dark"]` + salinan gelap di `@media` untuk tanpa JS), dan meneruskan font base64 apa adanya. Jangan mengedit `premium-5.html` langsung — ubah generator lalu jalankan `python3 build_p5.py` dari `docs/mockup/` (output identik, md5 dicek).
+
 ## 2. Token per varian (v2)
 
 Semua nilai diambil dari blok `:root` masing-masing file (`grep ':root' docs/mockup/premium-N.html`).
@@ -75,6 +93,42 @@ Aturan pakai:
 - Font ter-embed sebagai `data:font/woff2` (3–4 file per varian, lisensi OFL disalin di `fonts/OFL-*.txt` kerja). Tanpa Google Fonts/CDN.
 - `overflow-x: clip` di `html`+`body`; `:focus-visible{outline:2px solid var(--accent);outline-offset:3px}`; grain overlay `body::before` (SVG feTurbulence data URI, opacity ≤ .05).
 - Spacing hanya dari skala 4px (sloplint gate 24b).
+
+### 2.1 Token P5 — satu set semantik, dua palet
+
+Satu struktur token; hanya nilainya yang berganti. Blok `:root` = terang (P1), `[data-theme="dark"]` = gelap (P4), dan salinan gelap yang sama di `@media (prefers-color-scheme: dark)` untuk `:root:not([data-theme])` (dipakai hanya saat JS mati — CSS tidak bisa memakai ulang deklarasi selector lain).
+
+| Token | P5 terang (P1) | P5 gelap (P4) | Dipakai untuk |
+|---|---|---|---|
+| `--bg` | `#F3EFE6` | `#0C0B09` | latar halaman |
+| `--bg-2` | `#ECE6D9` | `#12110E` | pita metrik, panel samping |
+| `--surface` | `#E7E0D1` | `#16140F` | kartu, plate diagram |
+| `--fg` | `#191612` | `#F3EDE1` | headline, teks utama |
+| `--fg-2` | `#3F3A31` | `#C5BCA9` | body, paragraf |
+| `--muted` | `#5B5447` | `#A79E8D` | label, kicker, caption |
+| `--rule` | `rgba(25,22,18,.16)` | `rgba(243,237,225,.10)` | garis dekoratif (pemisah seksi) |
+| `--rule-2` | `rgba(25,22,18,.34)` | `rgba(243,237,225,.24)` | garis dekoratif yang lebih tegas |
+| `--stroke` | `#6B6355` | `#8C8371` | **garis informasional**: stroke node `.topo`, underline tautan, border kontrol — wajib ≥3:1 |
+| `--accent` | `#8E4F22` | `#DCA96E` | aksen (satu per layar) |
+| `--accent-strong` | `#723C16` | `#EBC38D` | hover tombol/tautan |
+| `--accent-ink` | `#F8F3E9` | `#1B1206` | teks di atas `--accent` |
+| `--glow` | `rgba(190,124,64,.26)` | `rgba(220,169,110,.12)` | spotlight kursor (A11) |
+| `--glow-2` | `rgba(214,190,140,.38)` | `rgba(220,169,110,.05)` | drift glow latar (A14) |
+| `--grain-op` | `.05` | `.045` | overlay grain `body::before` |
+| `--ease` | `cubic-bezier(.16,1,.3,1)` | sama | semua animasi |
+
+Yang tidak berganti saat mode diganti: `--font-display` (Fraunces 600), `--font-sans` (Inter 400), `--font-mono` (IBM Plex Mono 400), skala `--fs-1…--fs-6`, `--lh-*`, `--wrap:1200px`, `--gap-col:clamp(28px,5vw,72px)`, `--ease`, `--radius-1`, dan seluruh grid/breakpoint. **Tipografi sama di dua mode; hanya warna yang berganti.**
+
+`--stroke` adalah token baru P5. Alasan: `--rule`/`--rule-2` adalah garis dekoratif (boleh <3:1), sedangkan stroke node diagram dan border kontrol adalah informasi — diukur gagal 3:1 kalau memakai `--rule-2`. Nilai dipilih dari hitungan WCAG: terang `#6B6355` (4.51:1 di `--surface`, lebih tinggi di `--bg`), gelap `#8C8371` (4.91:1 di `--surface`). Swap-nya terarah: hanya `.topo rect,.topo circle` stroke, `border-bottom` tautan, dan border kontrol yang memakai `--stroke`; garis dekoratif tetap `--rule`.
+
+Cara komponen & animasi menyesuaikan token (tanpa aturan khusus per mode):
+
+- Semua warna di CSS memakai `var(--…)`; tidak ada hex mode-specific di komponen. Ganti mode = ganti nilai token di `<html data-theme>`.
+- A1–A9, A10 (progress bar), A11 (spotlight `--glow`), A12 (jam), A14 (drift `--glow-2` + grain `--grain-op`) jalan identik di dua mode — tidak ada animasi yang dimatikan atau diganti per mode.
+- Grain overlay memakai `--grain` (SVG feTurbulence data URI, sama di dua mode) dengan opacity `--grain-op`.
+- Diagram `.topo`: stroke node `--stroke`, isi `--surface`, label `--fg-2`/`--muted`, aksen node `--accent` — jadi terbaca di dua latar tanpa duplikat SVG.
+- Toggle: `<button data-theme-btn>` di navbar (44×44 px, ikon matahari/bulan SVG inline, `aria-pressed`, `aria-label` dwibahasa). Skrip inline di `<head>` membaca `localStorage['premium-theme']` lalu memasang `data-theme` **sebelum paint**; blok `@media (prefers-reduced-motion: reduce)` mematikan transisi 180 ms.
+- Bilingual ID/EN tetap: label toggle `Mode gelap` / `Dark mode`, `aria-label` ikut berganti saat bahasa ditukar.
 
 ## 3. Komponen inti (v2)
 
@@ -113,7 +167,7 @@ Engine: `ENGINE_JS` (vanilla, tanpa library) — `IntersectionObserver` (`thresh
 | A13 | Segel monogram berputar 360° | CSS animation | 64 s loop | linear | animasi mati | P3 |
 | A14 | Drift glow/aurora latar (radial, translate 2–3% + scale 1.05) | CSS animation alternate | 38–44 s | ease-in-out | animasi mati | P2 P3 P4 |
 
-Total per varian: P1 = A1–A9 (9), P2 = A1–A12 + A14 (13), P3 = A1–A10, A12–A14 (13), P4 = A1–A12 + A14 (13) — semuanya ≥ 6.
+Total per varian: P1 = A1–A9 (9), P2 = A1–A12 + A14 (13), P3 = A1–A10, A12–A14 (13), P4 = A1–A12 + A14 (13) — semuanya ≥ 6. **P5 = 13 animasi yang sama dengan P4 (A1–A12 + A14) dan jalan di dua mode**; tidak ada animasi yang dimatikan atau diganti per mode, hanya warna token yang berganti.
 
 Catatan kejujuran: `data-clock` memperbarui teks jam WITA pakai `toLocaleTimeString('id-ID',{timeZone:'Asia/Makassar'})`; tanpa JS tetap terbaca "WITA" (teks statis dari server). Semua `transition`/`animation` juga dimatikan lewat blok `@media (prefers-reduced-motion: reduce)` di CSS, bukan hanya di JS.
 
@@ -151,6 +205,37 @@ Alat: `node audit.js premium-N.html` (puppeteer-core + chrome-nosandbox), `slopl
 
 WARN sloplint ketiga varian = gate floor 58 (jumlah kata halaman >450 karena isi CV dua bahasa dalam satu DOM; paragraf hero 14 kata). Tidak ditutup tanpa memotong isi CV; di situs final (satu bahasa per halaman) diukur ulang. REFLEX P3 (2): label mono pada `.hero-kicker`/`.idx` — disengaja sebagai suara teknis Swiss; bukan FAIL.
 
+### 6.1b Gerbang P5 (dua mode) — kartu `t_b71c62f8`
+
+Diukur dengan `node audit.js portofolio/docs/mockup/premium-5.html evidence/audit-premium-5.json` (puppeteer-core + chrome-nosandbox, `file://`, dua kali: `prefers-color-scheme` terang dan gelap + `localStorage`), 1440×900 dan 390×844, plus `sloplint --scope page` dan `--render`. Output mentah: `evidence/audit-premium-5.json` di workspace kartu.
+
+| Gerbang | Target | P5 terang | P5 gelap |
+|---|---|---|---|
+| Request ke domain luar saat muat | 0 | 0 | 0 |
+| Overflow horizontal 360/390/768/1024/1440/1920 | 0 px | 0 / 0 / 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 / 0 / 0 |
+| Pasangan teks diukur (1440 & 390) | — | 224 / 224 | 224 / 224 |
+| Teks kontras < AA (WCAG 2.x) | 0 elemen | 0 | 0 |
+| Kontras teks terendah | ≥4.5:1 | 4.85 (`--muted` di `--surface`, label diagram) | 6.94 (`--muted` di `--surface`) |
+| Elemen grafis (stroke/fill/border) kontras <3:1 | 0 | 0 | 0 |
+| Kontras grafis terendah | ≥3:1 | 4.51 (stroke `.topo circle` di `--surface`) | 4.91 (idem) |
+| Target sentuh <44 px (1440 & 390) | 0 | 0 / 0 (22 target) | 0 / 0 (22 target) |
+| Toggle tema: ukuran & state | ≥44 px, `aria-pressed` | 44×44, `pressed=false`, label `Mode gelap` | 44×44, `pressed=true`, label `Mode gelap` |
+| Terbaca tanpa JS (tanpa `data-theme`, ikut `@media`) | 0 elemen tersembunyi | 0 (646 kata, latar `rgb(243,239,230)`) | 0 (646 kata, latar `rgb(12,11,9)`) |
+| Animasi/transisi aktif saat reduced-motion | 0 | 0 (477 elemen sampel) | 0 (478 elemen sampel) |
+| `stroke-dashoffset` saat reduced-motion | 0 | 0 | 0 |
+| Transisi ganti mode | ≤200 ms | 180 ms (`--ease`), 0 ms saat reduced-motion | 180 ms |
+| Tanpa kilatan saat muat (stored gelap, OS terang) | `data-theme` sudah gelap sebelum body ada | `themeAtBodyCreated=dark`, `bg=rgb(12,11,9)` | sama |
+| Simpanan mengalahkan preferensi OS | ya | `storedWins` → terang saat stored=light & OS gelap | ya |
+| Berat berkas (target mockup ≤400 KB) | ≤400 KB | 136.312 B | sama |
+| sloplint teks (`--scope page`) | 0 FAIL | 0 FAIL / 5 WARN | sama |
+| sloplint render (`--scope page --render`) | catat | 2 FAIL / 4 REFLEX / 5 WARN — **identik dengan P4** (warisan struktur, bukan dari mode) | sama |
+
+Catatan P5:
+- 5 WARN sloplint = 3× gate 41 `--accent-ink ~ --bg` (positif palsu berbasis nama token: pasangan tombol yang sebenarnya `--accent`/`--accent-ink` = 5.77:1 terang, 9.32:1 gelap) + 2× gate 58 (jumlah kata CV + paragraf hero 14 kata). Gate 41 bertingkat floor → tidak bisa di-waive; dicatat `known:` di stamp file.
+- 2 FAIL + 4 REFLEX tier render adalah warisan P4 apa adanya (diukur ulang pada P4: 2 FAIL / 4 REFLEX yang sama). Bukan akibat dua mode; memperbaikinya berarti mengubah struktur yang sudah dipilih Sir — diusulkan sebagai kartu terpisah bila Sir mau.
+- Dua apostrof lurus di salinan EN (`sales team's`, `project's`) diganti tipografis `’` → WARN F1 hilang.
+- `--stroke` baru (lihat §2.1): tanpa itu stroke `.topo` dan border kontrol gagal 3:1 di dua mode.
+
 ### 6.2 Uji tanpa JS
 
 Salinan tiap HTML dengan `<script>` dibuang, dimuat ulang: 0 elemen `[data-reveal]`/`.wi`/`[data-rule]` tertinggal transparan, nama "Muhammad … Asdar", email, dan daftar proyek (Kedaiin, Code-Turnitin) ada di teks. Semua konten terlihat karena aturan awal hanya berlaku di bawah `html.js`.
@@ -167,8 +252,9 @@ Salinan tiap HTML dengan `<script>` dibuang, dimuat ulang: 0 elemen `[data-revea
 | `premium-2-scroll.mp4` | 16.9 s | 1280×720 | 25 | 1.40 MB | tidak ada |
 | `premium-3-scroll.mp4` | 16.9 s | 1280×720 | 25 | 1.29 MB | tidak ada |
 | `premium-4-scroll.mp4` | 17.0 s | 1280×720 | 25 | 1.33 MB | tidak ada |
+| `premium-5-toggle.mp4` | 16.8 s | 1280×720 | 25 | 1.29 MB | tidak ada |
 
-Cara: CDP `Page.startScreencast` (JPEG q70) + scroll rAF halus 16 dtk, lalu `ffmpeg` h264 CRF 27 `yuv420p` `+faststart`. Semua ≤3 MB. Frame sampel 1/5/10/15 dtk diperiksa visual: hero → seksi tengah → proyek → kontak, tanpa frame kosong.
+Cara: CDP `Page.startScreencast` (JPEG q70) + scroll rAF halus 16 dtk, lalu `ffmpeg` h264 CRF 27 `yuv420p` `+faststart`. Semua ≤3 MB. Frame sampel 1/5/10/15 dtk diperiksa visual: hero → seksi tengah → proyek → kontak, tanpa frame kosong. Khusus `premium-5-toggle.mp4`: mulai mode terang, scroll ke ±45 %, tekan tombol toggle (navbar sticky) di tengah rekaman, lalu scroll sampai bawah dalam mode gelap — durasi scene diturunkan dari timestamp frame CDP, bukan perkiraan.
 
 ### 6.5 Screenshot
 
@@ -178,6 +264,8 @@ Cara: CDP `Page.startScreencast` (JPEG q70) + scroll rAF halus 16 dtk, lalu `ffm
 | `premium-2-1440.png` / `premium-2-390.png` | sama | 241 KB / 140 KB |
 | `premium-3-1440.png` / `premium-3-390.png` | sama | 204 KB / 121 KB |
 | `premium-4-1440.png` / `premium-4-390.png` | sama | 224 KB / 140 KB |
+| `premium-5-terang-1440.png` / `premium-5-terang-390.png` | sama | 227 KB / 127 KB |
+| `premium-5-gelap-1440.png` / `premium-5-gelap-390.png` | sama | 223 KB / 137 KB |
 
 ## 7. Isi proyek (daftar Sir, 2026-12-22 21:15)
 
@@ -196,8 +284,9 @@ Catatan: proyek 1–4 belum ada di CV tertulis (sumber: daftar Sir); proyek 5–
 
 ## 8. Serah terima ke implementer
 
-1. Acuan implementasi: **`docs/mockup/premium-4.html`** (pilihan Sir). Ambil blok `:root` dan aturannya apa adanya; jangan menulis ulang nilai hex/px.
-2. Kelas komponen stabil: `.btn.btn-primary`, `.lang button[data-lang-btn]`, `.nav a`, `.ul-link`, `.proj-row[data-tilt]`, `.proj-link`, `.stat[data-count]`, `.topo`/`.topo-m`, `.sheet`, `.marquee/.mq-track`, `.foot`.
+1. Acuan implementasi: **`docs/mockup/premium-5.html`** (pilihan Sir 2026-12-22: satu desain, dua mode — terang P1 / gelap P4). Ambil blok token (`:root` + `[data-theme="dark"]` + salinan `@media`) dan aturannya apa adanya; jangan menulis ulang nilai hex/px. P4 tetap ada sebagai rujukan mode gelap saja.
+2. Kelas komponen stabil: `.btn.btn-primary`, `.lang button[data-lang-btn]`, `.nav a`, `.ul-link`, `.proj-row[data-tilt]`, `.proj-link`, `.stat[data-count]`, `.topo`/`.topo-m`, `.sheet`, `.marquee/.mq-track`, `.foot`, `[data-theme-btn]`.
+2b. Mode: `data-theme` di `<html>`; nilai `light`/`dark`; simpan di `localStorage['premium-theme']`; tanpa JS ikut `prefers-color-scheme` lewat `@media`. Skrip kecil di `<head>` wajib jalan sebelum paint. Toggle: `<button data-theme-btn>` 44×44, `aria-pressed`, label dwibahasa (`Mode gelap`/`Dark mode`). Transisi warna 180 ms, mati saat reduced-motion. Garis informasional (stroke diagram, underline, border kontrol) pakai `--stroke`, garis dekoratif `--rule`/`--rule-2`.
 3. Di situs final (ADR-03): dua halaman per bahasa, bukan toggle JS. Pertahankan `ENGINE_JS` hanya bila tetap vanilla & progressive enhancement; hapus blok toggle bahasa, pakai `html lang="en"` + `hreflang`.
 4. Animasi hanya lapisan: jangan pernah menaruh konten dalam keadaan `opacity:0` di CSS dasar tanpa guard `html.js`. Jaga `@media (prefers-reduced-motion: reduce)` dan blok `@media (max-width:640px)` untuk `.topo-m`.
 5. Font: embed WOFF2 OFL seperti di mockup (atau self-host); jangan ganti ke Google Fonts CDN.
@@ -207,7 +296,8 @@ Catatan: proyek 1–4 belum ada di CV tertulis (sumber: daftar Sir); proyek 5–
 
 ## 9. Terbuka
 
-- Pilihan final sudah P4; P1–P3 tetap ada bila Sir ingin membandingkan detail.
+- Pilihan final Sir 2026-12-22 = **P5 dua mode** (bukan P4 saja): mode terang P1 Editorial Ivory, mode gelap P4 Charcoal Ivory. P1–P4 tetap ada sebagai riwayat review.
 - Halaman `/cv/` dan `/proyek/` belum dimockup (tunggu implementasi).
 - `docs/spec.md` non-goal "animasi berat" perlu diamandemen di kartu terpisah (bukan di sini).
 - Tahun Race Engineer belum ada di sumber — ditampilkan tanpa tahun di mockup.
+- sloplint tier render P5 masih 2 FAIL + 4 REFLEX warisan P4 (kepadatan kata per layar, hero 3 blok teks, teks 10.6 px, seksi tipis). Perlu kartu desain terpisah bila Sir mau struktur dirapatkan; bukan gerbang dua mode.
