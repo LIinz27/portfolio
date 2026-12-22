@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Origin sementara: alamat LAN VM101. Ganti ke domain tetap saat ADR-06 diputuskan. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>http://192.168.11.101/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="http://192.168.11.101/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="http://192.168.11.101/en/"/>
+  </url>
+  <url>
+    <loc>http://192.168.11.101/en/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="http://192.168.11.101/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="http://192.168.11.101/en/"/>
+  </url>
+  <url>
+    <loc>http://192.168.11.101/cv/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="http://192.168.11.101/cv/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="http://192.168.11.101/en/cv/"/>
+  </url>
+  <url>
+    <loc>http://192.168.11.101/en/cv/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="http://192.168.11.101/cv/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="http://192.168.11.101/en/cv/"/>
+  </url>
+  <url>
+    <loc>http://192.168.11.101/proyek/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="http://192.168.11.101/proyek/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="http://192.168.11.101/en/projects/"/>
+  </url>
+  <url>
+    <loc>http://192.168.11.101/en/projects/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="http://192.168.11.101/proyek/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="http://192.168.11.101/en/projects/"/>
+  </url>
+</urlset>
