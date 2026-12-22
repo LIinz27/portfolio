@@ -2,9 +2,10 @@
 
 | | |
 |---|---|
-| Versi | v1.2 — 2026-12-22 (v1.1: 2026-12-22; v1: 2026-12-22) |
-| Penulis | karta (kartu kanban `t_33571316`; amandemen v1.2 `t_20d9b960`) |
+| Versi | v1.3 — 2026-12-22 (v1.2: 2026-12-22; v1.1: 2026-12-22; v1: 2026-12-22) |
+| Penulis | karta (kartu kanban `t_33571316`; amandemen v1.2 `t_20d9b960`; amandemen v1.3 `t_985415aa`) |
 | Status | Diterima (semua ADR di bawah), kecuali yang ditandai |
+| Revisi v1.3 | Dua mode terang/gelap jadi keputusan desain final (keputusan Sir 2026-12-22: terang = P1 Editorial Ivory, gelap = P4 Charcoal Ivory). **ADR-09** ditambahkan: satu set token semantik dengan dua palet + satu toggle + skrip pra-paint, bukan dua situs/CSS terpisah. ADR-01 dan ADR-03 diberi catatan silang; ADR-07 diberi catatan P5 (13 animasi yang sama, jalan di dua mode), ADR-08 tidak berubah. Rujukan implementasi pindah dari P4 ke `mockup/premium-5.html`. **Angka CV dan arah visual tidak disentuh.** |
 | Revisi v1.2 | Animasi jadi fitur (keputusan Sir 2026-12-22, desain mewah dengan beragam animasi): **ADR-07** (animasi tanpa library — JS vanilla) dan **ADR-08** (tetap statis tanpa framework meski beranimasi) ditambahkan. ADR-01 opsi 1, keputusan, dan alasan diperbarui: JS bukan lagi "minimal" saja, tapi mesin animasi progressive enhancement. Angka CV dan keputusan visual tidak disentuh. |
 | Revisi v1.1 | Nilai IP publik rumah dihapus dari dokumen publik (repo ini publik; IP juga dinamis — dua pengukuran ±7 menit terpisah menghasilkan nilai berbeda). Jumlah repo dikoreksi: `gh repo list LIinz27 --limit 100` → **14 publik** (13 non-fork + 1 fork) dan **8 privat**, total 22. |
 
@@ -19,7 +20,7 @@ Format tiap ADR: **Konteks → Opsi → Keputusan → Alasan → Alternatif yang
 **Konteks.** Isinya 6 halaman teks (beranda, CV, proyek × 2 bahasa), tanpa data pengguna, tanpa state, diubah beberapa kali setahun oleh satu orang. Harus tetap terbaca 6 bulan ke depan tanpa disentuh, cepat dibuka dari HP perekrut, dan bisa diaudit dengan `grep`/`curl`.
 
 **Opsi.**
-1. HTML tulisan tangan + satu file CSS + satu file JS vanilla (mesin animasi progressive enhancement, ADR-07; tutup menu di HP).
+1. HTML tulisan tangan + satu file CSS (token semantik dua mode, ADR-09) + satu file JS vanilla (mesin animasi progressive enhancement, ADR-07; toggle tema, ADR-09; tutup menu di HP).
 2. Astro / Eleventy (static site generator).
 3. React + Vite (seperti repo lama `Portofolio`).
 4. Next.js.
@@ -31,6 +32,7 @@ Format tiap ADR: **Konteks → Opsi → Keputusan → Alasan → Alternatif yang
 - Bisa diverifikasi langsung: `curl`, `grep`, dan hitungan elemen bekerja pada file yang dikirim, bukan pada hasil build.
 - Cepat di HP perekrut secara desain (G-09 ≤ 250 KB, G-10 Lighthouse ≥ 95).
 - Animasi yang diminta Sir (v1.2) tidak mengubah keputusan ini: mesin animasi tetap satu file JS vanilla (IntersectionObserver + rAF + matchMedia), tanpa build step dan tanpa dependensi (ADR-07, ADR-08).
+- Mode terang/gelap (v1.3) juga tidak: palet kedua = beberapa baris nilai token di CSS yang sama, toggle + skrip pra-paint menyatu di `site.js` / `<head>` (ADR-09).
 - Bilingual dua halaman per bahasa (ADR-03) adalah pekerjaan menyalin teks, yang tetap bisa dijaga gerbang paritas tanpa generator.
 
 **Alternatif yang ditolak.**
@@ -93,7 +95,7 @@ Format tiap ADR: **Konteks → Opsi → Keputusan → Alasan → Alternatif yang
 - **Subdomain:** satu domain saja belum ada; menambah subdomain memperumit TLS dan deploy.
 - **Parameter `?lang=en`:** konten EN tetap tidak terindeks terpisah dan bergantung pada JS atau server yang membaca query.
 
-**Konsekuensi.** HTML ID dan EN duplikat. Dijaga G-01 (paritas: selisih section/tautan/kartu = 0). Kalau drift muncul 2× di audit, ditinjau ulang ke generator (backlog).
+**Konsekuensi.** HTML ID dan EN duplikat. Dijaga G-01 (paritas: selisih section/tautan/kartu = 0). Kalau drift muncul 2× di audit, ditinjau ulang ke generator (backlog). Catatan v1.3: mode terang/gelap **bukan** bahasa — itu satu toggle + `localStorage` di satu halaman (ADR-09); dua halaman per bahasa tetap berlaku.
 
 ---
 
@@ -180,7 +182,7 @@ Format tiap ADR: **Konteks → Opsi → Keputusan → Alasan → Alternatif yang
 
 **Status:** Diterima (2026-12-22, revisi v1.2).
 
-**Konteks.** Sir menolak 3 varian desain v1 ("terlalu template") dan meminta desain mewah dengan beragam animasi (2026-12-22). `design.md` v2 §4 menetapkan matriks 14 animasi (A1–A14): hero staggered reveal, stroke-draw diagram topologi, scroll reveal, garis aturan menggambar, counter angka, parallax halus, tilt kartu proyek, underline tautan, marquee pita stack, progress bar baca, spotlight kursor, jam WITA, segel berputar, drift glow. Varian P4 (pilihan Sir) memakai 13 di antaranya (A1–A12 + A14). Batas yang tetap berlaku: nol request ke domain luar saat muat (F-08, G-02), konten terbaca tanpa JS (F-06, G-03, G-13), `prefers-reduced-motion` wajib (G-14), berat beranda dijaga (G-09; baseline mockup P4 = 132.071 B).
+**Konteks.** Sir menolak 3 varian desain v1 ("terlalu template") dan meminta desain mewah dengan beragam animasi (2026-12-22). `design.md` v2 §4 menetapkan matriks 14 animasi (A1–A14): hero staggered reveal, stroke-draw diagram topologi, scroll reveal, garis aturan menggambar, counter angka, parallax halus, tilt kartu proyek, underline tautan, marquee pita stack, progress bar baca, spotlight kursor, jam WITA, segel berputar, drift glow. Varian P4 (pilihan Sir di v1.2) memakai 13 di antaranya (A1–A12 + A14); P5 (pilihan Sir di v1.3, dua mode) memakai 13 yang sama dan menjalankannya identik di dua mode. Batas yang tetap berlaku: nol request ke domain luar saat muat (F-08, G-02), konten terbaca tanpa JS (F-06, G-03, G-13), `prefers-reduced-motion` wajib (G-14), berat beranda dijaga (G-09; baseline mockup P4 = 132.071 B, P5 = 136.312 B).
 
 **Opsi.**
 1. CSS + JS vanilla, satu file: `IntersectionObserver` + `requestAnimationFrame` + `matchMedia('(prefers-reduced-motion: reduce)')` — seperti `ENGINE_JS` di mockup v2.
@@ -231,3 +233,42 @@ Format tiap ADR: **Konteks → Opsi → Keputusan → Alasan → Alternatif yang
 - **Build step (esbuild) untuk `site.js`:** satu file JS tanpa dependensi tidak perlu bundler; menambah langkah build berarti file sumber ≠ file yang dikirim.
 
 **Konsekuensi.** `site.js` sekarang bagian dari kode yang dirawat: wajib lolos G-13/G-14 dan tidak boleh menambah request luar (G-02). Batas ukuran tetap G-09. Bila pemicu backlog "generator konten" atau "drift bahasa 2×" terpenuhi, ADR ini dan ADR-01 ditinjau ulang bersama — bukan otomatis pindah framework.
+
+## ADR-09: Dua mode dengan token semantik + toggle, bukan dua situs terpisah
+
+**Status:** Diterima (2026-12-22, revisi v1.3).
+
+**Konteks.** Keputusan Sir 2026-12-22 (setelah melihat rekaman scroll P1): situs final memakai **dua mode dari satu desain** — mode terang = palet P1 Editorial Ivory (`#F3EFE6` / `#191612` / `#8E4F22`), mode gelap = palet P4 Charcoal Ivory (`#0C0B09` / `#F3EDE1` / `#DCA96E`). Struktur, grid, tipografi, dan 13 animasi diambil dari P4 (ADR-07, ADR-08). Mockup rujukan: `docs/mockup/premium-5.html` (136.312 B) + `docs/mockup/build_p5.py`; keputusan visual: `design.md` §1.3, §2.1, §6.1b. Batas yang tetap berlaku: 6 halaman statis (ADR-01, ADR-03), nol request ke domain luar (F-08, G-02), konten terbaca tanpa JS (F-06, G-03, G-13), `prefers-reduced-motion` wajib (G-14), berat beranda dijaga (G-09).
+
+**Opsi.**
+1. Satu set token semantik dengan dua palet (nilai token berganti lewat `data-theme` di `<html>`) + satu tombol toggle + skrip kecil sebelum paint; default ikut `prefers-color-scheme`.
+2. Dua situs terpisah / dua CSS terpisah (`site-light.css`, `site-dark.css`) yang dipilih lewat path, subdomain, atau halaman kedua.
+3. Hanya `@media (prefers-color-scheme)` tanpa toggle — mode ikut OS, pengguna tidak bisa memilih.
+4. Toggle dengan dua set aturan komponen per mode (`.dark .card { … }`) tanpa token semantik.
+5. Hanya satu mode (keputusan v1.2: P4 saja).
+
+**Keputusan.** Opsi 1.
+
+**Alasan.**
+- Satu sumber tata letak: struktur, grid, tipografi, dan 13 animasi tidak digandakan, jadi tidak ada dua versi yang bisa menyimpang. Yang berganti hanya nilai token warna.
+- Satu CSS untuk dua mode: tidak ada request tambahan, tidak ada flash CSS yang salah (G-02 tetap 0, G-09 tidak bertambah karena palet kedua hanya beberapa baris variabel).
+- Tanpa JS mode tetap benar: salinan blok gelap yang sama di `@media (prefers-color-scheme: dark)` untuk `:root:not([data-theme])` — tanpa itu pengguna mode gelap yang JS-nya mati akan melihat latar terang (gagal F-14 dan G-13).
+- Pilihan pengguna diingat di `localStorage` dan menang atas preferensi OS; skrip inline di `<head>` memasang `data-theme` sebelum isi dicat → tidak ada kilatan warna salah saat muat (diukur: `themeAtBodyCreated=dark`).
+- `prefers-color-scheme` sudah tersedia tanpa biaya: tidak perlu mendeteksi perangkat atau menyimpan preferensi di server.
+- Kontras terukur di dua mode tanpa ambang diturunkan: teks terendah 4.85:1 (terang) / 6.94:1 (gelap); elemen grafis terendah 4.51:1 / 4.91:1 (`--stroke` di `--surface`).
+
+**Alternatif yang ditolak.**
+- **Dua situs / dua CSS terpisah:** dua sumber kebenaran untuk satu isi; setiap perubahan tata letak harus ditulis dua kali dan bisa menyimpang. Golongan yang sama dengan alasan ADR-03 menolak kamus i18n (isi digandakan, diaudit dua kali). Untuk bahasa dua halaman tetap masuk akal karena tiap bahasa punya URL sendiri yang diindeks (`hreflang`); untuk mode, URL yang berbeda justru merugikan — tautan yang dibagikan akan membawa mode pengirim, bukan preferensi pembaca.
+- **Hanya `@media` tanpa toggle:** menghormati OS tetapi pengguna tidak bisa memilih; pembaca yang OS-nya terang tidak bisa melihat mode gelap sama sekali (dan sebaliknya). Keputusan Sir eksplisit: satu tombol toggle.
+- **Toggle tanpa token semantik (aturan per mode):** setiap komponen butuh dua deklarasi; warna baru (glow, grain, stroke) mudah terlupa di satu mode → G-15 gagal per elemen, bukan per token. Token semantik membuat pemeriksaan cukup di tingkat token + pengukuran akhir di DOM.
+- **Satu mode saja (P4):** keputusan v1.2 sudah digantikan Sir 2026-12-22.
+
+**Konsekuensi.**
+- Token semantik jadi kontrak: komponen tidak boleh memuat hex khusus mode; warna baru wajib jadi token dengan nilai di dua palet (`design.md` §2.1).
+- Dua salinan palet gelap (`[data-theme="dark"]` dan blok `@media`) harus identik; dibangkitkan dari satu sumber (`build_p5.py`) atau diuji G-15 (0 beda nilai).
+- Satu kunci `localStorage` saja (mockup: `premium-theme`), nilai `light`/`dark`, tanpa cookie, tanpa pengiriman ke server. Storage yang diblokir tidak boleh membuat halaman gagal (skrip dibungkus `try/catch`; jatuh ke `prefers-color-scheme`).
+- Toggle adalah tombol 44×44 px dengan `aria-pressed`; tanpa JS tombol disembunyikan karena tidak bisa bekerja (F-14).
+- `color-scheme` diikutkan supaya scrollbar dan kontrol bawaan browser mengikuti mode.
+- `--stroke` jadi token terpisah dari `--rule`/`--rule-2`: garis informasional (stroke diagram, underline tautan, border kontrol) wajib ≥ 3:1, garis dekoratif boleh lebih rendah. Tanpa pemisahan ini, stroke `.topo` dan border kontrol gagal 3:1 di dua mode.
+- Mode tidak menggandakan bahasa: bahasa tetap dua halaman per bahasa (ADR-03); toggle tema hanya mengganti nilai token.
+- Diuji G-15 (kontras dua mode), G-13 (tanpa JS — termasuk mode `@media`), G-14 (reduced-motion — termasuk transisi ganti mode 180 ms). Bila menambah mode ketiga (mis. kontras tinggi), ADR ini ditinjau ulang lebih dulu (non-goal spec §3).
