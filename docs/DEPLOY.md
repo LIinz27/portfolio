@@ -52,6 +52,17 @@ sudo apt-get update && sudo apt-get install -y nginx-light
 sudo install -d -o root -g root -m 755 /srv/portofolio
 ```
 
+`/etc/nginx/snippets/portofolio-headers.conf` (header keamanan + HSTS; dipakai lewat `include`):
+
+```nginx
+# HSTS sengaja max-age pendek (1 hari) dulu; naikkan ke 31536000 setelah stabil.
+add_header X-Content-Type-Options nosniff always;
+add_header Referrer-Policy strict-origin-when-cross-origin always;
+add_header X-Frame-Options SAMEORIGIN always;
+add_header Permissions-Policy "geolocation=(), microphone=(), camera=()" always;
+add_header Strict-Transport-Security "max-age=86400" always;
+```
+
 `/etc/nginx/sites-available/portofolio`:
 
 ```nginx
@@ -65,10 +76,16 @@ server {
     charset utf-8;
     server_tokens off;
 
+    # Redirect trailing-slash sebagai path relatif: tunnel meneruskan ke origin
+    # via http, jadi Location absolut akan membawa skema http ke klien https.
+    absolute_redirect off;
+
     access_log /var/log/nginx/portofolio.access.log;
     error_log  /var/log/nginx/portofolio.error.log;
 
     error_page 404 /404.html;
+
+    include /etc/nginx/snippets/portofolio-headers.conf;
 
     location / {
         try_files $uri $uri/ =404;
@@ -81,6 +98,8 @@ server {
     location ~* \.(css|js|woff2|svg|pdf|png|jpg|jpeg|webp|ico)$ {
         expires 7d;
         add_header Cache-Control "public";
+        # add_header di location menimpa warisan server: include ulang header keamanan
+        include /etc/nginx/snippets/portofolio-headers.conf;
         try_files $uri =404;
     }
 
@@ -90,15 +109,21 @@ server {
 }
 ```
 
+Catatan header: `add_header` **tidak diwariskan** ke location yang punya `add_header` sendiri (location aset), karena itu snippet di-include ulang di sana. `absolute_redirect off` membuat 301 trailing-slash mengirim `Location: /en/` (relatif) alih-alih `http://dasril.my.id/en/`. HSTS `max-age=86400` dulu (mudah dibatalkan dengan menunggu 1 hari); rencana naik ke `31536000` setelah beberapa hari stabil, dan **jangan** tambahkan `includeSubDomains` tanpa memastikan semua subdomain siap HTTPS.
+
 Aktifkan:
 
 ```bash
 sudo cp -a /etc/nginx/sites-available/default /etc/nginx/sites-available/default.bak-$(date +%F)
+sudo cp -a /etc/nginx/sites-available/portofolio /etc/nginx/sites-available/portofolio.bak-$(date +%F-%H%M)   # jika sudah ada versi lama
+sudo install -o root -g root -m 644 portofolio-headers.conf /etc/nginx/snippets/portofolio-headers.conf
 sudo install -o root -g root -m 644 portofolio.conf /etc/nginx/sites-available/portofolio
 sudo ln -sfn /etc/nginx/sites-available/portofolio /etc/nginx/sites-enabled/portofolio
 sudo rm -f /etc/nginx/sites-enabled/default
 sudo nginx -t && sudo systemctl reload nginx
 ```
+
+Setelah `reload`, tunggu worker baru sempat melayani (curl pertama bisa masih dilayani worker lama): `curl -sI http://127.0.0.1/ | grep -i strict-transport`. Verifikasi 2026-12-23: `nginx -t` OK; `/en`, `/proyek`, `/cv` → 301 `Location: /en/` dst (relatif, bukan http); header keamanan + HSTS muncul di 200 `/`, 404 kustom, dan aset PDF/CSS; ukuran halaman tetap sama dengan file origin (`/` 22169 B = `index.html`, `/en/` 22185 B).
 
 ### 2. Salin situs dari VM103 ke VM101
 
@@ -294,6 +319,11 @@ Hasil terukur 2026-12-23 (bukan asumsi):
 | `/`, `/en/`, `/proyek/`, `/en/projects/`, `/cv/`, `/en/cv/`, PDF CV | 200 semua (PDF `application/pdf`, 68819 B) |
 | `/tidak-ada` | 404 dengan `<title>Halaman tidak ditemukan — Muhammad Dasril Asdar</title>` |
 | `curl -sI --resolve dasril.my.id:443:172.67.175.127 https://dasril.my.id/` (apex) | `HTTP/2 200`, `server: cloudflare` (22571 B; `/en/` 200 22587 B lewat `104.21.31.84`). DoH apex: A `172.67.175.127`/`104.21.31.84`, AAAA `2606:4700:3035::6815:1f54`. Resolver lokal kadang NODATA untuk A — lihat Troubleshooting |
+| `curl -sI https://dasril.my.id/en` (redirect trailing-slash, sebelum fix) | `301`, `location: http://dasril.my.id/en/` — skema turun ke http (A1) |
+| `curl -sI --resolve dasril.my.id:443:104.21.31.84 https://dasril.my.id/en` (sesudah fix 2026-12-23) | `301`, `location: /en/` (relatif; sama untuk `/proyek` → `/proyek/`, `/cv` → `/cv/`) |
+| Header keamanan di 200 `/` dan 404 `/tidak-ada-xyz` (via edge) | `x-content-type-options: nosniff`, `referrer-policy: strict-origin-when-cross-origin`, `x-frame-options: SAMEORIGIN`, `permissions-policy: geolocation=(), microphone=(), camera=()`, `strict-transport-security: max-age=86400` |
+| Ukuran halaman setelah perubahan | `/` 22169 B (= `index.html`), `/en/` 22185 B, `/cv/` 12507 B, `/proyek/` 8954 B — sama dengan file di `/srv/portofolio` |
+| Aset PDF CV | origin kirim header keamanan; edge masih `cf-cache-status: HIT` (`age: 1467`) dari cache lama tanpa header — hilang sendiri setelah TTL 7 hari atau purge cache di dashboard. HSTS tetap berlaku per-host |
 
 ## Tunnel remote-managed (sudah dijalankan 2026-12-23)
 
@@ -366,6 +396,7 @@ Gejala umum:
 | Yang diubah | Cara kembali |
 |---|---|
 | Site nginx | `sudo rm /etc/nginx/sites-enabled/portofolio && sudo ln -s /etc/nginx/sites-available/default /etc/nginx/sites-enabled/default && sudo nginx -t && sudo systemctl reload nginx` |
+| Config nginx sebelum header/absolute_redirect | `sudo cp -a /etc/nginx/sites-available/portofolio.bak-2026-12-23-1818 /etc/nginx/sites-available/portofolio && sudo rm -f /etc/nginx/snippets/portofolio-headers.conf && sudo nginx -t && sudo systemctl reload nginx` (HSTS yang sudah terlanjur dikirim klien tetap aktif sampai `max-age` habis, maks 1 hari) |
 | Drop-in nginx restart | `sudo rm /etc/systemd/system/nginx.service.d/restart-always.conf && sudo systemctl daemon-reload && sudo systemctl restart nginx` |
 | nginx-light | `sudo apt-get remove --purge nginx-light nginx-common` |
 | `/srv/portofolio` | `sudo rm -rf /srv/portofolio` (isi bisa di-deploy ulang dari VM103) |
