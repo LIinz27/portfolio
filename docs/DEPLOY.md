@@ -1,7 +1,7 @@
 # DEPLOY — situs portofolio (VM101 + Cloudflare Tunnel)
 
-Status per 2026-12-23: **web server hidup di VM101 (`http://192.168.11.101/`); tunnel menunggu domain**.
-Bagian tunnel (langkah 6–8) belum bisa dijalankan sampai Sir punya domain + zone di Cloudflare.
+Status per 2026-12-23: **web server hidup di VM101; origin situs `https://dasril.my.id`; tunnel menunggu zone Cloudflare + nameserver Cloudflare disalin Sir di panel IDwebhost**.
+Domain `dasril.my.id` sudah dibeli Sir di IDwebhost (2026-12-23). Langkah tunnel (bagian "Langkah yang menunggu domain") tinggal dijalankan setelah zone Cloudflare ada.
 
 ## Arsitektur
 

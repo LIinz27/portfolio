@@ -1,35 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Origin sementara: alamat LAN VM101. Ganti ke domain tetap saat ADR-06 diputuskan. -->
+<!-- Origin final: https://dasril.my.id (domain aktif 2026-12-23). -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>http://192.168.11.101/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="http://192.168.11.101/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="http://192.168.11.101/en/"/>
+    <loc>https://dasril.my.id/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://dasril.my.id/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dasril.my.id/en/"/>
   </url>
   <url>
-    <loc>http://192.168.11.101/en/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="http://192.168.11.101/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="http://192.168.11.101/en/"/>
+    <loc>https://dasril.my.id/en/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://dasril.my.id/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dasril.my.id/en/"/>
   </url>
   <url>
-    <loc>http://192.168.11.101/cv/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="http://192.168.11.101/cv/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="http://192.168.11.101/en/cv/"/>
+    <loc>https://dasril.my.id/cv/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://dasril.my.id/cv/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dasril.my.id/en/cv/"/>
   </url>
   <url>
-    <loc>http://192.168.11.101/en/cv/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="http://192.168.11.101/cv/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="http://192.168.11.101/en/cv/"/>
+    <loc>https://dasril.my.id/en/cv/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://dasril.my.id/cv/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dasril.my.id/en/cv/"/>
   </url>
   <url>
-    <loc>http://192.168.11.101/proyek/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="http://192.168.11.101/proyek/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="http://192.168.11.101/en/projects/"/>
+    <loc>https://dasril.my.id/proyek/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://dasril.my.id/proyek/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dasril.my.id/en/projects/"/>
   </url>
   <url>
-    <loc>http://192.168.11.101/en/projects/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="http://192.168.11.101/proyek/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="http://192.168.11.101/en/projects/"/>
+    <loc>https://dasril.my.id/en/projects/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://dasril.my.id/proyek/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://dasril.my.id/en/projects/"/>
   </url>
 </urlset>
