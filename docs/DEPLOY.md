@@ -32,10 +32,10 @@ Internet ──HTTPS──> Cloudflare edge ──tunnel (outbound)──> cloud
 
 | Komponen | Detail |
 |---|---|
-| nginx | `nginx-light` 1.24.0 (apt, Ubuntu 24.04), aktif + enabled |
+| nginx | `nginx-light` 1.24.0 (apt, Ubuntu 24.04), aktif + enabled; drop-in `/etc/systemd/system/nginx.service.d/restart-always.conf` (`Restart=always`, `RestartSec=2`) agar otomatis hidup lagi bila crash |
 | Site config | `/etc/nginx/sites-available/portofolio` (symlink di `sites-enabled/`, `default` dinonaktifkan; salinan lama `default.bak-<tanggal>`) |
 | Web root | `/srv/portofolio` (root:root, dir 755, file 644) |
-| cloudflared | deb resmi Cloudflare 2026.12.2 → `/usr/bin/cloudflared` |
+| cloudflared | deb resmi Cloudflare 2026.12.2 → `/usr/bin/cloudflared`; `command -v cloudflared` = `/usr/local/bin/cloudflared` (symlink ke binary deb), sha256 `758796d8…da51c2` |
 | User sistem | `cloudflared` (nologin, pemilik `/etc/cloudflared`) |
 | Tunnel config | `/etc/cloudflared/config.yml.example` (template, belum ada `config.yml`) |
 | Unit tunnel | `/etc/systemd/system/cloudflared-portofolio.service` — **disabled**, menunggu kredensial tunnel |
@@ -154,13 +154,22 @@ cloudflared --version    # 2026.12.2 (built 2026-12-17-17:19 UTC)
 hash -r && command -v cloudflared   # harus /usr/bin/cloudflared (deb) atau /usr/local/bin/cloudflared (static)
 ```
 
-Catatan: `/usr/local/bin` bisa menang atau kalah tergantung `$PATH` — kalau dua-duanya terpasang, `command -v cloudflared` dan `cloudflared --version` yang memastikan mana yang dipakai systemd; sesuaikan path `ExecStart` di unit (deb: `/usr/bin/cloudflared`, static: `/usr/local/bin/cloudflared`).
+Catatan: di VM101 `command -v cloudflared` sekarang menunjuk `/usr/local/bin/cloudflared`, yaitu symlink ke `/usr/bin/cloudflared` (binary dari deb) — `sha256sum /usr/local/bin/cloudflared` = `758796d8…da51c2`. Unit systemd memakai path absolut `/usr/bin/cloudflared`; kalau nanti memasang binary static sungguhan di `/usr/local/bin`, pastikan `command -v` dan isi `ExecStart` menunjuk binary yang sama.
 
 Paket deb tidak membawa systemd unit; unit dibuat sendiri (`cloudflared-portofolio.service`) agar path config jelas dan tidak bentrok dengan `cloudflared.service` bawaan paket bila suatu saat muncul.
 
 ### 4. Unit systemd tunnel + config cloudflared
 
-Unit nginx tidak dibuat sendiri — `nginx-light` sudah membawa `nginx.service` (enabled, `ExecStart=/usr/sbin/nginx`), cukup `sudo systemctl enable --now nginx`.
+Unit nginx tidak dibuat sendiri — `nginx-light` sudah membawa `nginx.service` (enabled, `ExecStart=/usr/sbin/nginx`), cukup `sudo systemctl enable --now nginx`. Tambahan di VM101: drop-in `restart-always.conf` agar nginx selalu di-restart walau exit 0:
+
+```ini
+# /etc/systemd/system/nginx.service.d/restart-always.conf
+[Service]
+Restart=always
+RestartSec=2
+```
+
+(`sudo systemctl daemon-reload && sudo systemctl restart nginx` setelah menulis drop-in; `systemctl show nginx -p Restart -p RestartUSec` untuk verifikasi.)
 
 User sistem + folder config (sekali, disiapkan sebelum tunnel dibuat):
 
@@ -307,6 +316,7 @@ Gejala umum:
 | Yang diubah | Cara kembali |
 |---|---|
 | Site nginx | `sudo rm /etc/nginx/sites-enabled/portofolio && sudo ln -s /etc/nginx/sites-available/default /etc/nginx/sites-enabled/default && sudo nginx -t && sudo systemctl reload nginx` |
+| Drop-in nginx restart | `sudo rm /etc/systemd/system/nginx.service.d/restart-always.conf && sudo systemctl daemon-reload && sudo systemctl restart nginx` |
 | nginx-light | `sudo apt-get remove --purge nginx-light nginx-common` |
 | `/srv/portofolio` | `sudo rm -rf /srv/portofolio` (isi bisa di-deploy ulang dari VM103) |
 | cloudflared | `sudo systemctl disable --now cloudflared-portofolio.service; sudo rm /etc/systemd/system/cloudflared-portofolio.service; sudo dpkg -r cloudflared; sudo systemctl daemon-reload` |
