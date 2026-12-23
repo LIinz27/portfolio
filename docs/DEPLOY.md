@@ -285,7 +285,7 @@ Baris yang diharapkan di journal (2026-12-23 17:53 WITA): 4 baris `Registered tu
 ```bash
 ssh liinz@192.168.11.101 'ss -ltnp | grep ":80 "; systemctl status nginx --no-pager | head -5'
 for u in / /en/ /proyek/ /en/projects/ /cv/ /en/cv/ /assets/css/site.css \
-         /assets/js/site.js /assets/cv/cv-dasril-2026-11.pdf \
+         /assets/js/site.js /assets/cv/cv-dasril-2026-12.pdf \
          /assets/fonts/inter-400.woff2 /sitemap.xml /robots.txt /tidak-ada; do
   printf '%-40s %s\n' "$u" "$(curl -s -o /dev/null -w '%{http_code} %{content_type} %{size_download}B' http://127.0.0.1$u)"
 done
@@ -303,7 +303,7 @@ sudo journalctl -u cloudflared-portofolio --no-pager | grep "Registered tunnel c
 curl -sI https://www.dasril.my.id/ | head -3
 curl -sI --resolve dasril.my.id:443:172.67.175.127 https://dasril.my.id/ | head -3   # apex 200 via edge Cloudflare (tak bergantung resolver lokal)
 curl -s -H 'accept: application/dns-json' 'https://cloudflare-dns.com/dns-query?name=dasril.my.id&type=A'   # DoH apex: A 172.67.175.127 / 104.21.31.84
-for u in / /en/ /proyek/ /en/projects/ /cv/ /en/cv/ /assets/cv/cv-dasril-2026-11.pdf /tidak-ada; do
+for u in / /en/ /proyek/ /en/projects/ /cv/ /en/cv/ /assets/cv/cv-dasril-2026-12.pdf /tidak-ada; do
   printf '%-40s %s\n' "$u" "$(curl -s -o /dev/null -w '%{http_code} %{content_type} %{size_download}B' https://www.dasril.my.id$u)"
 done
 curl -s https://www.dasril.my.id/tidak-ada | grep -o '<title>[^<]*</title>'   # 404 kustom
