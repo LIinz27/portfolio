@@ -3,6 +3,18 @@
 Status per 2026-12-23: **web server hidup di VM101; origin situs `https://dasril.my.id`; tunnel menunggu zone Cloudflare + nameserver Cloudflare disalin Sir di panel IDwebhost**.
 Domain `dasril.my.id` sudah dibeli Sir di IDwebhost (2026-12-23). Langkah tunnel (bagian "Langkah yang menunggu domain") tinggal dijalankan setelah zone Cloudflare ada.
 
+## Prasyarat
+
+| Kebutuhan | Detail |
+|---|---|
+| Akses SSH ke VM101 | `ssh liinz@192.168.11.101`, user `liinz` punya sudo NOPASSWD; entri `~/.ssh/config` dengan `Host vm101` (lihat bagian 2) memudahkan rsync |
+| Mesin build | VM103 (`ssh dev`, `~/projects/portofolio`) — situs statis tanpa build step; yang dikirim isi repo apa adanya |
+| Paket web server | `nginx-light` (apt, Ubuntu 24.04) → `/usr/sbin/nginx`, unit bawaan `nginx.service` ke `/lib/systemd/system/nginx.service`, port `:80` |
+| Binary cloudflared | paket deb resmi Cloudflare (`cloudflared-linux-amd64.deb`, versi saat ini 2026.12.2 → `/usr/bin/cloudflared`), atau binary static `cloudflared-linux-amd64` |
+| Akun Cloudflare + zone | akun Cloudflare dengan zone `dasril.my.id` aktif (nameserver sudah diarahkan ke Cloudflare); dibutuhkan hanya untuk tunnel + DNS |
+| rsync | di VM103 (`rsync` atau GNU tar/ssh sebagai cadangan), di VM101 untuk `--rsync-path="sudo rsync"` |
+| Tidak butuh | port forward router (tunnel = outbound), cert TLS di VM101 (TLS ditangani Cloudflare edge), Node/build tool (situs statis murni) |
+
 ## Arsitektur
 
 ```
@@ -123,6 +135,8 @@ Tidak ada restart nginx yang dibutuhkan untuk update konten (file statis dibaca 
 
 ### 3. Pasang cloudflared (sudah dilakukan)
 
+Paket deb resmi (yang terpasang — Ubuntu 24.04 amd64):
+
 ```bash
 curl -fsSL -o /tmp/cloudflared-linux-amd64.deb \
   https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64.deb
@@ -130,7 +144,73 @@ sudo dpkg -i /tmp/cloudflared-linux-amd64.deb
 cloudflared --version    # 2026.12.2
 ```
 
+Alternatif binary static (tanpa dpkg, mis. distributor lain/repo tanpa apt):
+
+```bash
+curl -fsSL -o /tmp/cloudflared \
+  https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64
+sudo install -o root -g root -m 755 /tmp/cloudflared /usr/local/bin/cloudflared
+cloudflared --version    # 2026.12.2 (built 2026-12-17-17:19 UTC)
+hash -r && command -v cloudflared   # harus /usr/bin/cloudflared (deb) atau /usr/local/bin/cloudflared (static)
+```
+
+Catatan: `/usr/local/bin` bisa menang atau kalah tergantung `$PATH` — kalau dua-duanya terpasang, `command -v cloudflared` dan `cloudflared --version` yang memastikan mana yang dipakai systemd; sesuaikan path `ExecStart` di unit (deb: `/usr/bin/cloudflared`, static: `/usr/local/bin/cloudflared`).
+
 Paket deb tidak membawa systemd unit; unit dibuat sendiri (`cloudflared-portofolio.service`) agar path config jelas dan tidak bentrok dengan `cloudflared.service` bawaan paket bila suatu saat muncul.
+
+### 4. Unit systemd tunnel + config cloudflared
+
+Unit nginx tidak dibuat sendiri — `nginx-light` sudah membawa `nginx.service` (enabled, `ExecStart=/usr/sbin/nginx`), cukup `sudo systemctl enable --now nginx`.
+
+User sistem + folder config (sekali, disiapkan sebelum tunnel dibuat):
+
+```bash
+id cloudflared >/dev/null 2>&1 || sudo useradd --system --no-create-home --shell /usr/sbin/nologin cloudflared
+sudo install -d -o cloudflared -g cloudflared -m 750 /etc/cloudflared
+```
+
+`/etc/cloudflared/config.yml.example` (template, hak `cloudflared:cloudflared 640`; hanya bisa dibaca `sudo`):
+
+```yaml
+# Salin ke /etc/cloudflared/config.yml setelah tunnel dibuat (butuh domain dan akun Cloudflare).
+tunnel: <TUNNEL_UUID>
+credentials-file: /etc/cloudflared/<TUNNEL_UUID>.json
+
+ingress:
+  - hostname: <DOMAIN>
+    service: http://127.0.0.1:80
+  - service: http_status:404
+```
+
+`/etc/systemd/system/cloudflared-portofolio.service` (status sekarang: disabled, menunggu kredensial):
+
+```ini
+[Unit]
+Description=Cloudflare Tunnel untuk situs portofolio (VM101)
+Documentation=https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/
+After=network-online.target nginx.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=cloudflared
+Group=cloudflared
+ExecStart=/usr/bin/cloudflared --no-autoupdate --config /etc/cloudflared/config.yml tunnel run
+Restart=on-failure
+RestartSec=5s
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadOnlyPaths=/
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Port yang dipakai: nginx listen `:80` (semua interface, LAN pratinjau); cloudflared tidak membuka port lokal — ia membuat koneksi keluar ke Cloudflare. Tunnel mengarah ke `http://127.0.0.1:80`.
+
+Setelah memasang unit: `sudo systemctl daemon-reload && sudo systemctl enable cloudflared-portofolio.service` (baru nyala setelah `config.yml` + kredensial ada; lihat bagian menunggu domain).
 
 ## Verifikasi lokal (tanpa domain)
 
@@ -191,6 +271,36 @@ git commit -am "seo: origin sitemap/robots ke domain final"
 ```
 
 Cek tidak ada sisa alamat LAN: `grep -rn "192.168.11.101" --exclude-dir=.git --exclude-dir=docs .`
+
+## Troubleshooting
+
+```bash
+# di VM101
+systemctl status nginx --no-pager                     # web server hidup?
+ss -ltnp | grep ':80 '                                # ada yang listen di :80? (nginx)
+curl -sI http://127.0.0.1/ | head -3                   # 200 dari origin lokal?
+sudo nginx -t                                        # config nginx valid?
+sudo journalctl -u nginx -n 30 --no-pager             # error nginx
+
+systemctl status cloudflared-portofolio.service --no-pager
+sudo journalctl -u cloudflared-portofolio.service -n 50 --no-pager
+sudo cat /etc/cloudflared/config.yml                  # hostname & service http://127.0.0.1:80 benar?
+sudo ls -l /etc/cloudflared/                          # <UUID>.json ada, 640 cloudflared:cloudflared
+cloudflared tunnel list                              # tunnel terdaftar (pakai cert.pem di ~/.cloudflared)
+cloudflared tunnel info portfolio                    # koneksi aktif?
+dig +short dasril.my.id                              # harus CNAME <UUID>.cfargotunnel.com
+```
+
+Gejala umum:
+
+| Gejala | Cek |
+|---|---|
+| `curl https://dasril.my.id` 502/1033 | tunnel hidup tapi origin mati: `systemctl status nginx`, `ss -ltnp \| grep ':80 '`, `curl -I http://127.0.0.1/` |
+| cloudflared gagal start (`credentials`/`config`) | `journalctl -u cloudflared-portofolio`; pastikan `config.yml` ada dan `<UUID>.json` bisa dibaca user `cloudflared` (640, bukan 600 milik root) |
+| Service active tapi halaman 404 dari Cloudflare | ingress `hostname` di `config.yml` tidak cocok dengan DNS/URL yang diuji |
+| DNS tidak mengarah ke tunnel | `cloudflared tunnel route dns portfolio dasril.my.id`, lalu `dig +short dasril.my.id` |
+| `cloudflared login` macet | interaktif: buka URL di browser, pilih zone; butuh zone aktif di akun Cloudflare |
+| Halaman lama masih tampil | cache browser/Cloudflare: `curl -sI -H 'Cache-Control: no-cache' https://dasril.my.id`, atau purge cache di dashboard |
 
 ## Rollback
 
