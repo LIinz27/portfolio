@@ -73,7 +73,7 @@ portofolio/
 
 ## Aset CV
 
-PDF CV ada di `assets/cv/cv-dasril-2026-11.pdf` dan disajikan apa adanya — repo ini tidak membuat ulang PDF-nya. Untuk menggantinya, timpa file itu dengan nama yang sama. Kalau nama file berubah, ubah tautannya di empat file: `index.html`, `cv/index.html`, `en/index.html`, `en/cv/index.html`. Isi halaman CV HTML (`cv/index.html`, `en/cv/index.html`) harus diperbarui di commit yang sama supaya angka dan isinya tidak berbeda dari PDF (ADR-05).
+PDF CV ada di `assets/cv/cv-dasril-2026-12.pdf` dan disajikan apa adanya — repo ini tidak membuat ulang PDF-nya. Untuk menggantinya, timpa file itu dengan nama yang sama. Kalau nama file berubah, ubah tautannya di empat file: `index.html`, `cv/index.html`, `en/index.html`, `en/cv/index.html`. Isi halaman CV HTML (`cv/index.html`, `en/cv/index.html`) harus diperbarui di commit yang sama supaya angka dan isinya tidak berbeda dari PDF (ADR-05).
 
 ## Bahasa ID / EN
 
