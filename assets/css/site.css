@@ -249,7 +249,6 @@ html.theming,html.theming *,html.theming *::before,html.theming *::after{transit
 .contact-links a .k{color:var(--accent)}
 .foot{border-top:1px solid var(--rule)}
 .foot-in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:24px;font-size:.76rem;color:var(--muted)}
-.foot-in .m{font-family:var(--font-mono);font-size:.68rem}
 
 .proj-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-family:var(--font-mono);font-size:.68rem;color:var(--accent);border-bottom:1px solid transparent;transition:border-color .5s var(--ease)}
 .proj-link:hover{border-color:var(--accent)}
@@ -288,8 +287,6 @@ html.theming,html.theming *,html.theming *::before,html.theming *::after{transit
   .spot{display:none}
 }
 
-.foot a{display:inline-flex;align-items:center;min-height:44px;color:var(--fg-2);transition:color .5s var(--ease)}
-.foot a:hover{color:var(--fg)}
 .proj-points{display:grid;gap:8px;margin-bottom:16px}
 .proj-points li{position:relative;padding-left:16px;font-size:.86rem;color:var(--fg-2)}
 .proj-points li::before{content:"";position:absolute;left:0;top:.72em;width:7px;height:1px;background:var(--accent)}
