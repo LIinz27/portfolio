@@ -1,7 +1,7 @@
 # DEPLOY — situs portofolio (VM101 + Cloudflare Tunnel)
 
-Status per 2026-12-23: **web server hidup di VM101; origin situs `https://dasril.my.id`; tunnel menunggu zone Cloudflare + nameserver Cloudflare disalin Sir di panel IDwebhost**.
-Domain `dasril.my.id` sudah dibeli Sir di IDwebhost (2026-12-23). Langkah tunnel (bagian "Langkah yang menunggu domain") tinggal dijalankan setelah zone Cloudflare ada.
+Status per 2026-12-23: **web server nginx hidup di VM101 + tunnel `cloudflared-portofolio` enabled+active (tunnel remote-managed via token); `https://www.dasril.my.id/` 200 lewat tunnel**.
+Domain `dasril.my.id` aktif di Cloudflare (NS `ali`/`toby.ns.cloudflare.com`). Tunnel diatur remote dari dashboard Cloudflare (ingress di sisi Cloudflare, **tanpa `config.yml`**; token di `/etc/cloudflared/tunnel.env`). Sisa terbuka: apex `dasril.my.id` (tanpa `www`) belum menjawab A record di NS authoritative Cloudflare — lihat Troubleshooting.
 
 ## Prasyarat
 
@@ -37,8 +37,11 @@ Internet ──HTTPS──> Cloudflare edge ──tunnel (outbound)──> cloud
 | Web root | `/srv/portofolio` (root:root, dir 755, file 644) |
 | cloudflared | deb resmi Cloudflare 2026.12.2 → `/usr/bin/cloudflared`; `command -v cloudflared` = `/usr/local/bin/cloudflared` (symlink ke binary deb), sha256 `758796d8…da51c2` |
 | User sistem | `cloudflared` (nologin, pemilik `/etc/cloudflared`) |
-| Tunnel config | `/etc/cloudflared/config.yml.example` (template, belum ada `config.yml`) |
-| Unit tunnel | `/etc/systemd/system/cloudflared-portofolio.service` — **disabled**, menunggu kredensial tunnel |
+| Tunnel | `portofolio`, UUID `1d176e3e-928e-4b5a-aad1-395896ff6150` (akun Cloudflare `74947a08fb6718d9beb3b8f13b2eca1f`), remote-managed |
+| Kredensial tunnel | `/etc/cloudflared/tunnel.env` (`root:root 600`) berisi `TUNNEL_TOKEN=<token>`; **jangan di-commit/di-echo**. Tanpa `cert.pem`/`<UUID>.json` |
+| Ingress (remote, di dashboard Cloudflare) | `dasril.my.id -> http://localhost:80`, `www.dasril.my.id -> http://localhost:80`, fallback `http_status:404` |
+| Config lokal | `/etc/cloudflared/config.yml.example` (template) dan `config.yml.unused` (placeholder lama, tidak dipakai unit) |
+| Unit tunnel | `/etc/systemd/system/cloudflared-portofolio.service` — **enabled + active**, `EnvironmentFile=/etc/cloudflared/tunnel.env`, `ExecStart=/usr/bin/cloudflared --no-autoupdate tunnel run` (`Restart=always`, `RestartSec=5s`) |
 
 ### 1. Pasang nginx + web root (reproduksi)
 
@@ -178,10 +181,12 @@ id cloudflared >/dev/null 2>&1 || sudo useradd --system --no-create-home --shell
 sudo install -d -o cloudflared -g cloudflared -m 750 /etc/cloudflared
 ```
 
-`/etc/cloudflared/config.yml.example` (template, hak `cloudflared:cloudflared 640`; hanya bisa dibaca `sudo`):
+Tunnel ini **remote-managed**: dibuat lewat dashboard Cloudflare (Zero Trust → Networks → Tunnels), ingress diatur di sisi Cloudflare, dan konektor cukup dijalankan dengan token. Karena itu tidak ada `config.yml` dan tidak ada `cert.pem`/`<UUID>.json`.
+
+`/etc/cloudflared/config.yml.example` (template lama, `cloudflared:cloudflared 640`) hanya dokumentasi; `config.yml` placeholder hasil percobaan awal di-rename ke `config.yml.unused` dan **tidak dirujuk unit**:
 
 ```yaml
-# Salin ke /etc/cloudflared/config.yml setelah tunnel dibuat (butuh domain dan akun Cloudflare).
+# TIDAK DIPAKAI — tunnel remote-managed (token). Disimpan hanya sebagai referensi bentuk ingress lokal.
 tunnel: <TUNNEL_UUID>
 credentials-file: /etc/cloudflared/<TUNNEL_UUID>.json
 
@@ -191,7 +196,13 @@ ingress:
   - service: http_status:404
 ```
 
-`/etc/systemd/system/cloudflared-portofolio.service` (status sekarang: disabled, menunggu kredensial):
+`/etc/cloudflared/tunnel.env` (`root:root 600`, dibaca systemd sebagai root lewat `EnvironmentFile`; user `cloudflared` tidak perlu akses file ini):
+
+```ini
+TUNNEL_TOKEN=<token dari dashboard Cloudflare: Zero Trust → Networks → Tunnels → portofolio → Configure → Install connector>
+```
+
+`/etc/systemd/system/cloudflared-portofolio.service` (status sekarang: **enabled + active**):
 
 ```ini
 [Unit]
@@ -204,8 +215,9 @@ Wants=network-online.target
 Type=simple
 User=cloudflared
 Group=cloudflared
-ExecStart=/usr/bin/cloudflared --no-autoupdate --config /etc/cloudflared/config.yml tunnel run
-Restart=on-failure
+EnvironmentFile=/etc/cloudflared/tunnel.env
+ExecStart=/usr/bin/cloudflared --no-autoupdate tunnel run
+Restart=always
 RestartSec=5s
 NoNewPrivileges=yes
 PrivateTmp=yes
@@ -217,9 +229,16 @@ ReadOnlyPaths=/
 WantedBy=multi-user.target
 ```
 
-Port yang dipakai: nginx listen `:80` (semua interface, LAN pratinjau); cloudflared tidak membuka port lokal — ia membuat koneksi keluar ke Cloudflare. Tunnel mengarah ke `http://127.0.0.1:80`.
+Port yang dipakai: nginx listen `:80` (semua interface, LAN pratinjau); cloudflared tidak membuka port listen publik (hanya koneksi keluar ke Cloudflare) kecuali metrics `127.0.0.1:20241`. Tidak ada listener `:443` di VM101 — TLS ditangani edge Cloudflare.
 
-Setelah memasang unit: `sudo systemctl daemon-reload && sudo systemctl enable cloudflared-portofolio.service` (baru nyala setelah `config.yml` + kredensial ada; lihat bagian menunggu domain).
+Pasang/aktifkan:
+
+```bash
+sudo install -m 600 -o root -g root /tmp/tunnel-token.env /etc/cloudflared/tunnel.env   # isi: TUNNEL_TOKEN=...
+sudo systemctl daemon-reload
+sudo systemctl enable --now cloudflared-portofolio.service
+sudo journalctl -u cloudflared-portofolio.service -n 50 --no-pager | grep "Registered tunnel connection"
+```
 
 ## Verifikasi lokal (tanpa domain)
 
@@ -235,37 +254,27 @@ curl -s http://127.0.0.1/tidak-ada | grep -o '<title>.*</title>'   # harus halam
 
 Hasil terakhir: semua halaman 200 (/, /en/, /proyek/, /en/projects/, /cv/, /en/cv/), aset 200, path ngawur 404 dengan halaman `404.html` kustom (2041 B).
 
-## Langkah yang menunggu domain (belum dijalankan)
+## Tunnel remote-managed (sudah dijalankan 2026-12-23)
 
-Prasyarat: Sir sudah punya domain dan domain itu aktif (zone) di akun Cloudflare. Jangan jalankan `cloudflared login` sebelum ini ada — login butuh browser dan zone.
+Tunnel `portofolio` (`1d176e3e-928e-4b5a-aad1-395896ff6150`) dibuat lewat dashboard Cloudflare; DNS `dasril.my.id` + `www` → `<UUID>.cfargotunnel.com` (proxied). Konektor di VM101 memakai token, bukan `cloudflared login`:
 
 ```bash
-ssh liinz@192.168.11.101
+# 1) token dari dashboard (Zero Trust → Networks → Tunnels → portofolio → Configure)
+#    simpan ke /etc/cloudflared/tunnel.env (root:root 600) berisi TUNNEL_TOKEN=...
+sudo install -m 600 -o root -g root /tmp/tunnel-token.env /etc/cloudflared/tunnel.env
+rm -f /tmp/tunnel-token.env
 
-# 1) login sekali (interaktif, buka URL di browser, pilih zone domain)
-cloudflared tunnel login                     # menulis ~/.cloudflared/cert.pem milik liinz
+# 2) unit systemd seperti bagian 4 (EnvironmentFile + `tunnel run`, tanpa --config)
 
-# 2) buat tunnel bernama, mis. portfolio
-cloudflared tunnel create portfolio          # menghasilkan <UUID>.json + mencetak UUID
-sudo install -o cloudflared -g cloudflared -m 640 ~/.cloudflared/<UUID>.json /etc/cloudflared/<UUID>.json
-
-# 3) tulis config nyata dari template
-sudo cp /etc/cloudflared/config.yml.example /etc/cloudflared/config.yml
-sudo sed -i 's#<TUNNEL_UUID>#<UUID>#g; s#<DOMAIN>#<domain-atau-subdomain>#g' /etc/cloudflared/config.yml
-sudo chown cloudflared:cloudflared /etc/cloudflared/config.yml && sudo chmod 640 /etc/cloudflared/config.yml
-cat /etc/cloudflared/config.yml.example   # bentuk yang diharapkan
-
-# 4) arahkan DNS ke tunnel (butuh cert.pem dari langkah 1)
-cloudflared tunnel route dns portfolio <subdomain>.<domain>
-
-# 5) nyalakan service + uji
-sudo systemctl enable --now cloudflared-portofolio.service
-systemctl status cloudflared-portofolio.service --no-pager
-journalctl -u cloudflared-portofolio.service -n 20 --no-pager
-curl -I https://<subdomain>.<domain>    # harus 200
+# 3) aktifkan + uji
+sudo systemctl daemon-reload && sudo systemctl enable --now cloudflared-portofolio.service
+sudo journalctl -u cloudflared-portofolio.service -n 50 --no-pager   # cari "Registered tunnel connection"
+curl -sI https://www.dasril.my.id/ | head -3                        # 200
 ```
 
-Catatan: `cert.pem` hasil `login` tidak dipakai service (service hanya butuh `<UUID>.json` + `config.yml`); boleh dihapus setelah `route dns` selesai, atau disimpan di `~/.cloudflared/` milik liinz.
+Mengubah ingress/hostname: edit di dashboard Cloudflare (remote config) — cloudflared akan menerima konfigurasi baru otomatis (`Updated to new configuration ...` di journal), tanpa restart. Mengganti token: tulis ulang `/etc/cloudflared/tunnel.env` lalu `sudo systemctl restart cloudflared-portofolio.service`.
+
+Alternatif lama (locally-managed: `cloudflared tunnel login` → `tunnel create` → `config.yml` + `<UUID>.json`) tidak dipakai karena butuh `cert.pem` hasil login interaktif browser.
 
 ### Setelah domain ada: ganti origin di robots.txt & sitemap.xml (VM103)
 
@@ -291,24 +300,23 @@ curl -sI http://127.0.0.1/ | head -3                   # 200 dari origin lokal?
 sudo nginx -t                                        # config nginx valid?
 sudo journalctl -u nginx -n 30 --no-pager             # error nginx
 
-systemctl status cloudflared-portofolio.service --no-pager
-sudo journalctl -u cloudflared-portofolio.service -n 50 --no-pager
-sudo cat /etc/cloudflared/config.yml                  # hostname & service http://127.0.0.1:80 benar?
-sudo ls -l /etc/cloudflared/                          # <UUID>.json ada, 640 cloudflared:cloudflared
-cloudflared tunnel list                              # tunnel terdaftar (pakai cert.pem di ~/.cloudflared)
-cloudflared tunnel info portfolio                    # koneksi aktif?
-dig +short dasril.my.id                              # harus CNAME <UUID>.cfargotunnel.com
+systemctl status cloudflared-portofolio.service --no-pager   # enabled + active (running)
+sudo journalctl -u cloudflared-portofolio.service -n 50 --no-pager | grep -E "Registered tunnel connection|ERR|WRN"
+sudo ls -l /etc/cloudflared/                          # tunnel.env 600 root:root; config.yml tidak dirujuk unit
+sudo systemctl show cloudflared-portofolio -p EnvironmentFiles -p ExecStart
+ss -ltnp | grep -E ':443|:20241'                      # tak ada :443; metrics cloudflared di 127.0.0.1:20241
+dig +short A www.dasril.my.id @1.1.1.1               # 104.21.31.84 / 172.67.175.127
 ```
 
 Gejala umum:
 
 | Gejala | Cek |
 |---|---|
-| `curl https://dasril.my.id` 502/1033 | tunnel hidup tapi origin mati: `systemctl status nginx`, `ss -ltnp \| grep ':80 '`, `curl -I http://127.0.0.1/` |
-| cloudflared gagal start (`credentials`/`config`) | `journalctl -u cloudflared-portofolio`; pastikan `config.yml` ada dan `<UUID>.json` bisa dibaca user `cloudflared` (640, bukan 600 milik root) |
-| Service active tapi halaman 404 dari Cloudflare | ingress `hostname` di `config.yml` tidak cocok dengan DNS/URL yang diuji |
-| DNS tidak mengarah ke tunnel | `cloudflared tunnel route dns portfolio dasril.my.id`, lalu `dig +short dasril.my.id` |
-| `cloudflared login` macet | interaktif: buka URL di browser, pilih zone; butuh zone aktif di akun Cloudflare |
+| `curl https://www.dasril.my.id` 502/1033 | tunnel hidup tapi origin mati: `systemctl status nginx`, `ss -ltnp \| grep ':80 '`, `curl -I http://127.0.0.1/` |
+| cloudflared mati / restart loop | `journalctl -u cloudflared-portofolio`; cek `/etc/cloudflared/tunnel.env` ada, 600 root:root, berisi `TUNNEL_TOKEN=` valid (satu baris, tanpa kutip) |
+| Service active tapi halaman 404 dari Cloudflare | ingress remote di dashboard tidak memuat hostname yang diuji, atau fallback `http_status:404` yang kena |
+| `curl https://dasril.my.id` (apex, tanpa `www`) `Could not resolve host` / connection refused ke IPv6 | apex belum punya A record di NS authoritative (`dig A dasril.my.id @ali.ns.cloudflare.com` kosong; DoH 1.1.1.1/8.8.8.8 sempat menjawab A dari cache). Perbaiki record apex di dashboard Cloudflare (CNAME proxied ke `<UUID>.cfargotunnel.com`, atau A/AAAA ke tunnel) lalu tunggu TTL; sampai itu pakai `www.dasril.my.id` |
+| Token bocor | rotasi di dashboard (Refresh token / recreate tunnel), tulis ulang `/etc/cloudflared/tunnel.env`, `sudo systemctl restart cloudflared-portofolio`, dan hapus salinan lama di disk mana pun |
 | Halaman lama masih tampil | cache browser/Cloudflare: `curl -sI -H 'Cache-Control: no-cache' https://dasril.my.id`, atau purge cache di dashboard |
 
 ## Rollback
@@ -320,4 +328,6 @@ Gejala umum:
 | nginx-light | `sudo apt-get remove --purge nginx-light nginx-common` |
 | `/srv/portofolio` | `sudo rm -rf /srv/portofolio` (isi bisa di-deploy ulang dari VM103) |
 | cloudflared | `sudo systemctl disable --now cloudflared-portofolio.service; sudo rm /etc/systemd/system/cloudflared-portofolio.service; sudo dpkg -r cloudflared; sudo systemctl daemon-reload` |
+| Unit tunnel (kembali ke versi sebelum token) | `sudo cp -a /etc/systemd/system/cloudflared-portofolio.service.bak-2026-12-23-1751 /etc/systemd/system/cloudflared-portofolio.service && sudo systemctl daemon-reload` (unit lama: `--config /etc/cloudflared/config.yml`, disabled) |
+| Kredensial tunnel | `sudo rm /etc/cloudflared/tunnel.env; sudo systemctl disable --now cloudflared-portofolio.service` (token juga perlu di-refresh di dashboard Cloudflare) |
 | Kunci deploy VM103→VM101 | hapus baris `web-deploy-vm103->vm101` di `~/.ssh/authorized_keys` VM101 (salinan: `authorized_keys.bak-<tanggal>`) |
