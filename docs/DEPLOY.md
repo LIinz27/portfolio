@@ -1,7 +1,7 @@
 # DEPLOY — situs portofolio (VM101 + Cloudflare Tunnel)
 
 Status per 2026-12-23: **web server nginx hidup di VM101 + tunnel `cloudflared-portofolio` enabled+active (tunnel remote-managed via token); `https://www.dasril.my.id/` 200 lewat tunnel**.
-Domain `dasril.my.id` aktif di Cloudflare (NS `ali`/`toby.ns.cloudflare.com`). Tunnel diatur remote dari dashboard Cloudflare (ingress di sisi Cloudflare, **tanpa `config.yml`**; token di `/etc/cloudflared/tunnel.env`). Sisa terbuka: apex `dasril.my.id` (tanpa `www`) belum menjawab A record di NS authoritative Cloudflare (`dig A dasril.my.id @ali.ns.cloudflare.com` kosong, curl exit 7) — lihat Troubleshooting.
+Domain `dasril.my.id` aktif di Cloudflare (NS `ali`/`toby.ns.cloudflare.com`). Tunnel diatur remote dari dashboard Cloudflare (ingress di sisi Cloudflare, **tanpa `config.yml`**; token di `/etc/cloudflared/tunnel.env`). DNS apex `@` dan `www` sama-sama CNAME proxied ke tunnel; HTTPS publik 200 untuk keduanya — uji apex lewat DoH / `curl --resolve` karena resolver lokal homelab kadang masih NODATA (lihat Troubleshooting).
 
 ## Prasyarat
 
@@ -276,6 +276,8 @@ systemctl status cloudflared-portofolio --no-pager | head -12
 systemctl is-enabled cloudflared-portofolio && systemctl is-active cloudflared-portofolio
 sudo journalctl -u cloudflared-portofolio --no-pager | grep "Registered tunnel connection" | tail -4
 curl -sI https://www.dasril.my.id/ | head -3
+curl -sI --resolve dasril.my.id:443:172.67.175.127 https://dasril.my.id/ | head -3   # apex 200 via edge Cloudflare (tak bergantung resolver lokal)
+curl -s -H 'accept: application/dns-json' 'https://cloudflare-dns.com/dns-query?name=dasril.my.id&type=A'   # DoH apex: A 172.67.175.127 / 104.21.31.84
 for u in / /en/ /proyek/ /en/projects/ /cv/ /en/cv/ /assets/cv/cv-dasril-2026-11.pdf /tidak-ada; do
   printf '%-40s %s\n' "$u" "$(curl -s -o /dev/null -w '%{http_code} %{content_type} %{size_download}B' https://www.dasril.my.id$u)"
 done
@@ -291,11 +293,11 @@ Hasil terukur 2026-12-23 (bukan asumsi):
 | `curl -I https://www.dasril.my.id/` | `HTTP/2 200`, `server: cloudflare`, `content-type: text/html; charset=utf-8` |
 | `/`, `/en/`, `/proyek/`, `/en/projects/`, `/cv/`, `/en/cv/`, PDF CV | 200 semua (PDF `application/pdf`, 68819 B) |
 | `/tidak-ada` | 404 dengan `<title>Halaman tidak ditemukan — Muhammad Dasril Asdar</title>` |
-| `curl -I https://dasril.my.id/` (apex) | **gagal** (`Could not resolve host`, exit 7) — record apex belum ada di NS authoritative; lihat Troubleshooting |
+| `curl -sI --resolve dasril.my.id:443:172.67.175.127 https://dasril.my.id/` (apex) | `HTTP/2 200`, `server: cloudflare` (22571 B; `/en/` 200 22587 B lewat `104.21.31.84`). DoH apex: A `172.67.175.127`/`104.21.31.84`, AAAA `2606:4700:3035::6815:1f54`. Resolver lokal kadang NODATA untuk A — lihat Troubleshooting |
 
 ## Tunnel remote-managed (sudah dijalankan 2026-12-23)
 
-Tunnel `portofolio` (`1d176e3e-928e-4b5a-aad1-395896ff6150`, akun `74947a08fb6718d9beb3b8f13b2eca1f`, zone `dasril.my.id` id `00d7267a6eee18debfe6b9791721777e`) dibuat lewat dashboard Cloudflare; DNS `www.dasril.my.id` → `1d176e3e-928e-4b5a-aad1-395896ff6150.cfargotunnel.com` (proxied, CNAME flattening untuk apex direncanakan; apex `dasril.my.id` belum punya record). Konektor di VM101 memakai token, bukan `cloudflared login`:
+Tunnel `portofolio` (`1d176e3e-928e-4b5a-aad1-395896ff6150`, akun `74947a08fb6718d9beb3b8f13b2eca1f`, zone `dasril.my.id` id `00d7267a6eee18debfe6b9791721777e`) dibuat lewat dashboard Cloudflare; DNS `dasril.my.id` (`@`) dan `www.dasril.my.id` → CNAME proxied `1d176e3e-928e-4b5a-aad1-395896ff6150.cfargotunnel.com` (apex di-flatten otomatis oleh Cloudflare jadi A `172.67.175.127`/`104.21.31.84` + AAAA `2606:4700:3035::6815:1f54`). Konektor di VM101 memakai token, bukan `cloudflared login`:
 
 ```bash
 # 1) token dari dashboard (Zero Trust → Networks → Tunnels → portofolio → Configure)
@@ -344,6 +346,7 @@ sudo ls -l /etc/cloudflared/                          # tunnel.env 600 root:root
 sudo systemctl show cloudflared-portofolio -p EnvironmentFiles -p ExecStart
 ss -ltnp | grep -E ':443|:20241'                      # tak ada :443; metrics cloudflared di 127.0.0.1:20241
 dig +short A www.dasril.my.id @1.1.1.1               # 104.21.31.84 / 172.67.175.127
+curl -s -H 'accept: application/dns-json' 'https://cloudflare-dns.com/dns-query?name=dasril.my.id&type=A'   # apex via DoH (resolver lokal bisa NODATA)
 ```
 
 Gejala umum:
@@ -353,7 +356,7 @@ Gejala umum:
 | `curl https://www.dasril.my.id` 502/1033 | tunnel hidup tapi origin mati: `systemctl status nginx`, `ss -ltnp \| grep ':80 '`, `curl -I http://127.0.0.1/` |
 | cloudflared mati / restart loop | `journalctl -u cloudflared-portofolio`; cek `/etc/cloudflared/tunnel.env` ada, 600 root:root, berisi `TUNNEL_TOKEN=` valid (satu baris, tanpa kutip) |
 | Service active tapi halaman 404 dari Cloudflare | ingress remote di dashboard tidak memuat hostname yang diuji, atau fallback `http_status:404` yang kena |
-| `curl https://dasril.my.id` (apex, tanpa `www`) `Could not resolve host` (exit 7), `curl https://www.dasril.my.id` 200 | apex belum punya record di NS authoritative: `dig +short A dasril.my.id @ali.ns.cloudflare.com` kosong, `dig +short CNAME dasril.my.id @ali.ns.cloudflare.com` kosong; DoH/cache (`@1.1.1.1`) sesekali menjawab 104.21.31.84/172.67.175.127. Perbaiki record apex di dashboard Cloudflare (CNAME proxied `@ → 1d176e3e-928e-4b5a-aad1-395896ff6150.cfargotunnel.com`, atau A/AAAA ke tunnel), tunggu propagasi; sementara itu pakai `www.dasril.my.id`. Tunnel + ingress `dasril.my.id -> http://localhost:80` sudah ada di sisi Cloudflare — yang kurang hanya DNS apex |
+| `curl https://dasril.my.id` (apex, tanpa `www`) exit 7 `Couldn't connect to server` / `Could not resolve host`, padahal `curl https://www.dasril.my.id` 200 | resolver lokal homelab (systemd-resolved/router) masih NODATA untuk A apex dan hanya memberi AAAA; host tanpa route IPv6 lalu gagal konek. DNS di Cloudflare sudah benar (apex + www → tunnel, proxied; DoH menjawab A `172.67.175.127`, `104.21.31.84`). Verifikasi tanpa resolver lokal: `curl -s --resolve dasril.my.id:443:172.67.175.127 -o /dev/null -w '%{http_code}\n' https://dasril.my.id/` → 200, atau DoH `curl -s -H 'accept: application/dns-json' 'https://cloudflare-dns.com/dns-query?name=dasril.my.id&type=A'`. Coba `sudo resolvectl flush-caches` / ganti resolver; cache negatif SOA berlaku sampai 1800 s |
 | `journalctl -u cloudflared-portofolio` berisi `QUIC` gagal (`failed to dial to edge with quic`, `timeout`, `UDP Connectivity ... FAIL`) / konektor tidak pernah `Registered tunnel connection` | UDP 7844 ke edge diblokir jaringan/ISP: `sudo journalctl -u cloudflared-portofolio -n 100 --no-pager \| grep -iE "quic\|http2\|ERR"`. Bandingkan: log sehat menampilkan `precheck ... UDP Connectivity ... PASS` dan `suggested_protocol=quic`. Kalau QUIC gagal, paksa HTTP/2: tambahkan `--protocol http2` ke `ExecStart` di unit (`ExecStart=/usr/bin/cloudflared --no-autoupdate --protocol http2 tunnel run`), `sudo systemctl daemon-reload && sudo systemctl restart cloudflared-portofolio`, lalu cek journal harus ada `Registered tunnel connection ... protocol=http2`. Bisa juga coba manual dulu tanpa mengubah unit: `sudo bash -c 'set -a; . /etc/cloudflared/tunnel.env; set +a; exec /usr/bin/cloudflared --no-autoupdate tunnel --protocol http2 run'` (Ctrl+C untuk berhenti; token tidak muncul di shell history karena dibaca dari file) |
 | Token bocor | rotasi di dashboard (Refresh token / recreate tunnel), tulis ulang `/etc/cloudflared/tunnel.env`, `sudo systemctl restart cloudflared-portofolio`, dan hapus salinan lama di disk mana pun |
 | Halaman lama masih tampil | cache browser/Cloudflare: `curl -sI -H "Cache-Control: no-cache" https://www.dasril.my.id/`, atau purge cache di dashboard |
