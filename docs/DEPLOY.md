@@ -1,7 +1,7 @@
 # DEPLOY — situs portofolio (VM101 + Cloudflare Tunnel)
 
 Status per 2026-12-23: **web server nginx hidup di VM101 + tunnel `cloudflared-portofolio` enabled+active (tunnel remote-managed via token); `https://www.dasril.my.id/` 200 lewat tunnel**.
-Domain `dasril.my.id` aktif di Cloudflare (NS `ali`/`toby.ns.cloudflare.com`). Tunnel diatur remote dari dashboard Cloudflare (ingress di sisi Cloudflare, **tanpa `config.yml`**; token di `/etc/cloudflared/tunnel.env`). Sisa terbuka: apex `dasril.my.id` (tanpa `www`) belum menjawab A record di NS authoritative Cloudflare — lihat Troubleshooting.
+Domain `dasril.my.id` aktif di Cloudflare (NS `ali`/`toby.ns.cloudflare.com`). Tunnel diatur remote dari dashboard Cloudflare (ingress di sisi Cloudflare, **tanpa `config.yml`**; token di `/etc/cloudflared/tunnel.env`). Sisa terbuka: apex `dasril.my.id` (tanpa `www`) belum menjawab A record di NS authoritative Cloudflare (`dig A dasril.my.id @ali.ns.cloudflare.com` kosong, curl exit 7) — lihat Troubleshooting.
 
 ## Prasyarat
 
@@ -26,7 +26,7 @@ Internet ──HTTPS──> Cloudflare edge ──tunnel (outbound)──> cloud
 
 - Situs statis murni, tanpa build step. Yang di-deploy = isi repo apa adanya, minus `.git/`, `docs/`, `README.md`, `.gitignore`.
 - Tidak ada port forward di router. `cloudflared` hanya membuat koneksi keluar ke Cloudflare.
-- nginx listen di `:80` pada semua interface (bisa diakses dari LAN untuk pratinjau); tunnel mengarah ke `http://127.0.0.1:80`.
+- nginx listen di `:80` pada semua interface (bisa diakses dari LAN untuk pratinjau); ingress tunnel (remote config) mengarah ke `http://localhost:80`.
 
 ## VM101 — yang sudah terpasang
 
@@ -41,7 +41,8 @@ Internet ──HTTPS──> Cloudflare edge ──tunnel (outbound)──> cloud
 | Kredensial tunnel | `/etc/cloudflared/tunnel.env` (`root:root 600`) berisi `TUNNEL_TOKEN=<token>`; **jangan di-commit/di-echo**. Tanpa `cert.pem`/`<UUID>.json` |
 | Ingress (remote, di dashboard Cloudflare) | `dasril.my.id -> http://localhost:80`, `www.dasril.my.id -> http://localhost:80`, fallback `http_status:404` |
 | Config lokal | `/etc/cloudflared/config.yml.example` (template) dan `config.yml.unused` (placeholder lama, tidak dipakai unit) |
-| Unit tunnel | `/etc/systemd/system/cloudflared-portofolio.service` — **enabled + active**, `EnvironmentFile=/etc/cloudflared/tunnel.env`, `ExecStart=/usr/bin/cloudflared --no-autoupdate tunnel run` (`Restart=always`, `RestartSec=5s`) |
+| Unit tunnel | `/etc/systemd/system/cloudflared-portofolio.service` (root:root 644) — **enabled + active**, `EnvironmentFile=/etc/cloudflared/tunnel.env`, `ExecStart=/usr/bin/cloudflared --no-autoupdate tunnel run` (`Restart=always`, `RestartSec=5s`) |
+| Metrics cloudflared | `127.0.0.1:20241` (hanya localhost; tidak ada listener `:443` di VM101) |
 
 ### 1. Pasang nginx + web root (reproduksi)
 
@@ -231,14 +232,28 @@ WantedBy=multi-user.target
 
 Port yang dipakai: nginx listen `:80` (semua interface, LAN pratinjau); cloudflared tidak membuka port listen publik (hanya koneksi keluar ke Cloudflare) kecuali metrics `127.0.0.1:20241`. Tidak ada listener `:443` di VM101 — TLS ditangani edge Cloudflare.
 
-Pasang/aktifkan:
+Pasang/aktifkan (konektor dengan token — bukan `cloudflared tunnel create`):
+
+1. Ambil token: dashboard Cloudflare → **Zero Trust → Networks → Tunnels → `portofolio` → Configure → Install connector** (pilih OS Debian/Ubuntu; yang disalin hanya bagian `TUNNEL_TOKEN=...`; **jangan** jalankan perintah `cloudflared service install <token>` dari dashboard — itu bikin unit lain, kita pakai unit sendiri).
+2. Tulis file env sebagai root, mode 600, satu baris tanpa kutip:
 
 ```bash
-sudo install -m 600 -o root -g root /tmp/tunnel-token.env /etc/cloudflared/tunnel.env   # isi: TUNNEL_TOKEN=...
+umask 077; printf 'TUNNEL_TOKEN=%s\n' '<token>' | sudo tee /etc/cloudflared/tunnel.env >/dev/null
+rm -f /tmp/tunnel-token.env     # kalau token sempat ditulis ke /tmp
+sudo chown root:root /etc/cloudflared/tunnel.env && sudo chmod 600 /etc/cloudflared/tunnel.env
+sudo stat -c '%n %U:%G %a' /etc/cloudflared/tunnel.env   # /etc/cloudflared/tunnel.env root:root 600
+```
+
+3. Unit systemd seperti di atas (`EnvironmentFile=/etc/cloudflared/tunnel.env`, `ExecStart=/usr/bin/cloudflared --no-autoupdate tunnel run`), lalu:
+
+```bash
+sudo cp -a /etc/systemd/system/cloudflared-portofolio.service /etc/systemd/system/cloudflared-portofolio.service.bak-$(date +%F-%H%M)   # sebelum mengganti isi unit
 sudo systemctl daemon-reload
 sudo systemctl enable --now cloudflared-portofolio.service
 sudo journalctl -u cloudflared-portofolio.service -n 50 --no-pager | grep "Registered tunnel connection"
 ```
+
+Baris yang diharapkan di journal (2026-12-23 17:53 WITA): 4 baris `Registered tunnel connection connIndex=0..3 ... protocol=quic`, lalu `SUMMARY: Environment is healthy. cloudflared will use 'quic' as primary protocol.`
 
 ## Verifikasi lokal (tanpa domain)
 
@@ -254,9 +269,33 @@ curl -s http://127.0.0.1/tidak-ada | grep -o '<title>.*</title>'   # harus halam
 
 Hasil terakhir: semua halaman 200 (/, /en/, /proyek/, /en/projects/, /cv/, /en/cv/), aset 200, path ngawur 404 dengan halaman `404.html` kustom (2041 B).
 
+## Verifikasi publik (HTTPS, lewat tunnel)
+
+```bash
+systemctl status cloudflared-portofolio --no-pager | head -12
+systemctl is-enabled cloudflared-portofolio && systemctl is-active cloudflared-portofolio
+sudo journalctl -u cloudflared-portofolio --no-pager | grep "Registered tunnel connection" | tail -4
+curl -sI https://www.dasril.my.id/ | head -3
+for u in / /en/ /proyek/ /en/projects/ /cv/ /en/cv/ /assets/cv/cv-dasril-2026-11.pdf /tidak-ada; do
+  printf '%-40s %s\n' "$u" "$(curl -s -o /dev/null -w '%{http_code} %{content_type} %{size_download}B' https://www.dasril.my.id$u)"
+done
+curl -s https://www.dasril.my.id/tidak-ada | grep -o '<title>[^<]*</title>'   # 404 kustom
+```
+
+Hasil terukur 2026-12-23 (bukan asumsi):
+
+| Uji | Hasil |
+|---|---|
+| `systemctl status cloudflared-portofolio` | `active (running)`, enabled, `Main PID` cloudflared, `/usr/bin/cloudflared --no-autoupdate tunnel run` |
+| `journalctl ... grep "Registered tunnel connection"` | 4 koneksi (`connIndex=0..3`), `protocol=quic`, edge `sin11/sin02/cgk02`, `ip=198.41.200.x/198.41.192.x` |
+| `curl -I https://www.dasril.my.id/` | `HTTP/2 200`, `server: cloudflare`, `content-type: text/html; charset=utf-8` |
+| `/`, `/en/`, `/proyek/`, `/en/projects/`, `/cv/`, `/en/cv/`, PDF CV | 200 semua (PDF `application/pdf`, 68819 B) |
+| `/tidak-ada` | 404 dengan `<title>Halaman tidak ditemukan — Muhammad Dasril Asdar</title>` |
+| `curl -I https://dasril.my.id/` (apex) | **gagal** (`Could not resolve host`, exit 7) — record apex belum ada di NS authoritative; lihat Troubleshooting |
+
 ## Tunnel remote-managed (sudah dijalankan 2026-12-23)
 
-Tunnel `portofolio` (`1d176e3e-928e-4b5a-aad1-395896ff6150`) dibuat lewat dashboard Cloudflare; DNS `dasril.my.id` + `www` → `<UUID>.cfargotunnel.com` (proxied). Konektor di VM101 memakai token, bukan `cloudflared login`:
+Tunnel `portofolio` (`1d176e3e-928e-4b5a-aad1-395896ff6150`, akun `74947a08fb6718d9beb3b8f13b2eca1f`, zone `dasril.my.id` id `00d7267a6eee18debfe6b9791721777e`) dibuat lewat dashboard Cloudflare; DNS `www.dasril.my.id` → `1d176e3e-928e-4b5a-aad1-395896ff6150.cfargotunnel.com` (proxied, CNAME flattening untuk apex direncanakan; apex `dasril.my.id` belum punya record). Konektor di VM101 memakai token, bukan `cloudflared login`:
 
 ```bash
 # 1) token dari dashboard (Zero Trust → Networks → Tunnels → portofolio → Configure)
@@ -276,19 +315,18 @@ Mengubah ingress/hostname: edit di dashboard Cloudflare (remote config) — clou
 
 Alternatif lama (locally-managed: `cloudflared tunnel login` → `tunnel create` → `config.yml` + `<UUID>.json`) tidak dipakai karena butuh `cert.pem` hasil login interaktif browser.
 
-### Setelah domain ada: ganti origin di robots.txt & sitemap.xml (VM103)
+### Origin di robots.txt & sitemap.xml (sudah: `https://dasril.my.id`)
 
-`robots.txt` dan `sitemap.xml` masih memakai origin LAN `http://192.168.11.101` (lihat ADR-06 / README). Ganti setelah domain final diputuskan:
+`robots.txt` dan `sitemap.xml` di VM103 sudah memakai origin final `https://dasril.my.id` (commit `3b43fdb`); tidak ada lagi `http://192.168.11.101` di keduanya. Kalau domain berubah lagi:
 
 ```bash
 cd ~/projects/portofolio
-sed -i 's#http://192\.168\.11\.101#https://<domain>#g' robots.txt sitemap.xml
-sed -i 's#Origin sementara.*#Origin final: https://<domain>#' sitemap.xml robots.txt
-git commit -am "seo: origin sitemap/robots ke domain final"
+sed -i 's#https://dasril\.my\.id#https://<domain-baru>#g' robots.txt sitemap.xml
+git diff --stat && git commit -am "seo: origin sitemap/robots ke domain baru"
 # lalu rsync ulang seperti langkah 2
 ```
 
-Cek tidak ada sisa alamat LAN: `grep -rn "192.168.11.101" --exclude-dir=.git --exclude-dir=docs .`
+Cek tidak ada sisa alamat LAN di konten deploy: `grep -rn "192.168.11.101" --exclude-dir=.git --exclude-dir=docs .` (yang muncul hanya boleh di `docs/` dan `README.md`, yang tidak ikut di-rsync).
 
 ## Troubleshooting
 
@@ -315,9 +353,10 @@ Gejala umum:
 | `curl https://www.dasril.my.id` 502/1033 | tunnel hidup tapi origin mati: `systemctl status nginx`, `ss -ltnp \| grep ':80 '`, `curl -I http://127.0.0.1/` |
 | cloudflared mati / restart loop | `journalctl -u cloudflared-portofolio`; cek `/etc/cloudflared/tunnel.env` ada, 600 root:root, berisi `TUNNEL_TOKEN=` valid (satu baris, tanpa kutip) |
 | Service active tapi halaman 404 dari Cloudflare | ingress remote di dashboard tidak memuat hostname yang diuji, atau fallback `http_status:404` yang kena |
-| `curl https://dasril.my.id` (apex, tanpa `www`) `Could not resolve host` / connection refused ke IPv6 | apex belum punya A record di NS authoritative (`dig A dasril.my.id @ali.ns.cloudflare.com` kosong; DoH 1.1.1.1/8.8.8.8 sempat menjawab A dari cache). Perbaiki record apex di dashboard Cloudflare (CNAME proxied ke `<UUID>.cfargotunnel.com`, atau A/AAAA ke tunnel) lalu tunggu TTL; sampai itu pakai `www.dasril.my.id` |
+| `curl https://dasril.my.id` (apex, tanpa `www`) `Could not resolve host` (exit 7), `curl https://www.dasril.my.id` 200 | apex belum punya record di NS authoritative: `dig +short A dasril.my.id @ali.ns.cloudflare.com` kosong, `dig +short CNAME dasril.my.id @ali.ns.cloudflare.com` kosong; DoH/cache (`@1.1.1.1`) sesekali menjawab 104.21.31.84/172.67.175.127. Perbaiki record apex di dashboard Cloudflare (CNAME proxied `@ → 1d176e3e-928e-4b5a-aad1-395896ff6150.cfargotunnel.com`, atau A/AAAA ke tunnel), tunggu propagasi; sementara itu pakai `www.dasril.my.id`. Tunnel + ingress `dasril.my.id -> http://localhost:80` sudah ada di sisi Cloudflare — yang kurang hanya DNS apex |
+| `journalctl -u cloudflared-portofolio` berisi `QUIC` gagal (`failed to dial to edge with quic`, `timeout`, `UDP Connectivity ... FAIL`) / konektor tidak pernah `Registered tunnel connection` | UDP 7844 ke edge diblokir jaringan/ISP: `sudo journalctl -u cloudflared-portofolio -n 100 --no-pager \| grep -iE "quic\|http2\|ERR"`. Bandingkan: log sehat menampilkan `precheck ... UDP Connectivity ... PASS` dan `suggested_protocol=quic`. Kalau QUIC gagal, paksa HTTP/2: tambahkan `--protocol http2` ke `ExecStart` di unit (`ExecStart=/usr/bin/cloudflared --no-autoupdate --protocol http2 tunnel run`), `sudo systemctl daemon-reload && sudo systemctl restart cloudflared-portofolio`, lalu cek journal harus ada `Registered tunnel connection ... protocol=http2`. Bisa juga coba manual dulu tanpa mengubah unit: `sudo bash -c 'set -a; . /etc/cloudflared/tunnel.env; set +a; exec /usr/bin/cloudflared --no-autoupdate tunnel --protocol http2 run'` (Ctrl+C untuk berhenti; token tidak muncul di shell history karena dibaca dari file) |
 | Token bocor | rotasi di dashboard (Refresh token / recreate tunnel), tulis ulang `/etc/cloudflared/tunnel.env`, `sudo systemctl restart cloudflared-portofolio`, dan hapus salinan lama di disk mana pun |
-| Halaman lama masih tampil | cache browser/Cloudflare: `curl -sI -H 'Cache-Control: no-cache' https://dasril.my.id`, atau purge cache di dashboard |
+| Halaman lama masih tampil | cache browser/Cloudflare: `curl -sI -H "Cache-Control: no-cache" https://www.dasril.my.id/`, atau purge cache di dashboard |
 
 ## Rollback
 
