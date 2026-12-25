@@ -220,6 +220,10 @@ html.theming,html.theming *,html.theming *::before,html.theming *::after{transit
 .cert{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--rule);align-items:baseline}
 .cert-name{font-family:var(--font-display);font-weight:600;font-size:.98rem}
 .cert-desc{font-size:.84rem;color:var(--fg-2)}
+.cert-body{min-width:0}
+.cert-links{display:flex;flex-wrap:wrap;gap:0 20px}
+.cert-link{display:inline-flex;align-items:center;min-height:44px;font-family:var(--font-mono);font-size:.68rem;color:var(--accent);border-bottom:1px solid transparent;transition:border-color .5s var(--ease)}
+.cert-link:hover,.cert-link:focus-visible{border-color:var(--accent)}
 .edu h3{font-family:var(--font-mono);font-weight:400;font-size:.68rem;color:var(--accent);margin:0 0 12px}
 .edu h3+h3{margin-top:24px}
 .edu-item{border-top:1px solid var(--rule);padding:12px 0}
