@@ -86,7 +86,7 @@ BODY = {}
 BODY[("home", "id")] = """\
 <section class="hero wrap">
   <p class="hero-meta"><span>Makassar, Indonesia</span><span>MTCNA 2602NA6309</span></p>
-  <h1 class="h1">Muhammad<br>Dasril Asdar</h1>
+  <h1 class="h1" aria-label="Muhammad Dasril Asdar">Muhammad<br>Dasril Asdar</h1>
   <p class="role">Teknisi jaringan &amp; infrastruktur yang juga menulis kode.</p>
   <div class="acts">
     <a class="btn" href="/assets/cv/cv-dasril-2026-12.pdf" download>Unduh CV (PDF)</a>
@@ -183,7 +183,7 @@ BODY[("home", "id")] = """\
 BODY[("home", "en")] = """\
 <section class="hero wrap">
   <p class="hero-meta"><span>Makassar, Indonesia</span><span>MTCNA 2602NA6309</span></p>
-  <h1 class="h1">Muhammad<br>Dasril Asdar</h1>
+  <h1 class="h1" aria-label="Muhammad Dasril Asdar">Muhammad<br>Dasril Asdar</h1>
   <p class="role">Network &amp; infrastructure technician who also writes code.</p>
   <div class="acts">
     <a class="btn" href="/assets/cv/cv-dasril-2026-12.pdf" download>Download CV (PDF)</a>
@@ -354,7 +354,7 @@ BODY[("proyek", "en")] = """\
 BODY[("cv", "id")] = """\
 <div class="wrap">
   <div class="cv-head"><div>
-      <h1 class="h1" style="font-size:clamp(2.5rem,6vw,4.6rem)">Muhammad<br>Dasril Asdar</h1>
+      <h1 class="h1" aria-label="Muhammad Dasril Asdar" style="font-size:clamp(2.5rem,6vw,4.6rem)">Muhammad<br>Dasril Asdar</h1>
       <p class="cv-role">Teknisi IT Support &amp; Jaringan · Web Developer</p></div>
     <a class="btn" href="/assets/cv/cv-dasril-2026-12.pdf" download>Unduh CV (PDF)</a></div></div>
   <section class="sec wrap" data-sec="cv-sum"><div class="sec-h"><h2 class="h2">Ringkasan profil</h2></div>
@@ -402,7 +402,7 @@ BODY[("cv", "id")] = """\
 BODY[("cv", "en")] = """\
 <div class="wrap">
   <div class="cv-head"><div>
-      <h1 class="h1" style="font-size:clamp(2.5rem,6vw,4.6rem)">Muhammad<br>Dasril Asdar</h1>
+      <h1 class="h1" aria-label="Muhammad Dasril Asdar" style="font-size:clamp(2.5rem,6vw,4.6rem)">Muhammad<br>Dasril Asdar</h1>
       <p class="cv-role">IT Support &amp; Network Technician · Web Developer</p></div>
     <a class="btn" href="/assets/cv/cv-dasril-2026-12.pdf" download>Download CV (PDF)</a></div></div>
   <section class="sec wrap" data-sec="cv-sum"><div class="sec-h"><h2 class="h2">Profile summary</h2></div>
@@ -508,6 +508,16 @@ def page_url(view, lang):
             "cv": {"id": "/cv/", "en": "/en/cv/"}}[view][lang]
 
 
+def fl_loader():
+    """Muat fl.js hanya bila shader benar-benar akan jalan (layar >=768 px, pointer fine, bukan reduced-motion)."""
+    return (
+        '<script>if(matchMedia("(min-width:768px) and (pointer:fine) and (hover:hover)").matches'
+        '&&!matchMedia("(prefers-reduced-motion: reduce)").matches){'
+        'var s=document.createElement("script");s.src="%s";document.head.appendChild(s)}'
+        'else{document.documentElement.classList.add("no-gl")}</script>' % asset("assets/js/fl.js")
+    )
+
+
 def head(lang, view, title, desc, pair, path):
     alt = {"id": "id_ID", "en": "en_US"}[lang]
     alt2 = {"id": "en_US", "en": "id_ID"}[lang]
@@ -538,7 +548,6 @@ def head(lang, view, title, desc, pair, path):
         '<script src="%s" defer></script>' % asset("assets/vendor/gsap.min.js"),
         '<script src="%s" defer></script>' % asset("assets/vendor/ScrollTrigger.min.js"),
         '<script src="%s" defer></script>' % asset("assets/vendor/SplitText.min.js"),
-        '<script src="%s" defer></script>' % asset("assets/js/fl.js"),
         '<script src="%s" defer></script>' % asset("assets/js/site.js"),
         "</head>",
     ]
@@ -628,6 +637,7 @@ def page_doc(path, lang, view, title, desc, pair, cur_path):
         head(lang, view, title, desc, pair, cur_path),
         "<body>",
         '<canvas id="fl" aria-hidden="true"></canvas>',
+        fl_loader(),
         '<div id="rp" aria-hidden="true"></div>',
         '<a class="skip" href="#main">%s</a>' % t(u["skip"]),
         header(lang, view),
@@ -718,13 +728,13 @@ def error_doc(code):
         '<link rel="preload" href="/assets/fonts/ibm-plex-mono-500.woff2" as="font" type="font/woff2" crossorigin>',
         '<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">',
         '<link rel="stylesheet" href="%s">' % asset("assets/css/site.css"),
-        '<script src="%s" defer></script>' % asset("assets/js/fl.js"),
         '<script src="%s" defer></script>' % asset("assets/js/err.js"),
         "</head>",
     ]
     body = [
         "<body>",
         '<canvas id="fl" aria-hidden="true"></canvas>',
+        fl_loader(),
         '<a class="skip" href="#err"><span class="l-id">%s</span><span class="l-en">%s</span></a>' % (t(UI["id"]["skip"]), t(UI["en"]["skip"])),
         err_header("id"),
         err_header("en"),

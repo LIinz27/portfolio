@@ -19,12 +19,12 @@ var L = {
       repo:'Buka repo', dl:'Unduh PDF', newtab:'Buka di tab baru', close:'Tutup', ph:'Cari bagian, proyek, sertifikat…',
       empty:'Tidak ada hasil. Coba kata lain.', kSec:'bagian', kPage:'halaman', kProj:'proyek', kCert:'sertifikat', kAct:'aksi',
       related:'terkait:', relatedNone:'tidak ada proyek terkait', sklHint:'arahkan kursor ke keahlian → proyek terkait',
-      frame:'Pratinjau PDF same-origin saat live (dasril.my.id).', copyFail:'Tidak bisa menyalin otomatis', proj:'proyek', of:'dari', see:'lihat proyek'},
+      frame:'Pratinjau PDF same-origin saat live (dasril.my.id).', copyFail:'Tidak bisa menyalin otomatis', proj:'proyek', of:'dari', see:'lihat proyek', notFound:'Proyek tidak ditemukan'},
   en:{search:'Search', detail:'Details', copy:'Copy email', copied:'Email copied', copiedLink:'Link copied', copyLink:'Copy link',
       repo:'Open repo', dl:'Download PDF', newtab:'Open in new tab', close:'Close', ph:'Search sections, projects, certificates…',
       empty:'No results. Try another word.', kSec:'section', kPage:'page', kProj:'project', kCert:'certificate', kAct:'action',
       related:'related:', relatedNone:'no related project', sklHint:'hover a skill → related project',
-      frame:'PDF preview is same-origin when live (dasril.my.id).', copyFail:'Could not copy automatically', proj:'projects', of:'of', see:'see project'}
+      frame:'PDF preview is same-origin when live (dasril.my.id).', copyFail:'Could not copy automatically', proj:'projects', of:'of', see:'see project', notFound:'Project not found'}
 };
 var TAGS = {
   id:{all:'Semua', infra:'Infra', web:'Web', tool:'Tool', app:'Aplikasi'},
@@ -250,8 +250,10 @@ function trap(panel, e){
   else if (!e.shiftKey && a === last) { e.preventDefault(); first.focus(); }
 }
 /* ----- dialog proyek / sertifikat ----- */
+function hasProj(slug){ return Object.prototype.hasOwnProperty.call(PROJ, slug); }
 function projMarkup(slug, lang){
-  var p = PROJ[slug]; if (!p) return null;
+  if (!hasProj(slug)) return null;
+  var p = PROJ[slug];
   var d = p[lang] || p.id, t = L[lang];
   var tags = (p.tags || []).map(function(x){ return '<span>' + esc(TAGS[lang][x] || x) + '</span>'; }).join('');
   var lis = (d.long || []).map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('');
@@ -267,7 +269,8 @@ function linkFor(slug){ return location.href.split('#')[0] + '#proyek-' + slug; 
 function repoPath(u){ return String(u || '').replace(/^https?:\/\/github\.com\//, '').replace(/\/$/, ''); }
 function openProj(slug, opts){
   opts = opts || {};
-  var s = cur(), m = projMarkup(slug, s.lang); if (!m) return;
+  var s = cur(), m = projMarkup(slug, s.lang);
+  if (!m) { if (opts.push !== false) toast(L[s.lang].notFound); return; }
   dlgPanel.classList.remove('wide');
   dlgT.textContent = m.title; dlgM.textContent = m.meta; dlgB.innerHTML = m.body;
   dlgKind = 'proj'; dlgSlug = slug;
@@ -302,8 +305,9 @@ function closeDlg(silent){
 }
 function checkHash(){
   var h = location.hash || '', m = /^#proyek-([a-z0-9-]+)$/.exec(h);
-  if (m && PROJ[m[1]]) { if (!(dlgKind === 'proj' && dlgSlug === m[1])) openProj(m[1], {push:false, silent:true}); }
-  else if (dlgKind === 'proj' && !dlg.hidden) closeDlg(true);
+  if (m && hasProj(m[1])) { if (!(dlgKind === 'proj' && dlgSlug === m[1])) openProj(m[1], {push:false, silent:true}); return; }
+  if (m) toast(L[cur().lang].notFound);
+  if (dlgKind === 'proj' && !dlg.hidden) closeDlg(true);
 }
 
 /* ----- command palette ----- */
@@ -526,16 +530,15 @@ function initHero(){
   if (!window.SplitText || !G) return;
   $$('.page[data-v="home"] .hero .h1').forEach(function(h){
     if (h.dataset.split) return; h.dataset.split = '1';
-    var st = new window.SplitText(h, {type:'chars,words', charsClass:'ch', wordsClass:'wd'});
+    var st = new window.SplitText(h, {type:'chars,words', charsClass:'ch', wordsClass:'wd', aria:false});
     if (RM) return;
     G.from(st.chars, {opacity:0, y:22, stagger:0.022, duration:.62, ease:'power3.out', delay:0.06, clearProps:'opacity,transform'});
     if (!FINE) return;
     st.chars.forEach(function(ch){
       if (!ch.textContent.trim()) return;
       var up = G.quickTo(ch, 'y', {duration:.32, ease:'power2.out'});
-      var tint = G.quickTo(ch, 'color', {duration:.22, ease:'power1.out'});
-      ch.addEventListener('pointerenter', function(){ up(-7); tint('#0E3B38'); });
-      ch.addEventListener('pointerleave', function(){ up(0); tint('#14130E'); });
+      ch.addEventListener('pointerenter', function(){ up(-7); G.to(ch, {color:'#0E3B38', duration:.22, ease:'power1.out', overwrite:'auto'}); });
+      ch.addEventListener('pointerleave', function(){ up(0); G.to(ch, {color:'#14130E', duration:.22, ease:'power1.out', overwrite:'auto'}); });
     });
   });
 }

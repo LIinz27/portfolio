@@ -51,6 +51,8 @@
   var P = 0, Pt = 0, px = 0, py = 0, tx = 0, ty = 0;
   var RIP = {x: 0.5, y: 0.5, t0: -1e9};
   var FR = null; /* nilai beku (halaman error): menang atas scroll */
+  var ORD = ['403','404','410','500','502','503'], dc = root.getAttribute('data-code');
+  if (dc && ORD.indexOf(dc) >= 0) FR = (ORD.indexOf(dc) + 1) / 7;
   function resize(){ var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     cv.width = Math.round(window.innerWidth * dpr); cv.height = Math.round(window.innerHeight * dpr);
     gl.viewport(0, 0, cv.width, cv.height); }
