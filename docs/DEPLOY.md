@@ -24,7 +24,8 @@ Internet ──HTTPS──> Cloudflare edge ──tunnel (outbound)──> cloud
                                                         nginx :80 /srv/portofolio
 ```
 
-- Situs statis murni, tanpa build step. Yang di-deploy = isi repo apa adanya, minus `.git/`, `docs/`, `README.md`, `.gitignore`.
+- Situs statis murni, tanpa build step. Yang di-deploy = isi repo apa adanya, minus `.git/`, `docs/`, `tools/`, `README.md`, `.gitignore` (plus `node_modules/`, `vendor/`, `.cache/` kalau ada).
+- `tools/` (gen.py, build-vendor.sh, three-entry.js, deploy.sh) dan `docs/` (audit, mockup, screenshot, dokumen internal) **tidak publik** — lihat bagian "N1 (audit ulang) — tools/ dan docs/ tidak disajikan".
 - Tidak ada port forward di router. `cloudflared` hanya membuat koneksi keluar ke Cloudflare.
 - nginx listen di `:80` pada semua interface (bisa diakses dari LAN untuk pratinjau); ingress tunnel (remote config) mengarah ke `http://localhost:80`.
 
@@ -245,24 +246,70 @@ chmod 600 ~/.ssh/config
 cat ~/.ssh/id_ed25519_web_deploy.pub   # baris ini ditambahkan ke ~/.ssh/authorized_keys liinz@192.168.11.101
 ```
 
-Deploy / update (dari VM103, di folder kerja `~/projects/portofolio`):
+Deploy / update (dari VM103, di folder kerja `~/projects/portofolio`) — **satu pintu: `bash tools/deploy.sh`** (isinya rsync di bawah + pagar yang gagal kalau `tools/`/`docs/` sampai ter-deploy):
 
 ```bash
-rsync -a --delete --itemize-changes \
-  --exclude=.git --exclude=docs --exclude=.gitignore --exclude=README.md \
-  --rsync-path="sudo rsync" --chown=root:root --chmod=D755,F644 \
-  ./ vm101:/srv/portofolio/
+bash tools/deploy.sh
 ```
 
-Tanpa kunci (jalur cadangan, lewat VM100 yang punya SSH ke keduanya):
+Isi skripnya (`tools/deploy.sh`, daftar exclude = satu-satunya sumber kebenaran):
+
+```bash
+rsync -a --delete --delete-excluded --itemize-changes \
+  --exclude=/.git --exclude=/docs --exclude=/tools --exclude=/.gitignore --exclude=/README.md \
+  --exclude=/node_modules --exclude=/vendor --exclude=/.cache \
+  --rsync-path="sudo rsync" --chown=root:root --chmod=D755,F644 \
+  ./ vm101:/srv/portofolio/
+ssh vm101 'for p in tools docs .git tools/gen.py tools/build-vendor.sh; do
+  [ -e "/srv/portofolio/$p" ] && { echo "GAGAL: /srv/portofolio/$p masih ada" >&2; exit 1; }; done
+  echo "OK: /srv/portofolio bersih dari tools/ dan docs/"'
+```
+
+Tanpa kunci (jalur cadangan, lewat VM100 yang punya SSH ke keduanya) — daftar exclude harus sama dengan di atas:
 
 ```bash
 # di VM100
-ssh dev 'cd ~/projects/portofolio && tar czf - --exclude=.git --exclude=./docs --exclude=.gitignore --exclude=README.md .' \
-  | ssh liinz@192.168.11.101 'sudo tar xzf - -C /srv/portofolio --no-same-owner && sudo chown -R root:root /srv/portofolio'
+ssh dev 'cd ~/projects/portofolio && tar czf - --exclude=.git --exclude=./docs --exclude=./tools --exclude=.gitignore --exclude=README.md --exclude=./node_modules --exclude=./.cache .' \
+  | ssh liinz@192.168.11.101 'sudo tar xzf - -C /srv/portofolio --no-same-owner && sudo rm -rf /srv/portofolio/tools /srv/portofolio/docs && sudo chown -R root:root /srv/portofolio'
 ```
 
+> Jalur cadangan `tar xzf` tidak menghapus file lama; karena itu ada `sudo rm -rf /srv/portofolio/tools /srv/portofolio/docs` sesudahnya. `rsync --delete` tidak butuh itu.
+
 Tidak ada restart nginx yang dibutuhkan untuk update konten (file statis dibaca langsung).
+
+### 2b. N1 (audit ulang) — `tools/` dan `docs/` tidak disajikan
+
+Keputusan (2026-12-28): `tools/` dan `docs/` bukan bagian situs publik.
+
+| Path | Isi | Status |
+|---|---|---|
+| `tools/` | `gen.py` (generator halaman), `build-vendor.sh`, `three-entry.js`, `deploy.sh`, `README.md` | **tidak di-deploy** (exclude) |
+| `docs/` | audit, ADR, spec, design, mockup, screenshot, riset | **tidak di-deploy** (exclude, sudah sejak 2026-12-23) |
+| `README.md`, `.gitignore`, `.git/` | — | tidak di-deploy |
+
+Alat build tetap tinggal di repo (naik/turun versi `assets/vendor/`, generate ulang HTML) — cuma tidak ikut rsync.
+
+Titik penting: `--delete` biasa **tidak** menyentuh file yang ter-exclude, jadi `tools/` yang terlanjur ada di VM101 tetap tinggal; karena itu rsync memakai `--delete-excluded` (dry-run dulu: hanya `tools/*` + `tools/` yang terhapus, tidak ada file lain). Pola exclude diawali `/` (dikunci ke root repo) — tanpa itu `--exclude=vendor` ikut membuang `assets/vendor/` yang justru harus publik.
+
+Tidak ada perubahan nginx: `tools/` hilang dari disk → `try_files $uri $uri/ =404` → halaman 404 kustom. Tidak ada `href`/`src` ke `/tools/` atau `/docs/` di 38 file `/srv/portofolio` (`grep -rlE "href=\"/?tools|src=\"/?tools|/tools/"` kosong). Halaman `/proyek/` dan `/en/projects/` masih menyebut nama skrip `tools/build-vendor.sh` sebagai **teks biasa** di deskripsi proyek (bukan tautan); dibiarkan.
+
+Hasil terukur 2026-12-28 (setelah `bash tools/deploy.sh`; `/srv/portofolio` 41 → 38 file, `tools/` 3 file terhapus):
+
+| Uji | Lokal (`http://127.0.0.1`) | Edge (`--resolve dasril.my.id:443:104.21.31.84`) |
+|---|---|---|
+| `/` | 200, 21929 B | 200, 21929 B |
+| `/en/` | 200, 21990 B | 200, 21990 B |
+| `/proyek/` | 200, 7436 B | — |
+| `/assets/vendor/three.topo.min.js` | 200, 555610 B | — |
+| `/tools/gen.py` | **404**, 9265 B (`404.html`) | **404**, 9265 B, `<title>404 Not Found · Muhammad Dasril Asdar</title>` |
+| `/tools/build-vendor.sh` | **404**, 9265 B | **404**, 9265 B |
+| `/tools/` dan `/tools` | **404**, 9265 B | **404**, 9265 B |
+| `/docs/` | **404**, 9265 B | **404**, 9265 B |
+| `/docs/DEPLOY.md` | **404**, 9265 B | **404**, 9265 B |
+| `/docs/audit-interaktif-k1-ulang.md` | **404**, 9265 B | — |
+| `/tidak-ada` (pembanding) | 404, 9265 B | 404, 9265 B |
+
+`https://www.dasril.my.id/tools/gen.py` → 404, 9265 B. Semua respons 404 berukuran 9265 B = `404.html` (halaman kustom), `cf-cache-status: DYNAMIC` (bukan cache lama). `deploy.sh` memasang pagar: kalau `tools`/`docs`/`.git` masih ada di `/srv/portofolio`, skrip gagal `exit 1`.
 
 ### 3. Pasang cloudflared (sudah dilakukan)
 
