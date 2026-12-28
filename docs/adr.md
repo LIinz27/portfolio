@@ -2,9 +2,10 @@
 
 | | |
 |---|---|
-| Versi | v1.3 — 2026-12-22 (v1.2: 2026-12-22; v1.1: 2026-12-22; v1: 2026-12-22) |
-| Penulis | karta (kartu kanban `t_33571316`; amandemen v1.2 `t_20d9b960`; amandemen v1.3 `t_985415aa`) |
-| Status | Diterima (semua ADR di bawah), kecuali yang ditandai |
+| Versi | v1.4 — 2026-12-28 (v1.3: 2026-12-22; v1.2: 2026-12-22; v1.1: 2026-12-22; v1: 2026-12-22) |
+| Penulis | karta (kartu kanban `t_33571316`; amandemen v1.2 `t_20d9b960`; v1.3 `t_985415aa`; v1.4 `t_7ec1c1a6`) |
+| Status | Diterima (semua ADR di bawah), kecuali yang ditandai **Digantikan** |
+| Revisi v1.4 | Empat ADR baru: **ADR-10** K1 KONSTELASI HOP dipilih menggantikan P1/P4 dua-mode (menggantikan ADR-09, mode gelap saja, toggle dilepas); **ADR-11** pencabutan batasan lama (Sir, 24 Des 2026); **ADR-12** vendor library GSAP/Lenis/Three + build step esbuild (menggantikan ADR-08, sebagian ADR-07); **ADR-13** halaman error via nginx `error_page` + batas Cloudflare Free. Semua **Diterima**, tanggal 2026-12-28 (rentang kartu 28–29 Des 2026). Angka CV tidak disentuh. |
 | Revisi v1.3 | Dua mode terang/gelap jadi keputusan desain final (keputusan Sir 2026-12-22: terang = P1 Editorial Ivory, gelap = P4 Charcoal Ivory). **ADR-09** ditambahkan: satu set token semantik dengan dua palet + satu toggle + skrip pra-paint, bukan dua situs/CSS terpisah. ADR-01 dan ADR-03 diberi catatan silang; ADR-07 diberi catatan P5 (13 animasi yang sama, jalan di dua mode), ADR-08 tidak berubah. Rujukan implementasi pindah dari P4 ke `mockup/premium-5.html`. **Angka CV dan arah visual tidak disentuh.** |
 | Revisi v1.2 | Animasi jadi fitur (keputusan Sir 2026-12-22, desain mewah dengan beragam animasi): **ADR-07** (animasi tanpa library — JS vanilla) dan **ADR-08** (tetap statis tanpa framework meski beranimasi) ditambahkan. ADR-01 opsi 1, keputusan, dan alasan diperbarui: JS bukan lagi "minimal" saja, tapi mesin animasi progressive enhancement. Angka CV dan keputusan visual tidak disentuh. |
 | Revisi v1.1 | Nilai IP publik rumah dihapus dari dokumen publik (repo ini publik; IP juga dinamis — dua pengukuran ±7 menit terpisah menghasilkan nilai berbeda). Jumlah repo dikoreksi: `gh repo list LIinz27 --limit 100` → **14 publik** (13 non-fork + 1 fork) dan **8 privat**, total 22. |
@@ -25,7 +26,7 @@ Format tiap ADR: **Konteks → Opsi → Keputusan → Alasan → Alternatif yang
 3. React + Vite (seperti repo lama `Portofolio`).
 4. Next.js.
 
-**Keputusan.** Opsi 1: HTML statis + CSS + JS vanilla, tanpa framework JS. File keluaran = file sumber; tidak ada build step wajib. JS hanya lapisan: konten terbaca utuh tanpa JS (F-06, G-03, G-13).
+**Keputusan.** Opsi 1: HTML statis + CSS + JS vanilla, tanpa framework JS. File keluaran = file sumber; tidak ada build step wajib. JS hanya lapisan: konten terbaca utuh tanpa JS (F-06, G-03, G-13). *Catatan v1.4: build step untuk mem-bundle library vendor diatur ADR-12 (hasil build ikut repo; runtime tetap statis tanpa Node).*
 
 **Alasan.**
 - Paling sedikit bagian yang bisa rusak: tanpa `node_modules`, tanpa lockfile yang basi, tanpa hydration.
@@ -180,7 +181,7 @@ Format tiap ADR: **Konteks → Opsi → Keputusan → Alasan → Alternatif yang
 
 ## ADR-07: Animasi tanpa library (JS vanilla) vs library animasi
 
-**Status:** Diterima (2026-12-22, revisi v1.2).
+**Status:** Diterima (2026-12-22, revisi v1.2) — **digantikan ADR-11 & ADR-12 (2026-12-28)**.
 
 **Konteks.** Sir menolak 3 varian desain v1 ("terlalu template") dan meminta desain mewah dengan beragam animasi (2026-12-22). `design.md` v2 §4 menetapkan matriks 14 animasi (A1–A14): hero staggered reveal, stroke-draw diagram topologi, scroll reveal, garis aturan menggambar, counter angka, parallax halus, tilt kartu proyek, underline tautan, marquee pita stack, progress bar baca, spotlight kursor, jam WITA, segel berputar, drift glow. Varian P4 (pilihan Sir di v1.2) memakai 13 di antaranya (A1–A12 + A14); P5 (pilihan Sir di v1.3, dua mode) memakai 13 yang sama dan menjalankannya identik di dua mode. Batas yang tetap berlaku: nol request ke domain luar saat muat (F-08, G-02), konten terbaca tanpa JS (F-06, G-03, G-13), `prefers-reduced-motion` wajib (G-14), berat beranda dijaga (G-09; baseline mockup P4 = 132.071 B, P5 = 136.312 B).
 
@@ -209,7 +210,7 @@ Format tiap ADR: **Konteks → Opsi → Keputusan → Alasan → Alternatif yang
 
 ## ADR-08: Tetap statis tanpa framework meski beranimasi
 
-**Status:** Diterima (2026-12-22, revisi v1.2).
+**Status:** Diterima (2026-12-22, revisi v1.2) — **digantikan ADR-12 (2026-12-28)**.
 
 **Konteks.** Animasi biasanya jadi alasan memakai framework (React + Framer Motion, Vue, atau Astro + islands) agar state animasi terkelola. Situs ini tetap 6 halaman teks (ADR-01, ADR-03) dengan keputusan visual P4 · Charcoal Ivory (`design.md` v2) dan 13 animasi (ADR-07). Pertanyaannya: apakah animasi mengubah keputusan "statis tanpa framework"?
 
@@ -236,7 +237,7 @@ Format tiap ADR: **Konteks → Opsi → Keputusan → Alasan → Alternatif yang
 
 ## ADR-09: Dua mode dengan token semantik + toggle, bukan dua situs terpisah
 
-**Status:** Diterima (2026-12-22, revisi v1.3).
+**Status:** Diterima (2026-12-22, revisi v1.3) — **digantikan ADR-10 (2026-12-28)**.
 
 **Konteks.** Keputusan Sir 2026-12-22 (setelah melihat rekaman scroll P1): situs final memakai **dua mode dari satu desain** — mode terang = palet P1 Editorial Ivory (`#F3EFE6` / `#191612` / `#8E4F22`), mode gelap = palet P4 Charcoal Ivory (`#0C0B09` / `#F3EDE1` / `#DCA96E`). Struktur, grid, tipografi, dan 13 animasi diambil dari P4 (ADR-07, ADR-08). Mockup rujukan: `docs/mockup/premium-5.html` (136.312 B) + `docs/mockup/build_p5.py`; keputusan visual: `design.md` §1.3, §2.1, §6.1b. Batas yang tetap berlaku: 6 halaman statis (ADR-01, ADR-03), nol request ke domain luar (F-08, G-02), konten terbaca tanpa JS (F-06, G-03, G-13), `prefers-reduced-motion` wajib (G-14), berat beranda dijaga (G-09).
 
@@ -272,3 +273,142 @@ Format tiap ADR: **Konteks → Opsi → Keputusan → Alasan → Alternatif yang
 - `--stroke` jadi token terpisah dari `--rule`/`--rule-2`: garis informasional (stroke diagram, underline tautan, border kontrol) wajib ≥ 3:1, garis dekoratif boleh lebih rendah. Tanpa pemisahan ini, stroke `.topo` dan border kontrol gagal 3:1 di dua mode.
 - Mode tidak menggandakan bahasa: bahasa tetap dua halaman per bahasa (ADR-03); toggle tema hanya mengganti nilai token.
 - Diuji G-15 (kontras dua mode), G-13 (tanpa JS — termasuk mode `@media`), G-14 (reduced-motion — termasuk transisi ganti mode 180 ms). Bila menambah mode ketiga (mis. kontras tinggi), ADR ini ditinjau ulang lebih dulu (non-goal spec §3).
+
+---
+
+## ADR-10: Desain K1 KONSTELASI HOP dipilih — menggantikan P1/P4 dua-mode
+
+**Status:** Diterima (2026-12-28).
+
+**Konteks.** Sir meminta situs lebih *interaktif* (24 Des 2026) dan mencabut batasan lama (ADR-11). Riset `docs/riset-interaktif.md` v2 (`t_8b1dcb17`) dan tiga kandidat + mockup `docs/desain-interaktif.md` (`t_c1efbac8`, commit `20360b5`) dibuat; masing-masing kandidat punya desain semua halaman dan halaman error. Konteks yang berlaku saat itu: situs v1.3 dua mode (terang P1 / gelap P4, toggle, ADR-09). Sir memilih **Kandidat 1 KONSTELASI HOP** (28 Des 2026); implementasi `t_e761c8c2` commit `83597c0` + `2afd13c`.
+
+**Opsi.**
+1. **K1 KONSTELASI HOP** — gelap (P4 Charcoal Ivory), topologi 3D di kanvas WebGL, kursor mengarahkan kamera, gulir = pin 140% + hop 1→6, GSAP + ScrollTrigger + SplitText + Lenis + Three.js.
+2. K2 TEROWONGAN PAKET — terang (P1), cerita gulir 5 bab, scrub horizontal, foto profil; GSAP 50,1 KB gzip.
+3. K3 MEJA OPERATOR — terang (P1) + permukaan mesin, patch panel 6 port, drag kabel → drawer, audio WebAudio; GSAP core + ScrollTrigger.
+4. P5 dua mode (status quo v1.3): terang P1 / gelap P4 dengan toggle.
+
+**Keputusan.** Opsi 1: **K1 KONSTELASI HOP**, mode gelap saja. Toggle terang/gelap, `data-theme`, skrip pra-paint, dan `localStorage` **dilepas**; F-14 dicabut, F-15 ditambahkan (`spec.md` v1.4). ADR-09 digantikan.
+
+**Alasan.**
+- Kesimpulan Sir: K1 yang dipilih dari tiga kandidat yang dinilai dengan mockup, PNG, dan angka terukur (`desain-interaktif.md` §1, §7). Alasan penolakan K2/K3 oleh Sir **tidak dicatat** di dokumen; yang ada adalah risiko terukurnya (lihat Alternatif ditolak).
+- Topologi = inti identitas "teknisi jaringan yang juga menulis kode" (alasan arah K1, `desain-interaktif.md` §2).
+- K1 tidak membutuhkan foto (media utamanya topologi 3D); satu palet (P4) yang sudah terbukti lolos kontras di v1.3 (teks terendah 6,94:1 di mode gelap, `design.md` v2 §6.1b) — pengukuran ulang di K1 menunggu audit `t_8f0b0aec`.
+- Mockup K1 149,9 KB (77,3 KB gzip) tanpa foto; dengan library di-vendor + bundle (ADR-12) total JS ±200 KB gzip, dibanding 477,5 KB gzip lewat CDN.
+
+**Alternatif yang ditolak.**
+- **K2 TEROWONGAN PAKET:** pin + scrub gulir menyita dua layar; butuh foto profil tayang; 49 KB JS library (tanpa WebGL) — risiko tercatat di `desain-interaktif.md` §1. Tidak dipilih Sir.
+- **K3 MEJA OPERATOR:** banyak kontrol → permukaan a11y lebih besar; drag kabel butuh pointer (harus disediakan jalur klik/keyboard); audio butuh opt-in. Tidak dipilih Sir.
+- **P5 dua mode (status quo):** dipertahankan berarti memelihara dua palet + toggle + skrip pra-paint + G-15 dua mode untuk desain yang tidak lagi dipakai; K1 hanya gelap. Digantikan.
+
+**Konsekuensi.**
+- Satu palet token P4; `color-scheme: dark`; tidak ada state yang dipersist (`spec.md` §4).
+- G-15 disederhanakan jadi kontras satu mode gelap; F-14 dicabut; non-goal "toggle terang/gelap" dan "mode tambahan" dikunci ulang (`spec.md` §3).
+- Penambahan mode terang di kemudian hari = ADR baru, bukan tambahan diam-diam.
+- Dokumen `design.md` naik ke v3 (KONSTELASI HOP); detail desain lengkap di `desain-interaktif.md` §2.
+
+---
+
+## ADR-11: Pencabutan batasan lama (0 request eksternal, tanpa library/CDN, ≤100 KB, tanpa foto)
+
+**Status:** Diterima (keputusan Sir 24 Des 2026; dicatat 2026-12-28).
+
+**Konteks.** Batasan v1–v1.3: nol request ke domain luar saat muat (F-08, G-02), tanpa library/CDN (ADR-07), beranda ≤100 KB dan tanpa build step (ADR-08, G-09), tanpa foto (`spec.md` §3). Sir 24 Des 2026 meminta situs dibuat lebih interaktif dan **mencabut** batasan itu — tercatat di kartu riset `t_8b1dcb17` ("BATASAN LAMA SUDAH DILEPAS ATAS PERINTAH SIR (24 Des 2026)") dan kartu desain `t_c1efbac8`; catatan "dicabut" ditulis juga di `riset-interaktif.md` v2.
+
+**Opsi.**
+1. Cabut semua batasan lama; ongkos/berat dilaporkan sebagai informasi, bukan larangan; realitas teknis (hosting statis VM101 + Cloudflare Tunnel) tetap.
+2. Tetap memakai batasan lama (tanpa library, ≤100 KB) untuk desain baru.
+3. Cabut tanpa batas sama sekali (tanpa target berat/reduced-motion sama sekali).
+
+**Keputusan.** Opsi 1. Klausul lama → **"tidak wajib"** dengan tanggal & pelaku: 0 request eksternal, tanpa library, tanpa CDN, beranda ≤100 KB, tanpa foto — **dicabut Sir, 24 Des 2026**. Build step boleh. `spec.md` v1.4 §2 memuat tabel klausul, tanggal, pelaku, dan apa yang tetap dilakukan implementasi.
+
+**Alasan.**
+- Permintaan Sir: situs lebih interaktif; library animasi, kanvas/WebGL, dan font eksternal tidak lagi disaring.
+- Ongkos byte jadi bahan keputusan (dilaporkan), bukan gerbang mutlak; target berat (G-09 ≤ 250 KB, batas keras 400 KB) tetap dicatat sebagai target supaya tetap bisa dipantau.
+- Mengubah "tidak wajib" ≠ "dilarang memakainya": implementasi K1 tetap memilih hal yang lebih aman (vendor lokal, 0 CDN saat runtime, fallback reduced-motion) — itu keputusan implementasi, bukan kewajiban warisan.
+
+**Alternatif yang ditolak.**
+- **Tetap batasan lama:** menutup jalan 3D/GSAP yang justru diminta Sir; cabut justru pemicunya.
+- **Cabut tanpa target:** situs bisa membengkak tanpa batas; G-09 dan G-13/G-14 tetap dipertahankan sebagai target/gerbang mutu.
+
+**Konsekuensi.**
+- ADR-07 (animasi tanpa library) dan ADR-08 (tanpa build step) **digantikan** oleh ADR-12; F-08 diganti maknanya menjadi "aset lokal" (implementasi K1 tetap 0 CDN runtime), non-goal "library animasi pihak ketiga" dicabut.
+- Klausul "wajib `prefers-reduced-motion`" yang disebut dalam daftar kartu `t_8b1dcb17` ikut dicabut; implementasi K1 tetap memasangnya (F-06, G-14) — dicatat sebagai pilihan implementasi.
+- Setiap dokumen lama yang mengutip batasan lama tetap berlaku sebagai sejarah; rujukan aktif = `spec.md` v1.4.
+
+---
+
+## ADR-12: Library vendor (GSAP, Lenis, Three.js) + build step esbuild
+
+**Status:** Diterima (2026-12-28).
+
+**Konteks.** K1 butuh timeline/scroll (GSAP ScrollTrigger + SplitText), smooth scroll (Lenis), dan kanvas 3D (Three.js). Mockup memakai CDN jsDelivr: Three.js 0.188.0 di sana 420,4 KB gzip (modul penuh), tree-shake ±134,8 KB. Situs di-host statis di VM101 di belakang Cloudflare Tunnel; `desain-interaktif.md` §9.2/§10 menyarankan vendor + bundle untuk produksi. Batasan lama sudah dicabut (ADR-11).
+
+**Opsi.**
+1. CDN runtime (jsDelivr) seperti mockup — versi dipin di URL.
+2. Vendor file dari npm ke `assets/vendor/` + bundle Three.js dengan esbuild (tree-shake, entry sendiri).
+3. Tulis sendiri (tanpa library) seperti v1.3.
+4. Framework (React/Vite + Framer Motion).
+
+**Keputusan.** Opsi 2. Di `assets/vendor/`: `gsap@3.15.1` (`gsap.min.js`, `ScrollTrigger.min.js`, `SplitText.min.js`), `lenis@1.3.32` (`lenis.min.js`), `three@0.188.0` di-bundle dari `tools/three-entry.js` oleh **esbuild 0.28.2** (IIFE, global `THREE`, minify, target es2020) → `three.topo.min.js`. Lisensi disalin: `LICENSE-gsap.txt` (Standard "no charge"), `LICENSE-lenis.txt` (MIT), `LICENSE-three.txt` (MIT). Hasil build **ikut repo**; `tools/build-vendor.sh` untuk membangun ulang (butuh Node + npm, hanya saat build); `tools/gen.py` (Python stdlib) menulis ulang 12 HTML.
+
+**Alasan.**
+- Tanpa CDN runtime: tidak bergantung pihak ketiga saat halaman dibuka; versi terpin di repo; bisa diaudit dengan `wc -c`.
+- Tree-shake: Three 555.610 B mentah → 138.287 B gzip (dari 420,4 KB paket penuh CDN); total `assets/vendor/` 195.358 B gzip-9 (terukur 2026-12-28, VM103).
+- Hasil build ikut repo → deploy statis apa adanya, runtime tanpa Node; situs tetap bisa dibuka tanpa build (ADR-01).
+- Satu sumber konten → 12 file dihasilkan `tools/gen.py`; mengubah teks tidak perlu menyunting 12 HTML.
+
+**Alternatif yang ditolak.**
+- **CDN runtime:** izin sudah ada (ADR-11), tetapi menambah ketergantungan luar & ukuran Three 420,4 KB gzip; tidak ada manfaat dibanding file lokal.
+- **Tulis sendiri:** 3D + pin + SplitText setara butuh ribuan baris yang harus diuji; v1.3 sudah membuktikan batasnya.
+- **Framework (React/Vite):** halaman tanpa state (ADR-01); tidak ada alasan menambah hydration.
+
+**Konsekuensi.**
+- Runtime punya build step untuk **aset vendor** (bukan untuk HTML; `gen.py` Python stdlib). ADR-08 ("tanpa build step") digantikan.
+- Ukuran: total JS 200.333 B gzip (vendor 195.358 + `site.js` 4.975). Beranda ≥980 px ±267 KB transfer (hitungan file) — di atas target G-09 250 KB, di bawah batas keras 400 KB; angka final menunggu audit `t_8f0b0aec`.
+- `three.topo.min.js` dimuat lazy hanya ≥980 px + tanpa reduced-motion + WebGL hidup; <980 px tidak mengunduh Three.
+- Menambah/mengganti library wajib lewat `tools/build-vendor.sh` + versi terpin, bukan tempelan file; lisensi baru disalin ke `assets/vendor/LICENSE-*`.
+
+---
+
+## ADR-13: Halaman error HTTP via nginx `error_page` + batas Cloudflare Free
+
+**Status:** Diterima (2026-12-28; rentang kartu 28–29 Des 2026).
+
+**Konteks.** Sir meminta lingkup semua halaman mencakup **403, 404, 410, 500, 502, 503** dengan sistem desain yang sama dengan halaman utama (bukan konsep terpisah; 1 aksen). Situs statis di nginx VM101 di belakang Cloudflare Tunnel; `error_page 404` sudah ada sejak sebelum K1. Riset `riset-interaktif.md` §12 mencatat: Cloudflare Free tidak bisa memakai halaman error sendiri untuk 502/503 yang lahir di edge (tunnel mati) — pengunjung melihat halaman Cloudflare 1033 (Error 1033), dan Error Pages Cloudflare tidak berlaku untuk 500/501/503/505. 3 dari 12 situs referensi salah soft-404 (404 mengembalikan 200).
+
+**Opsi.**
+1. Enam file statis di path akar, satu templat; nginx `error_page` memetakan tiap kode ke file-nya, `location` file-nya `internal`.
+2. Pakai Cloudflare Error Pages (custom page) untuk semua kode.
+3. Satu file `404.html` untuk semua kode error.
+4. Halaman error dibuat JS-side (`history.pushState`) di SPA/router.
+
+**Keputusan.** Opsi 1. File `403.html` `404.html` `410.html` `500.html` `502.html` `503.html` di root situs (dibuat `tools/gen.py`), satu templat, dua bahasa dalam satu file (ID default tanpa JS), `noindex`, aksen traceroute 6 hop, tombol "Matikan efek". Nginx:
+
+```nginx
+error_page 403 /403.html;
+error_page 404 /404.html;
+error_page 410 /410.html;
+error_page 500 /500.html;
+error_page 502 /502.html;
+error_page 503 /503.html;
+location ~ ^/(403|404|410|500|502|503)\.html$ { internal; }
+```
+
+Implementasi file: `83597c0` (`t_e761c8c2`); pemasangan nginx: kartu `t_54af6583` (bumi) — **belum diverifikasi**.
+
+**Alasan.**
+- Tanpa JS; status HTTP benar (404 mengembalikan 404, bukan 200 — hindari soft-404); desain sama (token, font, header, footer, gerak).
+- Nginx yang mengusulkan status; file statis apa adanya, tanpa backend.
+- Tiap kode punya judul/paragraf/hop sendiri (tabel `desain-interaktif.md` §6) — satu file 404 untuk semua akan kehilangan itu.
+- Batas Cloudflare Free diterima apa adanya: **502/503 yang lahir di edge Cloudflare (tunnel mati) bukan halaman kita** — pengunjung melihat halaman Cloudflare 1033; yang bisa memakai templat kita: 404/403/410, 500 (uji), 503 dari nginx sendiri (mis. `return 503`).
+
+**Alternatif yang ditolak.**
+- **Cloudflare Error Pages:** paket Free tidak bisa mengganti halaman error edge untuk 502/503; Error Pages tidak berlaku untuk 500/501/503/505 (`riset-interaktif.md` §12).
+- **Satu file 404 untuk semua kode:** kehilangan judul/paragraf/hop per kode; sulit menyatakan 410 vs 403 dengan jujur.
+- **Error JS-side:** butuh JS, berisiko soft-404 (status 200), tidak terbaca mesin pencari.
+
+**Konsekuensi.**
+- 6 file error jadi bagian dari 12 HTML yang dihasilkan `tools/gen.py`; audit `t_8f0b0aec` memeriksa ada/tidak, `noindex`, status HTTP lewat nginx, tautan pulih.
+- G-16 (baru) mengukur 6 kode + status benar; 502/503 edge Cloudflare tidak bisa diuji lewat situs sendiri — dicatat sebagai batas paket di `spec.md` §6 backlog.
+- Naik ke paket Cloudflare berbayar = satu-satunya cara menampilkan halaman sendiri untuk 502/503 edge; keputusan itu belum diambil.

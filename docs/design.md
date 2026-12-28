@@ -2,272 +2,160 @@
 
 | | |
 |---|---|
-| Versi | v2 — 2026-12-22 (redesign premium) |
-| Penulis | rupa — v1 `t_ca658ba8` (ditolak Sir), v2 `t_28d2d6fb` |
-| Sumber kebenaran isi | `docs/spec.md` (v1.1), `docs/adr.md`, CV `/home/liinz/vault/Projects/karier/cv/cv-dasril-2026-11.md` (draf 2026-12-03), `docs/riset-desain.md` (t_0b8ae991), daftar 6 proyek dari Sir (via direktur, 2026-12-22 21:15) |
-| Status | **P4 · Charcoal Ivory dipilih Sir (20:35) sebagai dasar.** P1–P3 tetap tersedia sebagai pembanding. |
-| Mockup v2 | `docs/mockup/premium-1.html` … `premium-4.html` |
-| Screenshot v2 | `docs/mockup/shots/premium-N-1440.png`, `premium-N-390.png` (N=1..4) |
-| Rekaman scroll v2 | `docs/mockup/shots/premium-N-scroll.mp4` (1280×720, 25 fps, 16–17 dtk, tanpa audio) |
-| Mockup v1 | `docs/mockup/varian-1-topologi.html`, `varian-2-log-lapangan.html`, `varian-3-papan-sistem.html` — **ditolak Sir**, disimpan sebagai riwayat review |
+| Versi | **v3 — 2026-12-28 (KONSTELASI HOP · K1)**. Kartu `t_7ec1c1a6` menyebut "v2"; berkas ini sudah v2 sejak 2026-12-22 (redesign premium) → KONSTELASI HOP dicatat sebagai v3. |
+| Penulis | karta (`t_7ec1c1a6`). Desain K1: rupa (`t_c1efbac8`, `desain-interaktif.md` v1, 2026-12-28); riset: nara (`t_8b1dcb17`, `riset-interaktif.md` v2); implementasi: laras (`t_e761c8c2`, commit `83597c0` + `2afd13c`). |
+| Sumber kebenaran isi | `docs/spec.md` (v1.4), `docs/adr.md` (v1.4), CV vault `/home/liinz/vault/Projects/karier/cv/cv-dasril-2026-12.md` — **angka CV tidak diubah**. |
+| Detail penuh K1 | [`desain-interaktif.md`](desain-interaktif.md) §2 (token, 12 animasi, library, ongkos byte), §6 (halaman error), §9 (catatan jujur). Dokumen ini ringkasan + apa yang benar-benar dibangun — bukan salinan 300 baris. |
+| Status | **K1 KONSTELASI HOP dipilih Sir (2026-12-28), diimplementasikan.** Mode gelap saja (P4 Charcoal Ivory). P1/P5 dua mode digantikan (ADR-10). |
+| Mockup | `docs/mockup/interaktif-1.html` + `docs/mockup/interaktif-1-error.html` |
+| Screenshot mockup | `docs/mockup/shots/interaktif-1-desktop.png`, `-1-mobile.png`, `-1-404.png` |
+| Audit | **menunggu audit** `t_8f0b0aec` (sela). Angka yang belum diukur ditandai eksplisit di §5. |
 
-## 0. Brief, ditulis ulang 8 baris
+## 0. Brief, 8 baris (2026-12-28)
 
 1. Pembaca: perekrut HRD (10–30 dtk: nama, posisi, lokasi, unduh CV) dan lead IT/infra (butuh bukti: sertifikasi, angka lapangan, proyek).
-2. Nilai jual: teknisi jaringan & infrastruktur bersertifikat MTCNA yang juga menulis kode.
+2. Nilai jual: teknisi jaringan & infrastruktur bersertifikat MTCNA yang juga menulis kode — kini ditampilkan sebagai topologi 3D yang bereaksi terhadap kursor dan gulir.
 3. Isi dari CV apa adanya: 100+ titik CCTV, 20–40 kasus PC, IPK 3.61, MTCNA 2602NA6309; 6 proyek dari daftar Sir — angka tidak dibulatkan, tidak ada metrik karangan.
-4. Dua bahasa ID/EN (default ID) lewat toggle JS yang berfungsi; di situs final jadi dua halaman (ADR-03).
-5. Tanpa foto, tanpa request ke domain luar saat dimuat; font sistem/ter-embed (WOFF2 base64 di dalam HTML).
-6. Arahan Sir: **mewah, memanjakan mata, bukan template** — tipografi display besar, ruang kosong luas, palet tenang + satu aksen metalik, garis rambut, grain halus, gerak lambat sinematik. Hindari: grid kartu seragam, neon, badge kapsul, emoji, gradient ungu-biru.
-7. Animasi kini **diminta** (non-goal "animasi berat" di spec diamandemen di kartu terpisah): JS vanilla sendiri, progressive enhancement — konten terbaca penuh tanpa JS; `prefers-reduced-motion` mematikan semua animasi.
-8. Keputusan rasa visual ada di Sir — dokumen ini menyediakan pilihan + angka, bukan selera penulis.
+4. Dua bahasa ID/EN sebagai dua halaman statis per bahasa (ADR-03), default ID — bukan toggle JS.
+5. Tema: **gelap saja**, satu palet P4 Charcoal Ivory (ADR-10). Toggle terang/gelap v1.3 dilepas.
+6. Arahan Sir 24 Des 2026: situs dibuat **lebih interaktif**; batasan lama (0 request eksternal, tanpa library/CDN, ≤100 KB, tanpa foto) **dicabut** (ADR-11).
+7. Konten terbaca penuh tanpa JS (HTML pra-render); animasi hanya lapisan; fallback `prefers-reduced-motion` dan SVG <980 px tetap dipasang.
+8. Keputusan rasa ada di Sir: tiga kandidat dinilai, **K1 KONSTELASI HOP** dipilih; K2/K3 ditolak (ADR-10).
 
-## 1. Arah visual
+## 1. Arah visual — KONSTELASI HOP
 
-### 1.1 Premium v2 (kartu `t_28d2d6fb`)
+**Arah (satu kalimat, `desain-interaktif.md` §2):** topologi jaringan yang selama ini cuma SVG garis — inti identitas "teknisi jaringan yang juga menulis kode" — dijadikan dunia 3D yang bereaksi terhadap kursor dan gulir, sehingga bukti kompetensi sekaligus jadi pengalaman pertama.
 
-Keempat varian memakai isi yang sama (satu sumber: `common.py` — pasangan string ID/EN, termasuk 6 proyek), engine animasi yang sama (`ENGINE_JS`), dan gerbang yang sama. Yang berbeda adalah rasa, permukaan, dan kombinasi font.
+### 1.1 Token warna — P4 Charcoal Ivory (dipakai `assets/css/site.css`)
 
-| | P1 · Editorial Ivory | P2 · Blueprint Charcoal | P3 · Swiss Atelier | **P4 · Charcoal Ivory (pilihan Sir)** |
-|---|---|---|---|---|
-| Rasa | editorial cetak di kertas gading, hangat | blueprint teknis di arang dingin, mono | Swiss poster: serif raksasa + vermilion di kertas | **arang hangat + serif gading + aksen ember; dasar P2 + lapisan P1** |
-| Permukaan | `#F3EFE6` | `#0B0C0B` | `#F2EEE6` | `#0C0B09` |
-| Tinta utama | `#191612` | `#ECE8DF` | `#16140F` | `#F3EDE1` |
-| Aksen | `#8E4F22` (ember tua) | `#D8B26A` (champagne) | `#BE3D22` (vermilion) | `#DCA96E` (ember champagne) |
-| Display / body / label | Fraunces 600 / Inter 400 / JetBrains Mono 400 | IBM Plex Mono 600 (display + label) / Manrope 500 / IBM Plex Mono 400 | Cormorant Garamond 500 / Manrope 500 / IBM Plex Mono 400+600 | Fraunces 600 / Inter 400 / IBM Plex Mono 400 |
-| Navigasi | masthead + baris indeks + 5 anchor + toggle bahasa | bar sticky + 5 anchor bernomor + toggle + progress bar baca | bar aturan + 5 anchor bernomor + toggle + progress bar | bar sticky + 5 anchor + toggle + progress bar (dari P2) |
-| Signature | nama serif raksasa + ledger angka di bawah garis rambut | diagram topologi digambar stroke demi stroke + spotlight kursor + jam WITA | nama Cormorant selebar halaman + segel monogram berputar + aksen vermilion | diagram topologi stroke-draw + spotlight + nama serif gading + ruang kosong luas |
-| Hero | nama 2 baris, role, 2–3 CTA, plate data | split: mono name kiri / diagram berbingkai kanan | nama 2 baris + segel berputar + ledger | split: serif name kiri / diagram berbingkai kanan |
-| Proyek | daftar baris (indeks · isi · tahun) | 3 kartu grid + tilt | 3 kartu grid + tilt | 3 kartu grid + tilt |
-| Font embedded | 3 WOFF2 | 3 WOFF2 | 4 WOFF2 | 3 WOFF2 |
-| Status | alternatif | alternatif | alternatif | **dipilih Sir** |
+Daftar lengkap + kolom "dipakai untuk" ada di [`desain-interaktif.md`](desain-interaktif.md) §2; ini ringkasannya.
 
-Catatan P4: dasar P2 (arang, mono untuk label, diagram topologi, spotlight kursor) + lapisan P1 (Fraunces untuk nama & headline, aksen hangat, ruang kosong lebih lega `--wrap:1200px`, `--gap-col:clamp(28px,5vw,72px)`).
-
-### 1.2 Varian v1 — **ditolak Sir**
-
-Ketiganya (V1 Topologi hijau sinyal `#5FE0A8`, V2 Log Lapangan amber `#FFB454`, V3 Papan Sistem biru `#6CC7FF`) ditolak Sir 2026-12-22: *"gak ada semua jelek terlalu template"*. File HTML + screenshot tetap di repo sebagai riwayat review; token & angka v1 tidak dipakai lagi (tersimpan di riwayat git dokumen ini).
-
-### 1.3 P5 · Dua mode (terang P1 / gelap P4) — **pilihan Sir**
-
-Keputusan Sir 2026-12-22 setelah melihat rekaman scroll P1: jangan pilih salah satu varian, **jadikan dua mode dari satu desain**. Struktur, grid, tipografi, dan 13 animasi diambil dari P4; mode terang memakai palet P1 Editorial Ivory, mode gelap memakai palet P4 Charcoal Ivory. Satu halaman, satu tombol ganti mode.
-
-| | P5 · mode terang (= P1 Editorial Ivory) | P5 · mode gelap (= P4 Charcoal Ivory) |
+| Token | Nilai | Dipakai |
 |---|---|---|
-| Rasa | editorial cetak di kertas gading, hangat | arang hangat, serif gading, aksen champagne |
-| Permukaan / tinta / aksen | `#F3EFE6` / `#191612` / `#8E4F22` | `#0C0B09` / `#F3EDE1` / `#DCA96E` |
-| Sumber palet | `premium-1.html` `:root` | `premium-4.html` `:root` |
-| Font | Fraunces 600 / Inter 400 / IBM Plex Mono 400 — 3 WOFF2, sama di kedua mode | sama |
-| Toggle | tombol 44×44 px di ujung navbar, ikon matahari/bulan, `aria-pressed`, label `Mode gelap` / `Dark mode` | sama |
-| Default tanpa JS | `@media (prefers-color-scheme: dark)` → gelap; tanpa preferensi → terang | sama |
-| Dengan JS | `localStorage['premium-theme']` + skrip inline di `<head>` yang memasang `data-theme` sebelum paint (tanpa kilatan) | sama |
-| Transisi ganti mode | 180 ms pada warna/latar/border; dimatikan saat `prefers-reduced-motion: reduce` | sama |
-| Status | **dipilih Sir** | **dipilih Sir** |
+| `--bg` / `--bg-2` / `--surface` | `#0C0B09` / `#12110E` / `#16140F` | latar, pita, node/kartu |
+| `--fg` / `--fg-2` / `--muted` | `#F3EDE1` / `#C5BCA9` / `#A79E8D` | headline / body / label |
+| `--rule` / `--rule-2` / `--stroke` | `rgba(243,237,225,.10)` / `.24` / `#8C8371` | garis dekoratif vs garis informasi (node, underline, border) |
+| `--accent` / `--accent-strong` / `--accent-ink` | `#DCA96E` / `#EBC38D` / `#1B1206` | CTA, hop aktif, nomor seksi |
+| `--glow` | `rgba(220,169,110,.12)` | cincin node, titik live |
 
-P5 dibangkitkan, bukan ditulis tangan: `docs/mockup/build_p5.py` membaca `premium-4.html`, mengganti nama token ke set semantik netral (`--ink`→`--fg`, `--ink-2`→`--fg-2`, `--ink-3`→`--muted`, `--line`→`--rule`, `--line-2`→`--rule-2`), menaruh dua blok palet (`:root` + `[data-theme="dark"]` + salinan gelap di `@media` untuk tanpa JS), dan meneruskan font base64 apa adanya. Jangan mengedit `premium-5.html` langsung — ubah generator lalu jalankan `python3 build_p5.py` dari `docs/mockup/` (output identik, md5 dicek).
+- `color-scheme: dark` (`<meta name="color-scheme" content="dark">`), tanpa toggle, tanpa `localStorage` (ADR-10).
+- Font tetap tiga keluarga yang sama: Fraunces 600 (display), Inter 400 (body), IBM Plex Mono 400 (label) — WOFF2 lokal di `assets/fonts/` (56.408 B total) + lisensi OFL.
+- Signal gerak: `--ease: cubic-bezier(.16,1,.3,1)`; GSAP memakai `expo.out`; hover 120–250 ms; reveal 0,8–0,9 dtk; hero words 1,05 dtk; kamera lerp 0,055/frame (pointer) dan 0,08/frame (dolly); marquee 46 dtk linear; veil rute 0,28/0,36 dtk.
 
-## 2. Token per varian (v2)
+### 1.2 Spesifikasi animasi & fallback (12 butir; detail di `desain-interaktif.md` §2)
 
-Semua nilai diambil dari blok `:root` masing-masing file (`grep ':root' docs/mockup/premium-N.html`).
-
-| Token | P1 | P2 | P3 | P4 |
+| # | Animasi | Pemicu | Durasi / easing | Fallback `prefers-reduced-motion` |
 |---|---|---|---|---|
-| `--paper` / `--bg` | `#F3EFE6` | `#0B0C0B` | `#F2EEE6` | `#0C0B09` |
-| `--paper-2` / `--bg-2` | `#ECE6D9` | `#101210` | `#EAE5DA` | `#12110E` |
-| `--surface` | — | `#131613` | — | `#16140F` |
-| `--ink` | `#191612` | `#ECE8DF` | `#16140F` | `#F3EDE1` |
-| `--ink-2` | `#3F3A31` | `#B9B5AA` | `#3E3A32` | `#C5BCA9` |
-| `--ink-3` | `#5B5447` | `#A8A192` | `#6C6658` | `#A79E8D` |
-| `--line` | `rgba(25,22,18,.16)` | `rgba(236,232,223,.11)` | `rgba(22,20,15,.13)` | `rgba(243,237,225,.10)` |
-| `--line-2` | `rgba(25,22,18,.34)` | `rgba(236,232,223,.26)` | `rgba(22,20,15,.32)` | `rgba(243,237,225,.24)` |
-| `--accent` | `#8E4F22` | `#D8B26A` | `#BE3D22` | `#DCA96E` |
-| `--accent-strong` | `#723C16` | `#E9C985` | `#9E3019` | `#EBC38D` |
-| `--accent-ink` | `#F8F3E9` | `#191408` | `#F8F3E9` | `#1B1206` |
-| `--wrap` | 1240px | 1240px | 1280px | 1200px |
-| `--gap-col` | clamp(24px,4vw,56px) | clamp(24px,4vw,56px) | clamp(24px,4vw,56px) | clamp(28px,5vw,72px) |
-| `--fs-6` (h1) | clamp(2.9rem,8.4vw,7.9rem) | clamp(2.55rem,6.4vw,5.9rem) | clamp(3rem,10.4vw,9.6rem) | clamp(2.8rem,7.6vw,7rem) |
-| `--ease` | `cubic-bezier(.16,1,.3,1)` | sama | sama | sama |
+| 1.1 | Nama hero 4 kata naik dari mask | load | 1,05 dtk, stagger 0,08, delay 0,10 · `expo.out` | langsung terlihat |
+| 1.2 | Meta + role + CTA masuk | load | 0,8 dtk, stagger 0,06, delay 0,42 · `expo.out` | langsung terlihat |
+| 1.3 | Pin hero 140% + dolly kamera (`z 10,4→8,0`, `lookAt x 0,2→1,1`) | ScrollTrigger `#stage`, scrub | scrub linear | pin dilewati; SVG statis |
+| 1.4 | Hop 1→6: node menyala berurutan (warna `--stroke → --accent`, ring 1,42×, pulse 2,2 rad/s) | progres 1.3 | lerp 0,12/frame | node statis berwarna aksen |
+| 1.5 | Hover/klik label node → node 1,3× + panel "hop" berisi fakta CV | pointer / klik `button` | 0,15 lerp · `expo.out` | tetap bisa diklik (ganti teks) |
+| 1.6 | Reveal seksi (`[data-reveal]` naik 18 px + fade) | ScrollTrigger `top 90%` | 0,9 dtk · `expo.out` | konten tampil |
+| 1.7 | Judul seksi per kata (SplitText) | `top 84%` | 0,8 dtk, stagger 0,03 · `expo.out` | tampil |
+| 1.8 | Tilt kartu proyek ±8°/±10° | pointermove di kartu | 0,6 dtk · `expo.out` | `transform: none` |
+| 1.9 | Kursor cincin 26 px, membesar 1,8× di tautan/tombol | pointermove, `(pointer:fine)` | 0,25 dtk (scale) · `--ease` | disembunyikan |
+| 1.10 | Marquee stack 19 item | CSS animation, hover pause | 46 dtk loop · linear | animasi mati |
+| 1.11 | Veil transisi antar view (`scaleY 0→1` lalu `1→0`) | klik nav/lembar | 0,28 + 0,36 dtk · `expo.inOut`/`expo.out` | ganti view instan |
+| 1.12 | Jam WITA | render | — | teks "WITA" |
 
-Aturan pakai:
-- Satu aksen per halaman. Aksen hanya untuk: tombol primer, toggle bahasa aktif, nomor seksi/indeks, garis aturan & node diagram, tautan repo/underline, penanda daftar, cincin fokus.
-- Font ter-embed sebagai `data:font/woff2` (3–4 file per varian, lisensi OFL disalin di `fonts/OFL-*.txt` kerja). Tanpa Google Fonts/CDN.
-- `overflow-x: clip` di `html`+`body`; `:focus-visible{outline:2px solid var(--accent);outline-offset:3px}`; grain overlay `body::before` (SVG feTurbulence data URI, opacity ≤ .05).
-- Spacing hanya dari skala 4px (sloplint gate 24b).
+Catatan: daftar ini spesifikasi desain; yang benar-benar terpasang di `assets/js/site.js` + `assets/css/site.css` belum diukur per animasi — **menunggu audit `t_8f0b0aec`**.
 
-### 2.1 Token P5 — satu set semantik, dua palet
+### 1.3 Kanvas 3D dan fallback
 
-Satu struktur token; hanya nilainya yang berganti. Blok `:root` = terang (P1), `[data-theme="dark"]` = gelap (P4), dan salinan gelap yang sama di `@media (prefers-color-scheme: dark)` untuk `:root:not([data-theme])` (dipakai hanya saat JS mati — CSS tidak bisa memakai ulang deklarasi selector lain).
+- Kanvas Three.js hanya di beranda, hanya **≥980 px**, hanya bila `prefers-reduced-motion` tidak aktif dan WebGL hidup. Three.js dimuat lazy (`/assets/vendor/three.topo.min.js`) — tidak diunduh di <980 px / reduced-motion.
+- Isi: 6 node topologi + 300 titik debu (README repo); kursor mengarahkan kamera.
+- Fallback ke **SVG statis** topologi: layar <980 px (vertikal), `prefers-reduced-motion`, WebGL gagal, atau JS mati. Semua konten tetap tampil karena HTML pra-render.
+- Guard yang ada di `assets/js/site.js`: `matchMedia('(min-width:980px)')` + variabel `RM` (`prefers-reduced-motion`).
 
-| Token | P5 terang (P1) | P5 gelap (P4) | Dipakai untuk |
+### 1.4 Kursor kustom
+
+- Cincin 26 px (`.ring`), membesar 1,8× di atas tautan/tombol; hanya `(pointer:fine)`.
+- Layar sentuh: disembunyikan lewat `@media(hover:none),(pointer:coarse){.ring{display:none}}`.
+
+### 1.5 Halaman error — satu templat, 6 kode
+
+- 6 file statis di path akar: `403.html` `404.html` `410.html` `500.html` `502.html` `503.html`; satu templat: header/nav → label status (`404 · Not Found`) → kode besar → `<h1>` satu kalimat → paragraf → tautan pulih (beranda, CV, proyek, bahasa lain) → kotak traceroute 6 hop → tombol **Matikan efek** → footer copyright. `meta robots noindex`. Dua bahasa dalam satu file (`data-elang-body`, ID default; tanpa JS blok ID tampil). Semua path absolut (`/assets/…`, `/cv/`, `/proyek/`).
+- **Satu aksen:** garis rute 6 hop (SVG); dash berjalan dari hop 1 dan berhenti di hop sesuai kode.
+
+| Kode | Judul ID | Hop berhenti | Penanda |
 |---|---|---|---|
-| `--bg` | `#F3EFE6` | `#0C0B09` | latar halaman |
-| `--bg-2` | `#ECE6D9` | `#12110E` | pita metrik, panel samping |
-| `--surface` | `#E7E0D1` | `#16140F` | kartu, plate diagram |
-| `--fg` | `#191612` | `#F3EDE1` | headline, teks utama |
-| `--fg-2` | `#3F3A31` | `#C5BCA9` | body, paragraf |
-| `--muted` | `#5B5447` | `#A79E8D` | label, kicker, caption |
-| `--rule` | `rgba(25,22,18,.16)` | `rgba(243,237,225,.10)` | garis dekoratif (pemisah seksi) |
-| `--rule-2` | `rgba(25,22,18,.34)` | `rgba(243,237,225,.24)` | garis dekoratif yang lebih tegas |
-| `--stroke` | `#6B6355` | `#8C8371` | **garis informasional**: stroke node `.topo`, underline tautan, border kontrol — wajib ≥3:1 |
-| `--accent` | `#8E4F22` | `#DCA96E` | aksen (satu per layar) |
-| `--accent-strong` | `#723C16` | `#EBC38D` | hover tombol/tautan |
-| `--accent-ink` | `#F8F3E9` | `#1B1206` | teks di atas `--accent` |
-| `--glow` | `rgba(190,124,64,.26)` | `rgba(220,169,110,.12)` | spotlight kursor (A11) |
-| `--glow-2` | `rgba(214,190,140,.38)` | `rgba(220,169,110,.05)` | drift glow latar (A14) |
-| `--grain-op` | `.05` | `.045` | overlay grain `body::before` |
-| `--ease` | `cubic-bezier(.16,1,.3,1)` | sama | semua animasi |
+| 404 | Tidak ada rute ke alamat ini. | 4 | `×` |
+| 403 | Firewall menolak permintaan ini. | 3 | `‖` |
+| 410 | Alamat ini sudah dihapus. | 3 | `∅` |
+| 500 | Proses gagal di server. | 5 | `↩` |
+| 502 | Gateway tidak mendapat jawaban dari hulu. | 5 | `○` |
+| 503 | Layanan sedang tidak tersedia. | 4 | `‖` |
 
-Yang tidak berganti saat mode diganti: `--font-display` (Fraunces 600), `--font-sans` (Inter 400), `--font-mono` (IBM Plex Mono 400), skala `--fs-1…--fs-6`, `--lh-*`, `--wrap:1200px`, `--gap-col:clamp(28px,5vw,72px)`, `--ease`, `--radius-1`, dan seluruh grid/breakpoint. **Tipografi sama di dua mode; hanya warna yang berganti.**
+(judul EN + label akhir: `desain-interaktif.md` §6.)
 
-`--stroke` adalah token baru P5. Alasan: `--rule`/`--rule-2` adalah garis dekoratif (boleh <3:1), sedangkan stroke node diagram dan border kontrol adalah informasi — diukur gagal 3:1 kalau memakai `--rule-2`. Nilai dipilih dari hitungan WCAG: terang `#6B6355` (4.51:1 di `--surface`, lebih tinggi di `--bg`), gelap `#8C8371` (4.91:1 di `--surface`). Swap-nya terarah: hanya `.topo rect,.topo circle` stroke, `border-bottom` tautan, dan border kontrol yang memakai `--stroke`; garis dekoratif tetap `--rule`.
+- **nginx `error_page`** (setiap kode ke file-nya + `location ~ ^/(403|404|410|500|502|503)\.html$ { internal; }`): dipasang bumi di kartu `t_54af6583` — **statusnya belum diverifikasi di dokumen ini**.
+- **Batas Cloudflare Free:** 502/503 yang lahir di edge Cloudflare (tunnel mati) tidak bisa memakai halaman kita di paket Free — pengunjung melihat halaman Cloudflare 1033. Yang bisa memakai templat kita: 404/403/410, 500 (uji), dan 503 yang dikeluarkan nginx sendiri. Batas paket, bukan pilihan desain (ADR-13).
 
-Cara komponen & animasi menyesuaikan token (tanpa aturan khusus per mode):
+## 2. Apa yang dibangun (implementasi `t_e761c8c2`, commit `83597c0` + `2afd13c`)
 
-- Semua warna di CSS memakai `var(--…)`; tidak ada hex mode-specific di komponen. Ganti mode = ganti nilai token di `<html data-theme>`.
-- A1–A9, A10 (progress bar), A11 (spotlight `--glow`), A12 (jam), A14 (drift `--glow-2` + grain `--grain-op`) jalan identik di dua mode — tidak ada animasi yang dimatikan atau diganti per mode.
-- Grain overlay memakai `--grain` (SVG feTurbulence data URI, sama di dua mode) dengan opacity `--grain-op`.
-- Diagram `.topo`: stroke node `--stroke`, isi `--surface`, label `--fg-2`/`--muted`, aksen node `--accent` — jadi terbaca di dua latar tanpa duplikat SVG.
-- Toggle: `<button data-theme-btn>` di navbar (44×44 px, ikon matahari/bulan SVG inline, `aria-pressed`, `aria-label` dwibahasa). Skrip inline di `<head>` membaca `localStorage['premium-theme']` lalu memasang `data-theme` **sebelum paint**; blok `@media (prefers-reduced-motion: reduce)` mematikan transisi 180 ms.
-- Bilingual ID/EN tetap: label toggle `Mode gelap` / `Dark mode`, `aria-label` ikut berganti saat bahasa ditukar.
+Sumber kebenaran sekarang `tools/gen.py` (menulis ulang 12 file dari satu sumber) + `assets/css/site.css` + `assets/js/site.js` + `assets/vendor/`. **Jangan sunting HTML hasil generate.**
 
-## 3. Komponen inti (v2)
-
-Kelas stabil yang dipakai keempat varian (P4 = acuan implementasi):
-
-| Komponen | Kelas | State | Catatan |
-|---|---|---|---|
-| Tombol aksi | `.btn.btn-primary` | default · hover (`--accent-strong`) · active (turun 1px) · focus-visible · disabled (opacity .45) | ≥48px tinggi |
-| Toggle bahasa | `.lang > button[data-lang-btn]` | default `--ink-3` · hover `--ink` · `[aria-pressed=true]` latar `--accent` · focus-visible | 44×44 px; klik tukar `html lang` + `aria-label` `data-en-aria` |
-| Nav anchor | `.nav a` | default `--ink-3` · hover `--ink` · focus-visible | ≥44px tinggi; mobile wrap 2 baris ≤720px |
-| Tautan teks | `.ul-link`, `.proj-link`, `.contact-mail`, `.contact-links a` | underline animasi (scaleX) / border-bottom · hover aksen | ≥44px tinggi |
-| Kartu proyek | `.proj-row` (+`data-tilt`) | hover 3D tilt halus (`--rx/--ry`), border-top aksen | 6 proyek dari daftar Sir, tautan repo publik |
-| Metrik | `.stat` (`data-count`) | angka naik saat terlihat (`tabular-nums`) | 4 kolom desktop, 2×2 ≤720px |
-| Diagram topologi | `.topo` + `.topo-m` (mobile) | path `stroke-dashoffset` draw + node stagger | SVG inline, label dua bahasa via `<tspan class=l-id/l-en>` |
-| Pita stack | `.marquee .mq-track` | scroll 48–56 dtk linear, pause saat hover | `aria-hidden`, duplikat grup untuk loop |
-| Data sheet | `.sheet` (P2/P3/P4) | statis | 6 baris fakta dari CV |
-
-## 4. Matriks animasi
-
-Engine: `ENGINE_JS` (vanilla, tanpa library) — `IntersectionObserver` (`threshold .18`), `requestAnimationFrame`, `matchMedia('(prefers-reduced-motion: reduce)')`. Easing semua `cubic-bezier(.16,1,.3,1)` (`--ease`); durasi 0.6–1.3 s; tanpa bounce. Setiap animasi adalah lapisan di atas konten yang sudah ada di DOM (progressive enhancement): tanpa JS, `html.js` tidak ada sehingga transform/opacity awal tidak berlaku.
-
-| # | Animasi | Trigger | Durasi | Easing | Fallback reduced-motion | Varian |
-|---|---|---|---|---|---|---|
-| A1 | Hero staggered reveal: eyebrow → h1 (kata naik dari mask `.w > .wi`) → role → CTA | saat load (`[data-hero].is-in`, delay `--rd` .08–.56s) | 1.05–1.15 s per kata | `--ease` | transform none, opacity 1 | P1 P2 P3 P4 |
-| A2 | SVG topologi: garis gambar diri (`pathLength=1`, `stroke-dashoffset 1→0`) lalu node muncul berurutan (`translateY 7px → 0`) | `is-in` saat plate masuk viewport (IO) | 1.25–1.3 s + node .8–.85 s, delay .05–1.2 s | `--ease` | dashoffset 0, opacity 1 | P1 P2 P3 P4 |
-| A3 | Scroll reveal per seksi (`[data-reveal]` naik 18–20px + fade) | IO, sekali jalan (`unobserve`) | .9–1.0 s | `--ease` | transform none, opacity 1 | P1 P2 P3 P4 |
-| A4 | Garis aturan menggambar (`[data-rule] scaleX 0→1`) | `is-in` seksi | 1.1–1.2 s | `--ease` | scaleX 1 | P1 P2 P3 P4 |
-| A5 | Counter angka (100+, 20–40, 3.61, MTCNA) | `[data-counts]` masuk viewport | 1.4 s rAF | ease-out quad | angka final langsung | P1 P2 P3 P4 |
-| A6 | Parallax halus (plate diagram & segel, ≤10–16px) | scroll rAF (passive) | — | linear ter-clamp | Elemen diam | P1 P2 P3 P4 |
-| A7 | Hover tilt kartu proyek (`perspective(900px) rotateX/Y ≤ ±6°`) | pointermove di kartu | .6 s | `--ease` | transform none | P1 P2 P3 P4 |
-| A8 | Underline tautan (scaleX / border-bottom) | hover / focus-visible | .5–.62 s | `--ease` | langsung | P1 P2 P3 P4 |
-| A9 | Marquee pita stack/sertifikasi (translateX -50%, loop) | CSS animation, otomatis | 48–56 s loop | linear | animasi mati | P1 P2 P3 P4 |
-| A10 | Progress bar baca (scaleX mengikuti scroll) | scroll rAF | — | linear | disembunyikan | P2 P3 P4 |
-| A11 | Spotlight kursor (radial gradient mengikuti pointer) | pointermove | .9 s fade | `--ease` | disembunyikan | P2 P4 |
-| A12 | Jam WITA (`data-clock`, "21:05 WITA") | setInterval 30 dtk | — | — | tetap teks awal | P2 P3 P4 |
-| A13 | Segel monogram berputar 360° | CSS animation | 64 s loop | linear | animasi mati | P3 |
-| A14 | Drift glow/aurora latar (radial, translate 2–3% + scale 1.05) | CSS animation alternate | 38–44 s | ease-in-out | animasi mati | P2 P3 P4 |
-
-Total per varian: P1 = A1–A9 (9), P2 = A1–A12 + A14 (13), P3 = A1–A10, A12–A14 (13), P4 = A1–A12 + A14 (13) — semuanya ≥ 6. **P5 = 13 animasi yang sama dengan P4 (A1–A12 + A14) dan jalan di dua mode**; tidak ada animasi yang dimatikan atau diganti per mode, hanya warna token yang berganti.
-
-Catatan kejujuran: `data-clock` memperbarui teks jam WITA pakai `toLocaleTimeString('id-ID',{timeZone:'Asia/Makassar'})`; tanpa JS tetap terbaca "WITA" (teks statis dari server). Semua `transition`/`animation` juga dimatikan lewat blok `@media (prefers-reduced-motion: reduce)` di CSS, bukan hanya di JS.
-
-## 5. Viewport & breakpoint
-
-| | P1 | P2 | P3 | P4 |
-|---|---|---|---|---|
-| Grid hero → 1 kolom | ≤980 | ≤980 | ≤980 | ≤980 |
-| Nav mobile | ≤720 (wrap) | ≤720 (wrap) | ≤720 (wrap) | ≤720 (wrap) |
-| Diagram mobile (`.topo-m` vertikal) | ≤640 | ≤640 | ≤640 | ≤640 |
-| Grid proyek → 1 kolom | ≤980 | ≤980 | ≤980 | ≤980 |
-| Metrik 2×2 | ≤720 | ≤720 | ≤720 | ≤720 |
-
-Rentang wajib 360–1920 px; screenshot serah 1440×900 + 390×844; rekaman 1280×720.
-
-## 6. Checklist audit angka (terukur, Chromium headless, file lokal)
-
-Alat: `node audit.js premium-N.html` (puppeteer-core + chrome-nosandbox), `sloplint … --scope page`, `ffprobe`. Output mentah: `shots/audit-premium-N.json` di workspace kerja (tidak di-commit).
-
-### 6.1 Gerbang angka
-
-| Gerbang | Target | P1 | P2 | P3 | P4 |
-|---|---|---|---|---|---|
-| Request ke domain luar saat muat | 0 | 0 | 0 | 0 | 0 |
-| Overflow horizontal 360/390/768/1024/1440/1920 | 0 px | 0 | 0 | 0 | 0 |
-| Teks kontras < AA (WCAG 2.x) | 0 elemen | 0 | 0 | 0 | 0 |
-| Kontras terendah terukur | ≥4.5:1 | 5.13 | 7.33 | 4.54 | 7.12 |
-| Target sentuh <44 px (1440 & 390) | 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
-| Terbaca tanpa JS (elemen tersembunyi CSS) | 0 | 0 (623 kata) | 0 (651) | 0 (651) | 0 (646) |
-| Animasi/transisi aktif saat reduced-motion | 0 | 0 | 0 | 0 | 0 |
-| `stroke-dashoffset` saat reduced-motion | 0 | 0 | 0 | 0 | 0 |
-| Berat beranda (target mockup ≤400 KB) | ≤400 KB | 141.259 B | 117.118 B | 147.546 B | 132.071 B |
-| sloplint FAIL / REFLEX | 0 FAIL | 0 / 0 | 0 / 0 | 0 / 2 | 0 / 0 |
-| sloplint WARN | dicatat | 3 | 3 | 3 | 3 |
-
-WARN sloplint ketiga varian = gate floor 58 (jumlah kata halaman >450 karena isi CV dua bahasa dalam satu DOM; paragraf hero 14 kata). Tidak ditutup tanpa memotong isi CV; di situs final (satu bahasa per halaman) diukur ulang. REFLEX P3 (2): label mono pada `.hero-kicker`/`.idx` — disengaja sebagai suara teknis Swiss; bukan FAIL.
-
-### 6.1b Gerbang P5 (dua mode) — kartu `t_b71c62f8`
-
-Diukur dengan `node audit.js portofolio/docs/mockup/premium-5.html evidence/audit-premium-5.json` (puppeteer-core + chrome-nosandbox, `file://`, dua kali: `prefers-color-scheme` terang dan gelap + `localStorage`), 1440×900 dan 390×844, plus `sloplint --scope page` dan `--render`. Output mentah: `evidence/audit-premium-5.json` di workspace kartu.
-
-| Gerbang | Target | P5 terang | P5 gelap |
-|---|---|---|---|
-| Request ke domain luar saat muat | 0 | 0 | 0 |
-| Overflow horizontal 360/390/768/1024/1440/1920 | 0 px | 0 / 0 / 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 / 0 / 0 |
-| Pasangan teks diukur (1440 & 390) | — | 224 / 224 | 224 / 224 |
-| Teks kontras < AA (WCAG 2.x) | 0 elemen | 0 | 0 |
-| Kontras teks terendah | ≥4.5:1 | 4.85 (`--muted` di `--surface`, label diagram) | 6.94 (`--muted` di `--surface`) |
-| Elemen grafis (stroke/fill/border) kontras <3:1 | 0 | 0 | 0 |
-| Kontras grafis terendah | ≥3:1 | 4.51 (stroke `.topo circle` di `--surface`) | 4.91 (idem) |
-| Target sentuh <44 px (1440 & 390) | 0 | 0 / 0 (22 target) | 0 / 0 (22 target) |
-| Toggle tema: ukuran & state | ≥44 px, `aria-pressed` | 44×44, `pressed=false`, label `Mode gelap` | 44×44, `pressed=true`, label `Mode gelap` |
-| Terbaca tanpa JS (tanpa `data-theme`, ikut `@media`) | 0 elemen tersembunyi | 0 (646 kata, latar `rgb(243,239,230)`) | 0 (646 kata, latar `rgb(12,11,9)`) |
-| Animasi/transisi aktif saat reduced-motion | 0 | 0 (477 elemen sampel) | 0 (478 elemen sampel) |
-| `stroke-dashoffset` saat reduced-motion | 0 | 0 | 0 |
-| Transisi ganti mode | ≤200 ms | 180 ms (`--ease`), 0 ms saat reduced-motion | 180 ms |
-| Tanpa kilatan saat muat (stored gelap, OS terang) | `data-theme` sudah gelap sebelum body ada | `themeAtBodyCreated=dark`, `bg=rgb(12,11,9)` | sama |
-| Simpanan mengalahkan preferensi OS | ya | `storedWins` → terang saat stored=light & OS gelap | ya |
-| Berat berkas (target mockup ≤400 KB) | ≤400 KB | 136.312 B | sama |
-| sloplint teks (`--scope page`) | 0 FAIL | 0 FAIL / 5 WARN | sama |
-| sloplint render (`--scope page --render`) | catat | 2 FAIL / 4 REFLEX / 5 WARN — **identik dengan P4** (warisan struktur, bukan dari mode) | sama |
-
-Catatan P5:
-- 5 WARN sloplint = 3× gate 41 `--accent-ink ~ --bg` (positif palsu berbasis nama token: pasangan tombol yang sebenarnya `--accent`/`--accent-ink` = 5.77:1 terang, 9.32:1 gelap) + 2× gate 58 (jumlah kata CV + paragraf hero 14 kata). Gate 41 bertingkat floor → tidak bisa di-waive; dicatat `known:` di stamp file.
-- 2 FAIL + 4 REFLEX tier render adalah warisan P4 apa adanya (diukur ulang pada P4: 2 FAIL / 4 REFLEX yang sama). Bukan akibat dua mode; memperbaikinya berarti mengubah struktur yang sudah dipilih Sir — diusulkan sebagai kartu terpisah bila Sir mau.
-- Dua apostrof lurus di salinan EN (`sales team's`, `project's`) diganti tipografis `’` → WARN F1 hilang.
-- `--stroke` baru (lihat §2.1): tanpa itu stroke `.topo` dan border kontrol gagal 3:1 di dua mode.
-
-### 6.2 Uji tanpa JS
-
-Salinan tiap HTML dengan `<script>` dibuang, dimuat ulang: 0 elemen `[data-reveal]`/`.wi`/`[data-rule]` tertinggal transparan, nama "Muhammad … Asdar", email, dan daftar proyek (Kedaiin, Code-Turnitin) ada di teks. Semua konten terlihat karena aturan awal hanya berlaku di bawah `html.js`.
-
-### 6.3 Uji `prefers-reduced-motion: reduce` (emulasi media)
-
-42–43 elemen sampel per varian: `animationName` = none (0 aktif), `transitionDuration` = 0s (0 aktif), opacity < 1 = 0, `stroke-dashoffset` = 0px (garis penuh). Ditambah CSS `@media (prefers-reduced-motion: reduce)` mematikan `animation`/`transition` dan `scroll-behavior:auto`.
-
-### 6.4 Rekaman scroll
-
-| File | Durasi | Resolusi | FPS | Ukuran | Audio |
-|---|---|---|---|---|---|
-| `premium-1-scroll.mp4` | 16.9 s | 1280×720 | 25 | 1.32 MB | tidak ada |
-| `premium-2-scroll.mp4` | 16.9 s | 1280×720 | 25 | 1.40 MB | tidak ada |
-| `premium-3-scroll.mp4` | 16.9 s | 1280×720 | 25 | 1.29 MB | tidak ada |
-| `premium-4-scroll.mp4` | 17.0 s | 1280×720 | 25 | 1.33 MB | tidak ada |
-| `premium-5-toggle.mp4` | 16.8 s | 1280×720 | 25 | 1.29 MB | tidak ada |
-
-Cara: CDP `Page.startScreencast` (JPEG q70) + scroll rAF halus 16 dtk, lalu `ffmpeg` h264 CRF 27 `yuv420p` `+faststart`. Semua ≤3 MB. Frame sampel 1/5/10/15 dtk diperiksa visual: hero → seksi tengah → proyek → kontak, tanpa frame kosong. Khusus `premium-5-toggle.mp4`: mulai mode terang, scroll ke ±45 %, tekan tombol toggle (navbar sticky) di tengah rekaman, lalu scroll sampai bawah dalam mode gelap — durasi scene diturunkan dari timestamp frame CDP, bukan perkiraan.
-
-### 6.5 Screenshot
-
-| File | Viewport | Ukuran |
+| Berkas | Ukuran mentah | gzip-9 |
 |---|---|---|
-| `premium-1-1440.png` / `premium-1-390.png` | 1440×900 / 390×844 | 414 KB / 132 KB |
-| `premium-2-1440.png` / `premium-2-390.png` | sama | 241 KB / 140 KB |
-| `premium-3-1440.png` / `premium-3-390.png` | sama | 204 KB / 121 KB |
-| `premium-4-1440.png` / `premium-4-390.png` | sama | 224 KB / 140 KB |
-| `premium-5-terang-1440.png` / `premium-5-terang-390.png` | sama | 227 KB / 127 KB |
-| `premium-5-gelap-1440.png` / `premium-5-gelap-390.png` | sama | 223 KB / 137 KB |
+| `index.html` | 21.862 B | 5.410 B |
+| `en/index.html` | 21.909 B | 5.349 B |
+| `cv/index.html` | 11.563 B | 3.653 B |
+| `proyek/index.html` | 7.336 B | 2.560 B |
+| `404.html` | 9.219 B | 2.101 B |
+| `assets/css/site.css` | 19.951 B | 4.856 B |
+| `assets/js/site.js` | 13.459 B | 4.975 B |
+| `assets/vendor/` — gsap 73.357 · ScrollTrigger 44.683 · SplitText 7.955 · lenis 24.636 · three.topo 555.610 | 706.241 B | 195.358 B |
+| `assets/fonts/` — 3 WOFF2 | 56.408 B | (sudah terkompresi) |
 
-## 7. Isi proyek (daftar Sir, 2026-12-22 21:15)
+Catatan ukuran: total JS (vendor + `site.js`) = **200.333 B gzip-9**. Hitung cepat transfer beranda ≥980 px = HTML 5.410 + CSS 4.856 + JS 200.333 + font 56.408 = **±267.007 B**, di atas target `spec.md` G-09 (250 KB) tetapi di bawah batas keras (400 KB); di <980 px / reduced-motion Three tidak diunduh → **±128.720 B**. Angka ini hitungan dari ukuran file di repo, **belum diukur di browser — audit**.
+
+## 3. Perbedaan mockup K1 → implementasi
+
+| Hal | Mockup (`interaktif-1.html`) | Implementasi |
+|---|---|---|
+| Konten | dirender lewat JS dari objek data | **HTML pra-render statis** per bahasa (`desain-interaktif.md` §9.1) |
+| Library | CDN jsDelivr (Three 420,4 KB gzip) | **vendor lokal + bundle esbuild** (ADR-12) |
+| Bahasa | dua bahasa di satu file via JS | dua halaman per bahasa (ADR-03) |
+| Halaman error | pemilih kode `?code=403…503` | 6 file terpisah (tanpa pemilih kode) |
+| Lembar mockup | chrome review (Beranda/Proyek/CV) | tidak ikut ke situs final |
+
+## 4. Viewport & breakpoint (terukur dari `assets/css/site.css`)
+
+| Aturan | Ambang |
+|---|---|
+| Kanvas 3D | ≥980 px, tanpa reduced-motion, WebGL hidup |
+| Fallback SVG topologi | <980 px (vertikal) / reduced-motion / WebGL gagal / tanpa JS |
+| Kursor cincin | `(pointer:fine)` saja |
+| Grid 2 kolom → 1 kolom | ≤980 px |
+| Navigasi tab disembunyikan | ≤860 px |
+| Metrik 2×2 | ≤720 px |
+| Kartu proyek 1 kolom | ≤640 px |
+| Error hero 1 kolom | ≤900 px |
+| `@media print` | sembunyikan `.bar`, `.ring`, `.veil`, `.fxbar` |
+
+Rentang wajib 360–1920 px.
+
+## 5. Angka terukur 2026-12-28 — terbukti vs belum
+
+| Klaim | Angka / hasil | Sumber |
+|---|---|---|
+| 6 halaman utama 200 | `/` 21.862 · `/en/` 21.909 · `/proyek/` 7.336 · `/en/projects/` 7.407 · `/cv/` 11.563 · `/en/cv/` 11.590 B | handoff `t_e761c8c2` (verifikasi edge) |
+| 404 kustom untuk path asing | 9.219 B (status 404) | idem |
+| File 403/410/500/502/503 ada | 200 saat diakses langsung | idem |
+| Terbaca tanpa JS | 5.345 char teks: nama, Kedaiin, MTCNA | idem |
+| canonical + hreflang | absolut (`https://dasril.my.id/…`), `id`/`en`/`x-default` | idem + repo |
+| Footer | hanya `© 2026 Muhammad Dasril Asdar` | idem + repo |
+| Tautan sertifikat PDF | 6 tautan, 200; CV PDF 71.039 B | idem |
+| CDN runtime | 0 — 5 file JS vendor + 3 lisensi di `assets/vendor/` | idem + repo |
+| JS total gzip | 200.333 B (vendor 195.358 + site.js 4.975) | ukur `gzip -9` di VM103, 2026-12-28 |
+| Transfer beranda (hitungan) | ±267 KB ≥980 px · ±129 KB <980 px | §2, belum audit |
+| `prefers-reduced-motion` | blok `@media (prefers-reduced-motion: reduce)` ada (`site.css:255`) | repo |
+| Kontras teks 4.5:1 | **belum diukur di K1** | menunggu audit `t_8f0b0aec` |
+| Target 44 px | CSS: mayoritas `min-height:44px`; **`.lang a` `min-height:40px`** → perlu diukur | repo |
+| Console error, overflow, Lighthouse | **belum diukur** | menunggu audit |
+
+## 6. Isi proyek (daftar Sir, 2026-12-22 21:15)
 
 Enam proyek, fakta dari CV + deskripsi repo; tanpa metrik karangan; tautan ke repo publik:
 
@@ -280,24 +168,19 @@ Enam proyek, fakta dari CV + deskripsi repo; tanpa metrik karangan; tautan ke re
 | 5 | Hyundai MKS | Magang PT Sinar Galesong Pratama · 2024 | `github.com/LIinz27/hyundaimks` | PHP / Laravel |
 | 6 | Code-Turnitin | Fullstack developer, skripsi · 2025-2026 | `github.com/LIinz27/Code-Turnitin` | Python / Flask / Tailwind CSS / Alpine.js |
 
-Catatan: proyek 1–4 belum ada di CV tertulis (sumber: daftar Sir); proyek 5–6 dari CV. Semua tautan publik saat kartu ini dikerjakan.
+Catatan: proyek 1–4 belum ada di CV tertulis (sumber: daftar Sir); proyek 5–6 dari CV.
 
-## 8. Serah terima ke implementer
+## 7. Terbuka
 
-1. Acuan implementasi: **`docs/mockup/premium-5.html`** (pilihan Sir 2026-12-22: satu desain, dua mode — terang P1 / gelap P4). Ambil blok token (`:root` + `[data-theme="dark"]` + salinan `@media`) dan aturannya apa adanya; jangan menulis ulang nilai hex/px. P4 tetap ada sebagai rujukan mode gelap saja.
-2. Kelas komponen stabil: `.btn.btn-primary`, `.lang button[data-lang-btn]`, `.nav a`, `.ul-link`, `.proj-row[data-tilt]`, `.proj-link`, `.stat[data-count]`, `.topo`/`.topo-m`, `.sheet`, `.marquee/.mq-track`, `.foot`, `[data-theme-btn]`.
-2b. Mode: `data-theme` di `<html>`; nilai `light`/`dark`; simpan di `localStorage['premium-theme']`; tanpa JS ikut `prefers-color-scheme` lewat `@media`. Skrip kecil di `<head>` wajib jalan sebelum paint. Toggle: `<button data-theme-btn>` 44×44, `aria-pressed`, label dwibahasa (`Mode gelap`/`Dark mode`). Transisi warna 180 ms, mati saat reduced-motion. Garis informasional (stroke diagram, underline, border kontrol) pakai `--stroke`, garis dekoratif `--rule`/`--rule-2`.
-3. Di situs final (ADR-03): dua halaman per bahasa, bukan toggle JS. Pertahankan `ENGINE_JS` hanya bila tetap vanilla & progressive enhancement; hapus blok toggle bahasa, pakai `html lang="en"` + `hreflang`.
-4. Animasi hanya lapisan: jangan pernah menaruh konten dalam keadaan `opacity:0` di CSS dasar tanpa guard `html.js`. Jaga `@media (prefers-reduced-motion: reduce)` dan blok `@media (max-width:640px)` untuk `.topo-m`.
-5. Font: embed WOFF2 OFL seperti di mockup (atau self-host); jangan ganti ke Google Fonts CDN.
-6. Path CV di CTA: `assets/cv/cv-dasril-2026-11.pdf` (sesuai `docs/spec.md` §2). Mockup memakai path ini; file PDF belum ada di repo.
-7. Foto belum ada; jangan tambah stok/avatar.
-8. Target situs final tetap ≤250 KB beranda (spec). Mockup 117–148 KB karena font ter-embed; di situs final font bisa di-cache terpisah.
+- **Audit `t_8f0b0aec` belum jalan** (menunggu `t_54af6583` nginx `error_page`). Semua butir "belum diukur" di §5 ditutup oleh kartu itu.
+- `.lang a` `min-height:40px` — di bawah target 44 px; ukur di audit sebelum diperbaiki.
+- Beranda ≥980 px di atas target G-09 (hitungan ±267 KB, target 250 KB, batas keras 400 KB). Keputusan naik/tidak dicatat dengan angka audit.
+- Nginx `error_page` untuk 6 kode: di luar dokumen ini (kartu bumi `t_54af6583`).
+- Foto profil: K1 tidak memakai foto (media utamanya topologi 3D); `profil-2026-12.jpeg` tetap ada di vault bila nanti perlu.
+- Klaim di tabel 1.2 (per animasi) belum diuji satu per satu.
 
-## 9. Terbuka
+## 8. Sejarah versi (ringkas)
 
-- Pilihan final Sir 2026-12-22 = **P5 dua mode** (bukan P4 saja): mode terang P1 Editorial Ivory, mode gelap P4 Charcoal Ivory. P1–P4 tetap ada sebagai riwayat review.
-- Halaman `/cv/` dan `/proyek/` belum dimockup (tunggu implementasi).
-- `docs/spec.md` non-goal "animasi berat" perlu diamandemen di kartu terpisah (bukan di sini).
-- Tahun Race Engineer belum ada di sumber — ditampilkan tanpa tahun di mockup.
-- sloplint tier render P5 masih 2 FAIL + 4 REFLEX warisan P4 (kepadatan kata per layar, hero 3 blok teks, teks 10.6 px, seksi tipis). Perlu kartu desain terpisah bila Sir mau struktur dirapatkan; bukan gerbang dua mode.
+- **v1 — 2026-12-22** (commit `ab70583`): 3 varian — V1 Topologi (`#5FE0A8`), V2 Log Lapangan (`#FFB454`), V3 Papan Sistem (`#6CC7FF`). **Ditolak Sir** ("gak ada semua jelek terlalu template"); file `docs/mockup/varian-*.html` disimpan sebagai riwayat review.
+- **v2 — 2026-12-22** (commit `2790109`, lalu `446bbcf`): 4 varian premium P1 Editorial Ivory, P2 Blueprint Charcoal, P3 Swiss Atelier, P4 Charcoal Ivory (dipilih Sir) → lalu P5 dua mode terang P1 / gelap P4 dengan toggle + `localStorage` (`mockup/premium-5.html`, `build_p5.py`). **Digantikan v3**; isi lengkap + matriks 14 animasi A1–A14 lama: `git show 446bbcf:docs/design.md`.
+- **v3 — 2026-12-28** (dokumen ini): KONSTELASI HOP (K1), mode gelap saja, library vendor + build step (ADR-12), halaman error 6 kode (ADR-13).
