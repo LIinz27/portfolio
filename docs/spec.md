@@ -195,7 +195,7 @@ Diukur di mesin build (VM103) atau lewat tunnel, bukan diklaim dari ingatan. Amb
 | G-16 | Halaman error 6 kode (baru v1.4) | `curl -sI` tiap kode lewat nginx (atau path uji); cek file ada, `noindex`, status HTTP sesuai kode, tautan pulih | 403/404/410/500/502/503 ada; 404 mengembalikan 404 (bukan 200); 0 tautan rusak; tanpa JS tetap terbaca |
 | G-17 | Kanvas 3D hanya desktop (baru v1.4) | Viewport 390 & emulasi reduced-motion: periksa apakah `three.topo.min.js` diminta / `canvas` ada | 0 request Three dan 0 `canvas` di <980 px & reduced-motion; SVG statis tampil |
 
-**Catatan G-09 (v1.4).** Angka dari ukuran file di repo (gzip-9, 2026-12-28): HTML 5.410 + CSS 4.856 + JS 200.333 (vendor 195.358 + `site.js` 4.975) + font 56.408 = **±267.007 B** di ≥980 px (Three.js 138.287 B ikut dimuat); di <980 px / reduced-motion Three tidak diunduh → **±128.720 B**. Artinya beranda desktop **di atas target 250 KB** tetapi di bawah batas keras 400 KB. Ini hitungan dari file, belum diukur di browser — angka final + keputusan naik/tidak dicatat di audit `t_8f0b0aec`.
+**Catatan G-09 (v1.4).** Angka dari ukuran file di repo (gzip-9, 2026-12-28): HTML 5.410 + CSS 4.856 + JS 200.333 (vendor 195.358 + `site.js` 4.975) + font 56.408 = **±267.007 B** di ≥980 px (Three.js 138.287 B ikut dimuat); di <980 px / reduced-motion Three tidak diunduh → **±128.720 B**. Artinya beranda desktop **di atas target 250 KB** tetapi di bawah batas keras 400 KB. Ini hitungan dari file, belum diukur di browser — angka final di audit `t_8f0b0aec` (C1: JS gzip 195,6 KB; C2: transfer 276 KB di 1440) dan keputusan direktur: **diterima** (masih di bawah batas keras 400 KB), dicatat di `docs/audit-interaktif-k1-ulang.md` §5.
 
 **Catatan G-15 (v1.4).** Mode terang dan perbandingan dua salinan palet dicabut bersama toggle (ADR-10). Baseline terukur v1.3 dari mockup P5 tidak berlaku untuk K1; kontras K1 **belum diukur** — menunggu audit.
 
@@ -207,10 +207,10 @@ Gerbang L2 (F-09..F-12) hanya diukur kalau fiturnya dikerjakan; tidak boleh menu
 
 | Hal | Status per 2026-12-28 |
 |---|---|
-| Repo `LIinz27/portfolio` | `main` per 28 Des memuat: K1 (`83597c0` redesign + `2afd13c` cache-bust), `fcf8faa` (DEPLOY: nginx `error_page` 6 kode), dan dokumen v1.4 ini; sebelumnya `20360b5` (3 mockup interaktif), `ec020f6` (riset interaktif v2) |
+| Repo `LIinz27/portfolio` | `main` per 28 Des memuat: K1 (`83597c0` redesign + `2afd13c` cache-bust), `fcf8faa` (DEPLOY: nginx `error_page` 6 kode), `3ee5caf` (fix B1/C3/C5), `099c353` (deploy: `tools/` + `docs/` tidak disajikan, `bash tools/deploy.sh` satu pintu), dan dokumen v1.4 ini; sebelumnya `20360b5` (3 mockup interaktif), `ec020f6` (riset interaktif v2) |
 | `docs/` | `design.md` **v3 (KONSTELASI HOP)**; `spec.md` **v1.4**; `adr.md` **v1.4** (ADR-10..13); `desain-interaktif.md` v1; `riset-interaktif.md` v2; `DEPLOY.md`; `mockup/interaktif-{1,2,3}.html` + `-error.html` |
 | Kode situs | 6 halaman utama + 6 halaman error; tema gelap saja; library vendor lokal (`assets/vendor/`); generator `tools/gen.py`; build vendor `tools/build-vendor.sh` |
-| Audit | **Sedang berjalan** — kartu `t_8f0b0aec` (sela) `running` sejak 2026-12-28 |
+| Audit | **Selesai — LULUS DENGAN CATATAN (0 bloker, 4 catatan informasi)** per `docs/audit-interaktif-k1-ulang.md` (`t_1aa908db`, 2026-12-28): audit pertama `t_8f0b0aec` TOLAK (B1 + C3/C5) → fix `3ee5caf` → audit ulang LULUS; C1/C2 **diterima direktur**. Tindak lanjut N1 (`tools/` + `docs/` tidak disajikan) selesai di `099c353` |
 | nginx `error_page` 6 kode | Terpasang 2026-12-28 (`t_54af6583` bumi, commit `fcf8faa`): `error_page` 6 kode → file `internal` + header keamanan + `X-Robots-Tag: noindex`. Uji lokal: status sesuai kode, ukuran 9.108–9.232 B; edge: 403/410/500/503/404 lolos, **502 dari origin diganti halaman Cloudflare (16 B)** — batas Free |
 | CV | Angka CV tidak diubah v1.4; PDF `assets/cv/cv-dasril-2026-12.pdf` 71.039 B (200) |
 | VM101 app-server | nginx menyajikan situs; `cloudflared` tunnel aktif untuk `dasril.my.id` (menurut deploy 2026-12-23; cek ulang di audit) |
@@ -218,4 +218,4 @@ Gerbang L2 (F-09..F-12) hanya diukur kalau fiturnya dikerjakan; tidak boleh menu
 | Foto | Tidak dipakai di K1 |
 | Repo privat | 8 dari 22 repo di akun; tidak ditampilkan dan tidak disebut namanya di dokumen publik ini |
 
-Kartu terkait: `t_70fd6e15` (init repo) · `t_ca658ba8` (desain v1, ditolak) · `t_28d2d6fb` (redesign premium, P4) · `t_20d9b960` (spec+ADR v1.2) · `t_b71c62f8` (mockup P5) · `t_985415aa` (spec+ADR v1.3) · `t_8b1dcb17` (riset interaktif v2) · `t_c1efbac8` (3 kandidat + mockup interaktif) · `t_e761c8c2` (implementasi K1) · `t_54af6583` (nginx error_page) · `t_8f0b0aec` (audit) · `t_7ec1c1a6` (dokumen v1.4 ini).
+Kartu terkait: `t_70fd6e15` (init repo) · `t_ca658ba8` (desain v1, ditolak) · `t_28d2d6fb` (redesign premium, P4) · `t_20d9b960` (spec+ADR v1.2) · `t_b71c62f8` (mockup P5) · `t_985415aa` (spec+ADR v1.3) · `t_8b1dcb17` (riset interaktif v2) · `t_c1efbac8` (3 kandidat + mockup interaktif) · `t_e761c8c2` (implementasi K1) · `t_54af6583` (nginx error_page) · `t_8f0b0aec` (audit) · `t_7ec1c1a6` (dokumen v1.4 ini) · `t_53742e64` (fix B1/C3/C5) · `t_1aa908db` (audit ulang: LULUS DENGAN CATATAN) · `t_0457cd86` (deploy N1) · `t_e9e31b0e` (dokumen ini, 28 Des 2026).

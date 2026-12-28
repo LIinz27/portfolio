@@ -1,6 +1,6 @@
 # DEPLOY — situs portofolio (VM101 + Cloudflare Tunnel)
 
-Status per 2026-12-28: **web server nginx hidup di VM101 + tunnel `cloudflared-portofolio` enabled+active (tunnel remote-managed via token); `https://www.dasril.my.id/` 200 lewat tunnel; 404/403/410/500/502/503 dipetakan ke halaman error K1 lewat `error_page` (lihat bagian Halaman error kustom)**.
+Status per 2026-12-28: **web server nginx hidup di VM101 + tunnel `cloudflared-portofolio` enabled+active (tunnel remote-managed via token); `https://www.dasril.my.id/` 200 lewat tunnel; 404/403/410/500/502/503 dipetakan ke halaman error K1 lewat `error_page` (lihat bagian Halaman error kustom)**. Deploy satu pintu `bash tools/deploy.sh`; `tools/` dan `docs/` tidak disajikan publik (N1 audit ulang, commit `099c353`).
 Domain `dasril.my.id` aktif di Cloudflare (NS `ali`/`toby.ns.cloudflare.com`). Tunnel diatur remote dari dashboard Cloudflare (ingress di sisi Cloudflare, **tanpa `config.yml`**; token di `/etc/cloudflared/tunnel.env`). DNS apex `@` dan `www` sama-sama CNAME proxied ke tunnel; HTTPS publik 200 untuk keduanya — uji apex lewat DoH / `curl --resolve` karena resolver lokal homelab kadang masih NODATA (lihat Troubleshooting).
 
 ## Prasyarat
@@ -8,12 +8,12 @@ Domain `dasril.my.id` aktif di Cloudflare (NS `ali`/`toby.ns.cloudflare.com`). T
 | Kebutuhan | Detail |
 |---|---|
 | Akses SSH ke VM101 | `ssh liinz@192.168.11.101`, user `liinz` punya sudo NOPASSWD; entri `~/.ssh/config` dengan `Host vm101` (lihat bagian 2) memudahkan rsync |
-| Mesin build | VM103 (`ssh dev`, `~/projects/portofolio`) — situs statis tanpa build step; yang dikirim isi repo apa adanya |
+| Mesin build | VM103 (`ssh dev`, `~/projects/portofolio`) — situs statis; build step esbuild hanya untuk bundle library vendor (ADR-12, `tools/build-vendor.sh`), hasil build ikut repo di `assets/vendor/`; yang dikirim ke VM101 = isi repo minus exclude `tools/deploy.sh` |
 | Paket web server | `nginx-light` (apt, Ubuntu 24.04) → `/usr/sbin/nginx`, unit bawaan `nginx.service` ke `/lib/systemd/system/nginx.service`, port `:80` |
 | Binary cloudflared | paket deb resmi Cloudflare (`cloudflared-linux-amd64.deb`, versi saat ini 2026.12.2 → `/usr/bin/cloudflared`), atau binary static `cloudflared-linux-amd64` |
 | Akun Cloudflare + zone | akun Cloudflare dengan zone `dasril.my.id` aktif (nameserver sudah diarahkan ke Cloudflare); dibutuhkan hanya untuk tunnel + DNS |
 | rsync | di VM103 (`rsync` atau GNU tar/ssh sebagai cadangan), di VM101 untuk `--rsync-path="sudo rsync"` |
-| Tidak butuh | port forward router (tunnel = outbound), cert TLS di VM101 (TLS ditangani Cloudflare edge), Node/build tool (situs statis murni) |
+| Tidak butuh | port forward router (tunnel = outbound), cert TLS di VM101 (TLS ditangani Cloudflare edge), Node/build tool di VM101 (build step esbuild cuma di VM103; hasil build ikut repo di `assets/vendor/`) |
 
 ## Arsitektur
 
@@ -24,7 +24,7 @@ Internet ──HTTPS──> Cloudflare edge ──tunnel (outbound)──> cloud
                                                         nginx :80 /srv/portofolio
 ```
 
-- Situs statis murni, tanpa build step. Yang di-deploy = isi repo apa adanya, minus `.git/`, `docs/`, `tools/`, `README.md`, `.gitignore` (plus `node_modules/`, `vendor/`, `.cache/` kalau ada).
+- Situs statis; build step hanya untuk bundle library vendor (esbuild, ADR-12, `tools/build-vendor.sh` → `assets/vendor/`, hasil build ikut repo sehingga runtime tidak butuh Node). Yang di-deploy = isi repo apa adanya lewat `bash tools/deploy.sh`, minus `.git/`, `docs/`, `tools/`, `README.md`, `.gitignore` (plus `node_modules/`, `vendor/`, `.cache/` kalau ada) — keputusan N1 (audit ulang): `tools/` dan `docs/` tidak disajikan publik.
 - `tools/` (gen.py, build-vendor.sh, three-entry.js, deploy.sh) dan `docs/` (audit, mockup, screenshot, dokumen internal) **tidak publik** — lihat bagian "N1 (audit ulang) — tools/ dan docs/ tidak disajikan".
 - Tidak ada port forward di router. `cloudflared` hanya membuat koneksi keluar ke Cloudflare.
 - nginx listen di `:80` pada semua interface (bisa diakses dari LAN untuk pratinjau); ingress tunnel (remote config) mengarah ke `http://localhost:80`.
