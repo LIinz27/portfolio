@@ -77,7 +77,7 @@ function initGL(stage){
       document.head.appendChild(s);
     });
   };
-  load('/assets/vendor/three.topo.min.js').then(function(){
+  load(data.three || '/assets/vendor/three.topo.min.js').then(function(){
     var THREE = window.THREE;
     if (!THREE) return;
     var renderer;

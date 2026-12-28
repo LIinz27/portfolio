@@ -6,11 +6,19 @@ sebagai HTML pra-render penuh: konten tetap terbaca tanpa JS.
 
 Jalankan dari root repo:  python3 tools/gen.py
 """
+import hashlib
 import html
 import json
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+
+def asset(rel):
+    """URL aset + hash isi (?h=xxxxxxxx) supaya cache edge (7 hari) tidak menyajikan versi lama."""
+    p = ROOT / rel
+    h = hashlib.sha1(p.read_bytes()).hexdigest()[:8] if p.exists() else "00000000"
+    return "/%s?h=%s" % (rel, h)
 
 CVPDF = "/assets/cv/cv-dasril-2026-12.pdf"
 ORIGIN = "https://dasril.my.id"
@@ -1367,12 +1375,12 @@ def head(lang, page, title, desc, pair, path):
         '<link rel="preload" href="/assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>',
         '<link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>',
         '<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">',
-        '<link rel="stylesheet" href="/assets/css/site.css">',
-        '<script src="/assets/vendor/gsap.min.js" defer></script>',
-        '<script src="/assets/vendor/ScrollTrigger.min.js" defer></script>',
-        '<script src="/assets/vendor/SplitText.min.js" defer></script>',
-        '<script src="/assets/vendor/lenis.min.js" defer></script>',
-        '<script src="/assets/js/site.js" defer></script>',
+        '<link rel="stylesheet" href="%s">' % asset("assets/css/site.css"),
+        '<script src="%s" defer></script>' % asset("assets/vendor/gsap.min.js"),
+        '<script src="%s" defer></script>' % asset("assets/vendor/ScrollTrigger.min.js"),
+        '<script src="%s" defer></script>' % asset("assets/vendor/SplitText.min.js"),
+        '<script src="%s" defer></script>' % asset("assets/vendor/lenis.min.js"),
+        '<script src="%s" defer></script>' % asset("assets/js/site.js"),
         "</head>",
     ]
     return "\n".join(out)
@@ -1527,7 +1535,7 @@ def home_main(lang):
     mq = "".join('<span class="mq-item">%s</span>' % t(m["t"]) for m in c["marquee"])
     hero = c["hero"]
     hop0 = c["hopFacts"][0]
-    hop_json = json.dumps({"nodes": c["nodes"], "facts": [h[1] for h in c["hopFacts"]]}, ensure_ascii=False).replace("</", "<\\/")
+    hop_json = json.dumps({"nodes": c["nodes"], "facts": [h[1] for h in c["hopFacts"]], "three": asset("assets/vendor/three.topo.min.js")}, ensure_ascii=False).replace("</", "<\\/")
     return """
   <section class="hero" id="top" aria-labelledby="h1">
     <div class="stage" id="stage">
@@ -1834,7 +1842,7 @@ def error_doc(code):
         '<link rel="preload" href="/assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>',
         '<link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>',
         '<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">',
-        '<link rel="stylesheet" href="/assets/css/site.css">',
+        '<link rel="stylesheet" href="%s">' % asset("assets/css/site.css"),
         "</head>",
         "<body>",
         body,
