@@ -310,12 +310,12 @@ function palItems(){
   var home = pageEl('home', lang);
   var secNames = ['tentang','keahlian','pengalaman','proyek-h','sertifikasi','pendidikan','konsol','kontak'];
   secNames.forEach(function(nm){
-    if (!home) return;
-    var el = home.querySelector('[data-sec="' + nm + '"]'); if (!el) return;
+    /* di beranda: hanya seksi yang ada di halaman; di halaman lain: semua seksi beranda (navigasi) */
+    var el = home ? home.querySelector('[data-sec="' + nm + '"]') : null;
+    if (home && !el) return;
     var title = (SEC_LABELS[lang] && SEC_LABELS[lang][nm]) || nm;
     items.push({type:'sec', title:title, k:t.kSec, key:(nm + ' bagian section ' + title).toLowerCase(),
       run:function(){
-        var el = home && home.querySelector('[data-sec="' + nm + '"]');
         if (el) { el.scrollIntoView({block:'start'}); try { history.replaceState(null, '', '#' + nm); } catch(e){} }
         else location.href = pageUrl('home', lang) + '#' + nm;
       }});
