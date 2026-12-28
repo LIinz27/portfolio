@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="id" data-view="home" data-lang="id" data-c="r2-2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Dasril Asdar · kandidat r2-2 RUMAH GELAP (mockup)</title>
+<meta name="description" content="Mockup kandidat 2-2 RUMAH GELAP: gelap hangat dengan satu lampu safelight, foto profil sebagai material utama (mask reveal 0,9 dtk, duotone redup ke warna penuh), gerak GSAP ScrollTrigger.">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · rupa · kandidat r2-2 RUMAH GELAP · scope page · mockup putaran 2 untuk dipilih Sir */
+/* critique: gelap #0B0A09 + satu lampu safelight #E4572E; foto profil jadi material utama (sapuan mask 0,9 dtk, duotone redup -> warna penuh saat hover); GSAP core+ScrollTrigger dari CDN; tanpa 3D/pin/kursor kustom; known: label status error satu-satunya mono di atas judul */
+:root{
+  --bg:#0B0A09; --bg-2:#12100E; --surface:#171412; --fg:#F3EBDD; --fg-2:#CEC2AF; --muted:#9C9080;
+  --rule:rgba(243,235,221,.13); --rule-2:rgba(243,235,221,.28); --stroke:#8B7F6E;
+  --safelight:#E4572E; --safelight-2:#F5895F; --ink-on:#180A05; --bar-bg:#12100E; --glow-soft:rgba(228,87,46,.30); --scrim-top:rgba(228,87,46,.20); --scrim-bot:rgba(11,10,9,.35);
+  --ease:cubic-bezier(.22,.61,.36,1); --t-hover:220ms; --t-mask:900ms;
+  --font-display:"Playfair Display",Georgia,serif; --font-body:"Inter",system-ui,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,monospace;
+  --wrap:1200px; --gutter:clamp(18px,4vw,48px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{overflow-x:clip;scroll-behavior:smooth}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:1.0625rem;line-height:1.58;-webkit-font-smoothing:antialiased;padding-bottom:84px}
+body::after{content:"";position:fixed;inset:0;z-index:40;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,p,figure,dl,dd,dt,ul{margin:0}
+ul{padding:0;list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--safelight-2);outline-offset:3px}
+.wrap{width:min(100% - 2*var(--gutter),var(--wrap));margin-inline:auto;position:relative;z-index:2}
+.skip{position:absolute;left:-999px;top:0;background:var(--fg);color:var(--bg);padding:12px 16px;z-index:99}
+.skip:focus{left:12px;top:12px}
+.mono{font-family:var(--font-mono);font-size:.78rem;color:var(--muted);letter-spacing:.01em;font-variant-numeric:tabular-nums}
+/* ---------- header ---------- */
+.top{border-bottom:1px solid var(--rule);position:relative;z-index:5;background:var(--bg)}
+.top-in{display:flex;align-items:center;gap:28px;min-height:68px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-size:.95rem;color:var(--fg-2)}
+.brand b{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:1px solid var(--safelight);border-radius:50%;font-family:var(--font-mono);font-size:.7rem;font-weight:500;color:var(--safelight-2);letter-spacing:.04em}
+.nav{display:flex;gap:24px;margin-left:auto;font-size:.92rem;color:var(--fg-2)}
+.nav a{text-decoration:none;padding:8px 0;border-bottom:1px solid transparent;transition:color var(--t-hover) var(--ease),border-color var(--t-hover) var(--ease)}
+.nav a:hover{color:var(--fg);border-bottom-color:var(--safelight)}
+.nav a[aria-current="page"]{color:var(--fg);border-bottom-color:var(--fg)}
+.lang{display:flex;gap:4px}
+.lang button{min-width:44px;min-height:44px;border:1px solid var(--rule-2);border-radius:999px;font-family:var(--font-mono);font-size:.76rem;color:var(--muted);transition:background-color var(--t-hover) var(--ease),color var(--t-hover) var(--ease),border-color var(--t-hover) var(--ease)}
+.lang button[aria-pressed="true"]{background:var(--safelight);border-color:var(--safelight);color:var(--ink-on)}
+.btn:active{translate:0 1px}
+.lnk:active,.nav a:active{color:var(--safelight-2)}
+button:disabled,.btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
+.lang button:not([aria-pressed="true"]):hover{border-color:var(--safelight-2);color:var(--fg)}
+@media (max-width:1020px){.nav{display:none}.brand{margin-right:auto}}
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,6.6fr) minmax(0,5.4fr);column-gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(24px,4.5vh,52px) clamp(32px,5vh,60px)}
+.hero-copy{min-width:0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 24px;margin-bottom:20px}
+.hero-meta span{font-family:var(--font-mono);font-size:.78rem;color:var(--fg-2)}
+.hero-meta span:first-child::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--safelight);margin-right:8px;vertical-align:1px}
+.h1{text-wrap:balance;font-family:var(--font-display);font-weight:700;font-size:clamp(2.9rem,7.4vw,6.2rem);line-height:.98;letter-spacing:-.02em;overflow-wrap:break-word;min-width:0}
+.role{font-family:var(--font-display);font-style:italic;font-size:clamp(1.1rem,1.8vw,1.5rem);line-height:1.3;max-width:30ch;margin-top:20px;color:var(--fg-2)}
+.acts{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:28px}
+.hero-photo{position:relative;min-width:0}
+.photo{position:relative;overflow:hidden;aspect-ratio:440/519;background:var(--bg-2);clip-path:inset(0 0 0 0)}
+.photo::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,var(--scrim-top),rgba(11,10,9,0) 52%,var(--scrim-bot))}
+.photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(.55) sepia(.28) contrast(1.05) brightness(.92);transition:filter .7s var(--ease)}
+.hero-photo:hover .photo img,.hero-photo:focus-within .photo img{filter:grayscale(0) sepia(0) contrast(1.02) brightness(1)}
+.cap{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-family:var(--font-mono);font-size:.72rem;color:var(--muted)}
+@media (max-width:840px){
+  .hero{grid-template-columns:minmax(0,1fr);row-gap:28px}
+  .hero-photo{max-width:330px}
+}
+/* ---------- tombol ---------- */
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 24px;border-radius:999px;background:var(--safelight);color:var(--ink-on);font-weight:600;font-size:.96rem;text-decoration:none;transition:background-color var(--t-hover) var(--ease),color var(--t-hover) var(--ease)}
+.btn:hover{background:var(--fg);color:var(--bg)}
+.btn-ghost{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1px var(--rule-2)}
+.btn-ghost:hover{background:var(--fg);color:var(--bg)}
+.lnk{display:inline-flex;align-items:center;min-height:44px;font-size:.96rem;color:var(--fg-2);text-decoration:none;border-bottom:1px solid var(--rule-2);transition:color var(--t-hover) var(--ease),border-color var(--t-hover) var(--ease)}
+.lnk:hover{color:var(--safelight-2);border-bottom-color:var(--safelight)}
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule-2);border-bottom:1px solid var(--rule-2)}
+.stat{padding:20px 20px 24px 0;min-width:0}
+.stat + .stat{padding-left:20px;border-left:1px solid var(--rule)}
+.stat b{font-variant-numeric:tabular-nums;display:block;font-family:var(--font-display);font-weight:700;font-size:clamp(2.1rem,4.6vw,3.4rem);line-height:1;letter-spacing:-.01em;white-space:nowrap}
+.stat span{display:block;margin-top:8px;font-size:.86rem;color:var(--muted);line-height:1.35}
+@media (max-width:680px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat:nth-child(3){border-left:0;padding-left:0}.stat:nth-child(n+3){border-top:1px solid var(--rule)}}
+/* ---------- seksi ---------- */
+.sec{padding-block:clamp(44px,7.5vh,84px)}
+.sec + .sec{border-top:1px solid var(--rule)}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:20px;margin-bottom:28px}
+.h2{text-wrap:balance;font-family:var(--font-display);font-weight:700;font-size:clamp(2rem,4.4vw,3.5rem);line-height:1.02;letter-spacing:-.02em;overflow-wrap:break-word;min-width:0}
+.lead{font-size:clamp(1.16rem,1.8vw,1.45rem);line-height:1.5;max-width:48ch;color:var(--fg)}
+.about{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,3.6vw,56px);align-items:start}
+.facts{border-top:1px solid var(--rule-2)}
+.facts div{display:grid;grid-template-columns:minmax(0,5.4rem) minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.facts dt{font-family:var(--font-mono);font-size:.72rem;color:var(--muted);padding-top:4px}
+.facts dd{font-size:.95rem;line-height:1.4;color:var(--fg-2)}
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.4vw,36px)}
+.skill{border-top:1px solid var(--rule-2);padding-top:16px;min-width:0}
+.skill-no{font-family:var(--font-mono);font-size:.76rem;color:var(--safelight-2)}
+.skill h3{font-family:var(--font-display);font-weight:700;font-size:1.3rem;line-height:1.12;margin-top:8px}
+.skill-list{margin-top:12px;display:grid;gap:8px}
+.skill-list li{display:grid;grid-template-columns:2.9rem minmax(0,1fr);gap:8px;font-size:.92rem;line-height:1.35;color:var(--fg-2)}
+.skill-list .mono{font-size:.68rem;padding-top:4px}
+.jobs{display:grid;gap:32px}
+.job{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(20px,3vw,44px);border-top:1px solid var(--rule-2);padding-top:20px}
+.job h3{font-family:var(--font-display);font-weight:700;font-size:clamp(1.4rem,2.3vw,1.85rem);line-height:1.05}
+.job .mono{display:block;margin-top:8px;font-size:.74rem}
+.job-role{font-weight:600;font-size:.98rem;color:var(--fg)}
+.job ul{margin-top:12px;display:grid;gap:8px;padding-left:20px;list-style:disc}
+.job li{font-size:.96rem;line-height:1.5;color:var(--fg-2)}
+.frames{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.frame{position:relative;border:1px solid var(--rule-2);background:var(--surface);padding:20px 20px 20px;display:flex;flex-direction:column;gap:8px;min-width:0;transition:border-color var(--t-hover) var(--ease),translate var(--t-hover) var(--ease)}
+.frame:hover{border-color:var(--safelight);translate:0 -3px}
+.frame-top{display:flex;justify-content:space-between;gap:12px;font-family:var(--font-mono);font-size:.72rem;color:var(--muted)}
+.frame h3{font-family:var(--font-display);font-weight:700;font-size:clamp(1.35rem,2.2vw,1.75rem);line-height:1.08;margin-top:2px}
+.frame .frole{font-size:.84rem;color:var(--muted)}
+.frame p{font-size:.94rem;line-height:1.48;color:var(--fg-2)}
+.frame-foot{margin-top:auto;padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.frame-foot .mono{font-size:.7rem}
+.frame-link{font-size:.88rem;font-weight:600;color:var(--safelight-2);text-decoration:none;border-bottom:1px solid var(--safelight);padding:4px 0;transition:color var(--t-hover) var(--ease)}
+.frame-link:hover{color:var(--fg)}
+.certlist{border-top:1px solid var(--rule-2)}
+.cert{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) auto;gap:16px 24px;padding:16px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.cert h3{font-family:var(--font-display);font-weight:700;font-size:1.22rem;line-height:1.15}
+.cert p{font-size:.93rem;line-height:1.45;color:var(--fg-2)}
+.cert-links{display:flex;flex-direction:column;gap:2px;align-items:flex-start}
+.cert-links a{font-size:.86rem}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3.6vw,56px)}
+.edu-row{padding:12px 0;border-bottom:1px solid var(--rule)}
+.edu-row h3{font-weight:600;font-size:1.02rem}
+.edu-row p{font-size:.93rem;color:var(--fg-2);margin-top:4px}
+.cbox{border-top:1px solid var(--rule-2);padding-top:28px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:end}
+.mail{display:inline-block;font-family:var(--font-display);font-weight:700;font-size:clamp(1.5rem,3.2vw,2.6rem);line-height:1.1;text-decoration:none;border-bottom:2px solid var(--safelight);overflow-wrap:anywhere}
+.mail:hover{color:var(--safelight-2)}
+.cbox-acts{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:flex-end}
+/* halaman dalam */
+.page-h{padding-block:clamp(32px,5.5vh,60px) clamp(20px,3vh,36px);display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(20px,3vw,44px);align-items:end;border-bottom:1px solid var(--rule-2)}
+.page-h .h1{font-size:clamp(2.8rem,7vw,5.4rem)}
+.page-intro{font-size:1.02rem;line-height:1.55;color:var(--fg-2);max-width:50ch}
+.prj-full{padding-block:28px;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(20px,3vw,48px)}
+.prj-full h2{font-family:var(--font-display);font-weight:700;font-size:clamp(1.6rem,2.8vw,2.3rem);line-height:1.04}
+.prj-full .long{display:grid;gap:8px;padding-left:20px;list-style:disc}
+.prj-full .long li{line-height:1.5;color:var(--fg-2)}
+.prj-full .meta{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 20px}
+.cv-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:start;padding-block:clamp(32px,5vh,56px) 24px;border-bottom:1px solid var(--rule-2)}
+.cv-role{font-family:var(--font-display);font-style:italic;font-size:1.15rem;color:var(--fg-2);margin-top:12px}
+.cvcard{border-top:1px solid var(--rule-2);padding:16px 0 20px;min-width:0}
+.cvcard h3{font-family:var(--font-display);font-weight:700;font-size:1.25rem;line-height:1.15}
+.cvcard .role{font-size:.84rem;color:var(--muted);margin-top:4px}
+.cvcard p{margin-top:8px;font-size:.94rem;line-height:1.5;color:var(--fg-2)}
+.cvcard .num{font-family:var(--font-mono);font-size:.72rem;color:var(--safelight-2)}
+/* footer */
+.foot{border-top:1px solid var(--rule-2);margin-top:12px;position:relative;z-index:2}
+.foot-in{display:flex;flex-wrap:wrap;gap:8px 28px;padding-block:20px;font-family:var(--font-mono);font-size:.72rem;color:var(--muted)}
+.foot-in a{text-decoration:none;border-bottom:1px solid var(--rule-2)}
+/* mockbar */
+.mockbar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:2px;padding:4px;border:1px solid var(--rule-2);border-radius:999px;background:var(--bar-bg)}
+.mockbar-tag{font-family:var(--font-body);font-size:.72rem;color:var(--muted);padding:0 12px;white-space:nowrap}
+.mockbar button{min-height:40px;padding:0 16px;border-radius:999px;font-size:.86rem;color:var(--fg-2);transition:background-color var(--t-hover) var(--ease),color var(--t-hover) var(--ease)}
+.mockbar button[aria-pressed="true"]{background:var(--safelight);color:var(--ink-on)}
+.mockbar button:not([aria-pressed="true"]):hover{background:var(--surface);color:var(--fg)}
+@media (max-width:560px){.mockbar-tag{display:none}}
+/* error */
+.err{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);padding-block:clamp(32px,6vh,64px) 40px;align-items:start}
+.err-status{font-family:var(--font-mono);font-size:.8rem;color:var(--safelight-2)}
+.err-code{font-variant-numeric:tabular-nums;font-family:var(--font-display);font-weight:700;font-size:clamp(8rem,25vw,18rem);line-height:.8;letter-spacing:-.02em;margin-top:12px;position:relative;display:inline-block}
+.err-code::before{content:"";position:absolute;inset:-14% -10%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,var(--glow-soft),rgba(228,87,46,0) 72%);pointer-events:none}
+.err-title{text-wrap:balance;font-family:var(--font-display);font-weight:700;font-size:clamp(1.7rem,3.4vw,2.7rem);line-height:1.05;margin-top:16px;max-width:22ch}
+.err-p{margin-top:16px;font-size:1.02rem;line-height:1.55;color:var(--fg-2);max-width:46ch}
+.err-acts{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:24px}
+.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid var(--rule-2);background:var(--surface);padding:8px;gap:4px}
+.strip button{position:relative;min-height:84px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:8px;border:1px solid transparent;border-radius:2px;font-family:var(--font-mono);font-size:.78rem;color:var(--muted);transition:border-color var(--t-hover) var(--ease),color var(--t-hover) var(--ease),background-color var(--t-hover) var(--ease)}
+.strip button::before,.strip button::after{content:"";position:absolute;left:6px;right:6px;height:3px;background-color:var(--rule);border-radius:1px}
+.strip button::before{top:5px}.strip button::after{bottom:auto;top:11px;height:3px;opacity:.5}
+.strip button[aria-pressed="true"]{border-color:var(--safelight);color:var(--fg);background:var(--bg)}
+.strip button[aria-pressed="true"]::before,.strip button[aria-pressed="true"]::after{background-color:var(--safelight)}
+.strip button:not([aria-pressed="true"]):hover{color:var(--fg);border-color:var(--rule-2)}
+.err-sheet{margin-top:16px;border-top:1px solid var(--rule-2);padding-top:16px}
+.err-sheet h2{font-family:var(--font-display);font-weight:700;font-size:1.3rem}
+.err-sheet p{margin-top:8px;font-size:.92rem;line-height:1.5;color:var(--fg-2)}
+.err-sheet .end{margin-top:12px;font-family:var(--font-mono);font-size:.74rem;color:var(--safelight-2)}
+.err-note{margin-top:16px;font-size:.8rem;line-height:1.5;color:var(--muted);max-width:60ch}
+@media (max-width:840px){.err{grid-template-columns:minmax(0,1fr)}}
+/* reduced motion + fallback */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .photo img{filter:grayscale(.35) sepia(.18) contrast(1.04)}
+}
+@media (max-width:920px){
+  .about,.job,.two,.cbox,.page-h,.prj-full,.cv-head{grid-template-columns:minmax(0,1fr)}
+  .skills{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .frames{grid-template-columns:minmax(0,1fr)}
+  .cert{grid-template-columns:minmax(0,1fr);gap:8px}
+  .cbox-acts{justify-content:flex-start}
+}
+@media (max-width:520px){
+  .skills{grid-template-columns:minmax(0,1fr)}
+  .strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+[data-page]{display:none}
+html[data-view="home"][data-lang="id"] [data-page][data-v="home"][data-l="id"],
+html[data-view="home"][data-lang="en"] [data-page][data-v="home"][data-l="en"],
+html[data-view="proyek"][data-lang="id"] [data-page][data-v="proyek"][data-l="id"],
+html[data-view="proyek"][data-lang="en"] [data-page][data-v="proyek"][data-l="en"],
+html[data-view="cv"][data-lang="id"] [data-page][data-v="cv"][data-l="id"],
+html[data-view="cv"][data-lang="en"] [data-page][data-v="cv"][data-l="en"]{display:block}
+html[data-lang="id"] .l-en{display:none}
+html[data-lang="en"] .l-id{display:none}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Lewati ke konten</a>
+<div class="l-id"><header class="top c2">
+  <div class="wrap top-in">
+    <a class="brand" href="#main" data-v="home"><b>MDA</b><span>Dasril Asdar</span></a>
+    <nav class="nav" aria-label="Navigasi utama">
+      <a href="#keahlian" data-v="home" data-anchor="#keahlian">Keahlian</a>
+      <a href="#pengalaman" data-v="home" data-anchor="#pengalaman">Pengalaman</a>
+      <a href="#cv" data-v="cv">CV</a>
+      <a href="#proyek" data-v="proyek">Proyek</a>
+      <a href="#sertifikasi" data-v="home" data-anchor="#sertifikasi">Sertifikasi</a>
+      <a href="#kontak" data-v="home" data-anchor="#kontak">Kontak</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Pilih bahasa">
+      <button type="button" data-lang="id" aria-pressed="true" lang="id">ID</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+    </div>
+  </div>
+</header></div>
+<div class="l-en"><header class="top c2">
+  <div class="wrap top-in">
+    <a class="brand" href="#main" data-v="home"><b>MDA</b><span>Dasril Asdar</span></a>
+    <nav class="nav" aria-label="Navigasi utama">
+      <a href="#keahlian" data-v="home" data-anchor="#keahlian">Skills</a>
+      <a href="#pengalaman" data-v="home" data-anchor="#pengalaman">Experience</a>
+      <a href="#cv" data-v="cv">CV</a>
+      <a href="#proyek" data-v="proyek">Projects</a>
+      <a href="#sertifikasi" data-v="home" data-anchor="#sertifikasi">Certifications</a>
+      <a href="#kontak" data-v="home" data-anchor="#kontak">Contact</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Pilih bahasa">
+      <button type="button" data-lang="id" aria-pressed="false" lang="id">ID</button>
+      <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
+    </div>
+  </div>
+</header></div>
+<main id="main">
+<div class="page" data-page data-v="home" data-l="id"><section class="hero wrap">
+  <div class="hero-copy">
+    <p class="hero-meta"><span>Makassar, Indonesia</span><span>MTCNA 2602NA6309</span></p>
+    <h1 class="h1">Muhammad<br>Dasril Asdar</h1>
+    <p class="role">Teknisi jaringan &amp; infrastruktur yang juga menulis kode.</p>
+    <div class="acts">
+      <a class="btn" href="https://dasril.my.id/assets/cv/cv-dasril-2026-12.pdf">Unduh CV (PDF)</a>
+      <a class="btn btn-ghost" href="#proyek" data-v="proyek">Lihat proyek</a>
+      <a class="lnk" href="#cv" data-v="cv">Baca CV lengkap</a>
+    </div>
+  </div>
+  <figure class="hero-photo">
+    <div class="photo"><img src="data:image/jpeg;base64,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" width="440" height="519" alt="Foto profil Muhammad Dasril Asdar"></div>
+    <figcaption class="cap"><span>foto profil, Makassar 2026</span><span>MTCNA 2602NA6309</span></figcaption>
+  </figure>
+</section><section class="wrap"><div class="stats rv"><div class="stat"><b>100+</b><span>kamera CCTV</span></div><div class="stat"><b>20-40</b><span>kasus perbaikan PC</span></div><div class="stat"><b>MTCNA</b><span>sertifikasi aktif</span></div><div class="stat"><b>3.61</b><span>IPK S1 Informatika</span></div></div></section><section class="sec wrap" data-sec="tentang">
+  <div class="sec-h rv"><h2 class="h2">Topologi yang saya pasang dan rawat.</h2></div>
+  <div class="about">
+    <p class="lead rv">Teknisi IT Support &amp; Jaringan bersertifikat MTCNA: 100+ titik CCTV dan 20-40 kasus perbaikan PC di puluhan klien perusahaan dan retail. Terbiasa instalasi LAN/WLAN, troubleshooting hardware &amp; software Windows, serta on-call support mandiri. Menjalankan homelab sendiri (Proxmox VE, Linux server, nginx, Cloudflare Tunnel) dan mengembangkan aplikasi web serta Android. S1 Informatika (IPK 3.61).</p>
+    <dl class="facts rv"><div><dt>lokasi</dt><dd>Makassar, Indonesia</dd></div><div><dt>sertifikasi</dt><dd>MTCNA 2602NA6309</dd></div><div><dt>pendidikan</dt><dd>Universitas Muhammadiyah Makassar / Sarjana Teknik (S1), Teknik Informatika</dd></div><div><dt>bahasa</dt><dd>Indonesia</dd></div><div><dt>fokus</dt><dd>CCTV, LAN/WLAN, server</dd></div><div><dt>kode</dt><dd>Web, Laravel, Rust</dd></div></dl>
+  </div>
+</section><section class="sec wrap" data-sec="keahlian">
+  <div class="sec-h rv"><h2 class="h2">Keahlian</h2><span class="mono">4 grup</span></div>
+  <div class="skills rv"><div class="skill"><span class="skill-no">01</span><h3>IT Support &amp; Infrastruktur</h3><ul class="skill-list"><li><span class="mono">01.01</span><span>CCTV/NVR (100+ titik)</span></li><li><span class="mono">01.02</span><span>Jaringan LAN/WLAN &amp; penarikan kabel</span></li><li><span class="mono">01.03</span><span>Router MikroTik</span></li><li><span class="mono">01.04</span><span>Troubleshooting hardware &amp; perakitan PC</span></li><li><span class="mono">01.05</span><span>Instalasi Windows</span></li><li><span class="mono">01.06</span><span>On-call support</span></li></ul></div><div class="skill"><span class="skill-no">02</span><h3>Server &amp; Jaringan</h3><ul class="skill-list"><li><span class="mono">02.01</span><span>Proxmox VE (VM)</span></li><li><span class="mono">02.02</span><span>Linux server (Ubuntu/Debian)</span></li><li><span class="mono">02.03</span><span>Homelab (self-hosting)</span></li><li><span class="mono">02.04</span><span>AI (LLM &amp; agent workflow)</span></li></ul></div><div class="skill"><span class="skill-no">03</span><h3>Pemrograman &amp; Web</h3><ul class="skill-list"><li><span class="mono">03.01</span><span>JavaScript</span></li><li><span class="mono">03.02</span><span>Python</span></li><li><span class="mono">03.03</span><span>PHP (Laravel)</span></li><li><span class="mono">03.04</span><span>Rust</span></li><li><span class="mono">03.05</span><span>HTML5 &amp; CSS3 (Tailwind CSS)</span></li><li><span class="mono">03.06</span><span>Alpine.js</span></li></ul></div><div class="skill"><span class="skill-no">04</span><h3>Database &amp; Tools</h3><ul class="skill-list"><li><span class="mono">04.01</span><span>MySQL</span></li><li><span class="mono">04.02</span><span>SQLite</span></li><li><span class="mono">04.03</span><span>Git/GitHub</span></li></ul></div></div>
+</section><section class="sec wrap" data-sec="pengalaman">
+  <div class="sec-h rv"><h2 class="h2">Pengalaman kerja</h2><span class="mono">2 tempat</span></div>
+  <div class="jobs"><div class="job rv">
+      <div><h3>Prima Karya</h3><span class="mono">sejak Desember 2025, Makassar</span></div>
+      <div><p class="job-role">Teknisi IT Support &amp; Jaringan</p><ul><li>Memasang dan mengonfigurasi lebih dari 100 titik CCTV (kamera, NVR, jalur jaringan) untuk puluhan klien perusahaan dan retail.</li><li>Menyelesaikan 20-40 kasus perbaikan PC di lokasi klien (hardware, software, konektivitas).</li><li>Membangun jaringan LAN/WLAN klien, instalasi Windows, dan pembaruan aplikasi pendukung.</li></ul></div>
+    </div><div class="job rv">
+      <div><h3>PT Sinar Galesong Pratama</h3><span class="mono">Oktober 2024 sampai Desember 2024, Makassar</span></div>
+      <div><p class="job-role">Web Developer &amp; IT Support Intern</p><ul><li>Mengembangkan website portofolio berbasis PHP Laravel untuk operasional tim sales.</li><li>Menangani IT support harian karyawan (hardware &amp; software) serta mengelola kode dengan Git/GitHub.</li></ul></div>
+    </div></div>
+</section><section class="sec wrap" data-sec="proyek-h">
+  <div class="sec-h rv"><h2 class="h2">Proyek</h2><span class="mono">Tiap tautan mengarah ke repositori publik proyek.</span></div>
+  <div class="frames"><article class="frame rv">
+      <div class="frame-top"><span>bingkai 01</span><span>2026</span></div>
+      <h3>Kedaiin POS</h3>
+      <span class="frole">Pembuat produk POS</span>
+      <p>Aplikasi kasir (point of sale); repositori publik Kedaiin-release memuat feed pembaruan rilis, kode aplikasi bersifat privat.</p>
+      <div class="frame-foot"><a class="frame-link" href="https://github.com/LIinz27/Kedaiin-release" rel="noopener">feed rilis Kedaiin-release</a><span class="mono">POS / Kedaiin-release</span></div>
+    </article><article class="frame rv">
+      <div class="frame-top"><span>bingkai 02</span><span>2026</span></div>
+      <h3>PC Monitor</h3>
+      <span class="frole">Pemantau PC &amp; server</span>
+      <p>Alat pemantauan kondisi PC dan server, ditulis dalam TypeScript.</p>
+      <div class="frame-foot"><a class="frame-link" href="https://github.com/LIinz27/pc-monitor" rel="noopener">repo pc-monitor</a><span class="mono">TypeScript</span></div>
+    </article><article class="frame rv">
+      <div class="frame-top"><span>bingkai 03</span><span>2026</span></div>
+      <h3>Sceatt</h3>
+      <span class="frole">Aplikasi keuangan pribadi, Android</span>
+      <p>Aplikasi Android pencatatan keuangan pribadi: inti Rust dengan antarmuka WebView.</p>
+      <div class="frame-foot"><a class="frame-link" href="https://github.com/LIinz27/sceatt" rel="noopener">repo sceatt</a><span class="mono">Rust / WebView</span></div>
+    </article><article class="frame rv">
+      <div class="frame-top"><span>bingkai 04</span><span></span></div>
+      <h3>Race Engineer</h3>
+      <span class="frole">Tool Python</span>
+      <p>Dashboard telemetri F1 real-time untuk balapan.</p>
+      <div class="frame-foot"><a class="frame-link" href="https://github.com/LIinz27/race-engineer" rel="noopener">repo race-engineer</a><span class="mono">Python</span></div>
+    </article><article class="frame rv">
+      <div class="frame-top"><span>bingkai 05</span><span>2025-2026</span></div>
+      <h3>Code-Turnitin</h3>
+      <span class="frole">Fullstack Developer, skripsi</span>
+      <p>Sistem deteksi kemiripan source code (Winnowing + Jaccard Similarity): backend Python/Flask dengan rolling hash Rabin-Karp, antarmuka komparasi dua kolom (Tailwind CSS, Alpine.js).</p>
+      <div class="frame-foot"><a class="frame-link" href="https://github.com/LIinz27/Code-Turnitin" rel="noopener">repo Code-Turnitin</a><span class="mono">Python / Flask / Tailwind CSS / Alpine.js</span></div>
+    </article><article class="frame rv">
+      <div class="frame-top"><span>bingkai 06</span><span>2026</span></div>
+      <h3>Situs Portofolio (dasril.my.id)</h3>
+      <span class="frole">Developer &amp; Infrastruktur</span>
+      <p>Situs statis dwibahasa ID/EN bertema gelap dengan animasi GSAP/Lenis dan topologi 3D WebGL (Three.js); library di-vendor lokal, dibundel esbuild. Di-host sendiri: nginx di VM Proxmox VE + Cloudflare Tunnel.</p>
+      <div class="frame-foot"><a class="frame-link" href="https://github.com/LIinz27/portfolio" rel="noopener">repo portfolio</a><span class="mono">HTML / CSS / JS / GSAP / Three.js / esbuild / nginx / Cloudflare Tunnel</span></div>
+    </article></div>
+</section><section class="sec wrap" data-sec="sertifikasi">
+  <div class="sec-h rv"><h2 class="h2">Sertifikasi &amp; pendidikan</h2><span class="mono">6 PDF</span></div>
+  <div class="certlist"><div class="cert rv"><h3>MTCNA</h3><p>MikroTik Certified Network Associate. No. 2602NA6309 (Februari 2026 sampai Februari 2029).</p><div class="cert-links"><a class="lnk" href="https://dasril.my.id/assets/sertifikat/mtcna.pdf" rel="noopener">Lihat sertifikat (PDF)</a></div></div><div class="cert rv"><h3>EF SET Certificate</h3><p>English C1 Advanced, skor 66/100 (2022).</p><div class="cert-links"><a class="lnk" href="https://dasril.my.id/assets/sertifikat/ef-set-c1-advanced.pdf" rel="noopener">Lihat sertifikat (PDF)</a></div></div><div class="cert rv"><h3>Oracle Academy</h3><p>Java Foundations (2022) dan Database Programming with SQL (2023).</p><div class="cert-links"><a class="lnk" href="https://dasril.my.id/assets/sertifikat/oracle-java-foundations.pdf" rel="noopener">Lihat: Java Foundations</a><a class="lnk" href="https://dasril.my.id/assets/sertifikat/oracle-database-sql.pdf" rel="noopener">Lihat: Database SQL</a></div></div><div class="cert rv"><h3>Digitalent VSGA</h3><p>Junior Web Administrator, Kominfo/BBP3SDM Makassar (2024, 24 jam pelatihan).</p><div class="cert-links"><a class="lnk" href="https://dasril.my.id/assets/sertifikat/vsga-junior-web-administrator.pdf" rel="noopener">Lihat sertifikat (PDF)</a></div></div><div class="cert rv"><h3>Prokerna</h3><p>Pelatihan Pemrograman Python Tingkat Dasar (2023, predikat Sangat Baik).</p><div class="cert-links"><a class="lnk" href="https://dasril.my.id/assets/sertifikat/prokerna-python-dasar.pdf" rel="noopener">Lihat sertifikat (PDF)</a></div></div></div>
+</section><section class="sec wrap" data-sec="pendidikan"><div class="two">
+  <div><div class="sec-h rv"><h2 class="h2">pendidikan</h2></div><div class="rv"><div class="edu-row"><h3>Universitas Muhammadiyah Makassar</h3><p>Sarjana Teknik (S1), Teknik Informatika IPK 3.61, lulus Januari 2026.</p></div><div class="edu-row"><h3>SMK Muhammadiyah 2 Bontoala, Makassar</h3><p>2020.</p></div></div></div>
+  <div><div class="sec-h rv"><h2 class="h2">bahasa</h2></div><div class="rv"><div class="edu-row"><h3>Indonesia</h3><p>penutur asli</p></div><div class="edu-row"><h3>Inggris</h3><p>C1 Advanced (EF SET 66/100, sertifikat 2022)</p></div></div></div>
+</div></section><section class="sec wrap" data-sec="kontak">
+  <div class="cbox rv">
+    <div><h2 class="h2">Mari bicara.</h2>
+      <a class="mail" href="mailto:dasril.hasdar27@gmail.com">dasril.hasdar27@gmail.com</a></div>
+    <div class="cbox-acts">
+      <a class="btn" href="https://dasril.my.id/assets/cv/cv-dasril-2026-12.pdf">Unduh CV (PDF)</a>
+      <a class="lnk" href="https://github.com/LIinz27" rel="noopener">github · LIinz27</a>
+    </div>
+  </div>
+</section></div>
+<div class="page" data-page data-v="home" data-l="en"><section class="hero wrap">
+  <div class="hero-copy">
+    <p class="hero-meta"><span>Makassar, Indonesia</span><span>MTCNA 2602NA6309</span></p>
+    <h1 class="h1">Muhammad<br>Dasril Asdar</h1>
+    <p class="role">Network &amp; infrastructure technician who also writes code.</p>
+    <div class="acts">
+      <a class="btn" href="https://dasril.my.id/assets/cv/cv-dasril-2026-12.pdf">Download CV (PDF)</a>
+      <a class="btn btn-ghost" href="#proyek" data-v="proyek">View projects</a>
+      <a class="lnk" href="#cv" data-v="cv">Read full CV</a>
+    </div>
+  </div>
+  <figure class="hero-photo">
+    <div class="photo"><img src="data:image/jpeg;base64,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" width="440" height="519" alt="Portrait photo of Muhammad Dasril Asdar"></div>
+    <figcaption class="cap"><span>profile photo, Makassar 2026</span><span>MTCNA 2602NA6309</span></figcaption>
+  </figure>
+</section><section class="wrap"><div class="stats rv"><div class="stat"><b>100+</b><span>CCTV cameras</span></div><div class="stat"><b>20-40</b><span>PC repair cases</span></div><div class="stat"><b>MTCNA</b><span>active certification</span></div><div class="stat"><b>3.61</b><span>Informatics GPA</span></div></div></section><section class="sec wrap" data-sec="tentang">
+  <div class="sec-h rv"><h2 class="h2">The topology I install and maintain.</h2></div>
+  <div class="about">
+    <p class="lead rv">MTCNA-certified IT support &amp; network technician: 100+ CCTV endpoints and 20-40 PC repair cases for dozens of corporate and retail clients. Experienced in LAN/WLAN installation, Windows hardware &amp; software troubleshooting, and independent on-call support. Runs a personal homelab (Proxmox VE, Linux servers, nginx, Cloudflare Tunnel) and builds web and Android applications. Bachelor of Informatics (GPA 3.61).</p>
+    <dl class="facts rv"><div><dt>location</dt><dd>Makassar, Indonesia</dd></div><div><dt>certification</dt><dd>MTCNA 2602NA6309</dd></div><div><dt>education</dt><dd>Universitas Muhammadiyah Makassar / Bachelor of Engineering (S1), Informatics</dd></div><div><dt>languages</dt><dd>Indonesian</dd></div><div><dt>focus</dt><dd>CCTV, LAN/WLAN, servers</dd></div><div><dt>code</dt><dd>Web, Laravel, Rust</dd></div></dl>
+  </div>
+</section><section class="sec wrap" data-sec="keahlian">
+  <div class="sec-h rv"><h2 class="h2">Skills</h2><span class="mono">4 groups</span></div>
+  <div class="skills rv"><div class="skill"><span class="skill-no">01</span><h3>IT support &amp; infrastructure</h3><ul class="skill-list"><li><span class="mono">01.01</span><span>CCTV/NVR (100+ endpoints)</span></li><li><span class="mono">01.02</span><span>LAN/WLAN networking &amp; cabling</span></li><li><span class="mono">01.03</span><span>MikroTik routers</span></li><li><span class="mono">01.04</span><span>Hardware troubleshooting &amp; PC assembly</span></li><li><span class="mono">01.05</span><span>Windows installation</span></li><li><span class="mono">01.06</span><span>On-call support</span></li></ul></div><div class="skill"><span class="skill-no">02</span><h3>Servers &amp; networking</h3><ul class="skill-list"><li><span class="mono">02.01</span><span>Proxmox VE (VMs)</span></li><li><span class="mono">02.02</span><span>Linux servers (Ubuntu/Debian)</span></li><li><span class="mono">02.03</span><span>Homelab (self-hosting)</span></li><li><span class="mono">02.04</span><span>AI (LLM &amp; agent workflow)</span></li></ul></div><div class="skill"><span class="skill-no">03</span><h3>Programming &amp; web</h3><ul class="skill-list"><li><span class="mono">03.01</span><span>JavaScript</span></li><li><span class="mono">03.02</span><span>Python</span></li><li><span class="mono">03.03</span><span>PHP (Laravel)</span></li><li><span class="mono">03.04</span><span>Rust</span></li><li><span class="mono">03.05</span><span>HTML5 &amp; CSS3 (Tailwind CSS)</span></li><li><span class="mono">03.06</span><span>Alpine.js</span></li></ul></div><div class="skill"><span class="skill-no">04</span><h3>Databases &amp; tools</h3><ul class="skill-list"><li><span class="mono">04.01</span><span>MySQL</span></li><li><span class="mono">04.02</span><span>SQLite</span></li><li><span class="mono">04.03</span><span>Git/GitHub</span></li></ul></div></div>
+</section><section class="sec wrap" data-sec="pengalaman">
+  <div class="sec-h rv"><h2 class="h2">Work experience</h2><span class="mono">2 places</span></div>
+  <div class="jobs"><div class="job rv">
+      <div><h3>Prima Karya</h3><span class="mono">since December 2025, Makassar</span></div>
+      <div><p class="job-role">IT support &amp; network technician</p><ul><li>Installed and configured 100+ CCTV endpoints (cameras, NVR, network cabling) for dozens of corporate and retail clients.</li><li>Resolved 20-40 PC repair cases at client sites (hardware, software, connectivity).</li><li>Built client LAN/WLAN networks, installed Windows, and updated supporting applications.</li></ul></div>
+    </div><div class="job rv">
+      <div><h3>PT Sinar Galesong Pratama</h3><span class="mono">October 2024 to December 2024, Makassar</span></div>
+      <div><p class="job-role">Web developer &amp; IT support intern</p><ul><li>Developed a PHP Laravel portfolio website for the sales team operations.</li><li>Handled daily employee IT support (hardware &amp; software) and managed code with Git/GitHub.</li></ul></div>
+    </div></div>
+</section><section class="sec wrap" data-sec="proyek-h">
+  <div class="sec-h rv"><h2 class="h2">Projects</h2><span class="mono">Each link points to the project’s public repository.</span></div>
+  <div class="frames"><article class="frame rv">
+      <div class="frame-top"><span>bingkai 01</span><span>2026</span></div>
+      <h3>Kedaiin POS</h3>
+      <span class="frole">POS product maker</span>
+      <p>Point-of-sale app; the public Kedaiin-release repository carries the release update feed, the application code stays private.</p>
+      <div class="frame-foot"><a class="frame-link" href="https://github.com/LIinz27/Kedaiin-release" rel="noopener">Kedaiin-release feed</a><span class="mono">POS / Kedaiin-release</span></div>
+    </article><article class="frame rv">
+      <div class="frame-top"><span>bingkai 02</span><span>2026</span></div>
+      <h3>PC Monitor</h3>
+      <span class="frole">PC &amp; server monitor</span>
+      <p>PC and server condition monitoring tool, written in TypeScript.</p>
+      <div class="frame-foot"><a class="frame-link" href="https://github.com/LIinz27/pc-monitor" rel="noopener">pc-monitor repo</a><span class="mono">TypeScript</span></div>
+    </article><article class="frame rv">
+      <div class="frame-top"><span>bingkai 03</span><span>2026</span></div>
+      <h3>Sceatt</h3>
+      <span class="frole">Personal finance app, Android</span>
+      <p>Personal finance tracking Android app: Rust core with a WebView interface.</p>
+      <div class="frame-foot"><a class="frame-link" href="https://github.com/LIinz27/sceatt" rel="noopener">sceatt repo</a><span class="mono">Rust / WebView</span></div>
+    </article><article class="frame rv">
+      <div class="frame-top"><span>bingkai 04</span><span></span></div>
+      <h3>Race Engineer</h3>
+      <span class="frole">Python tool</span>
+      <p>Real-time F1 telemetry dashboard for races.</p>
+      <div class="frame-foot"><a class="frame-link" href="https://github.com/LIinz27/race-engineer" rel="noopener">race-engineer repo</a><span class="mono">Python</span></div>
+    </article><article class="frame rv">
+      <div class="frame-top"><span>bingkai 05</span><span>2025-2026</span></div>
+      <h3>Code-Turnitin</h3>
+      <span class="frole">Fullstack Developer, thesis</span>
+      <p>Source-code similarity detection system (Winnowing + Jaccard similarity): Python/Flask backend with Rabin-Karp rolling hash, two-column comparison interface (Tailwind CSS, Alpine.js).</p>
+      <div class="frame-foot"><a class="frame-link" href="https://github.com/LIinz27/Code-Turnitin" rel="noopener">Code-Turnitin repo</a><span class="mono">Python / Flask / Tailwind CSS / Alpine.js</span></div>
+    </article><article class="frame rv">
+      <div class="frame-top"><span>bingkai 06</span><span>2026</span></div>
+      <h3>Portfolio Site (dasril.my.id)</h3>
+      <span class="frole">Developer &amp; Infrastructure</span>
+      <p>Dark-only bilingual ID/EN static site with GSAP/Lenis animation and a 3D WebGL topology (Three.js); libraries vendored locally and bundled with esbuild. Self-hosted: nginx on a Proxmox VE VM + Cloudflare Tunnel.</p>
+      <div class="frame-foot"><a class="frame-link" href="https://github.com/LIinz27/portfolio" rel="noopener">portfolio repo</a><span class="mono">HTML / CSS / JS / GSAP / Three.js / esbuild / nginx / Cloudflare Tunnel</span></div>
+    </article></div>
+</section><section class="sec wrap" data-sec="sertifikasi">
+  <div class="sec-h rv"><h2 class="h2">Certifications &amp; education</h2><span class="mono">6 PDF</span></div>
+  <div class="certlist"><div class="cert rv"><h3>MTCNA</h3><p>MikroTik Certified Network Associate. No. 2602NA6309 (February 2026 to February 2029).</p><div class="cert-links"><a class="lnk" href="https://dasril.my.id/assets/sertifikat/mtcna.pdf" rel="noopener">View certificate (PDF)</a></div></div><div class="cert rv"><h3>EF SET Certificate</h3><p>English C1 Advanced, score 66/100 (2022).</p><div class="cert-links"><a class="lnk" href="https://dasril.my.id/assets/sertifikat/ef-set-c1-advanced.pdf" rel="noopener">View certificate (PDF)</a></div></div><div class="cert rv"><h3>Oracle Academy</h3><p>Java Foundations (2022) and Database Programming with SQL (2023).</p><div class="cert-links"><a class="lnk" href="https://dasril.my.id/assets/sertifikat/oracle-java-foundations.pdf" rel="noopener">View: Java Foundations</a><a class="lnk" href="https://dasril.my.id/assets/sertifikat/oracle-database-sql.pdf" rel="noopener">View: Database SQL</a></div></div><div class="cert rv"><h3>Digitalent VSGA</h3><p>Junior Web Administrator, Kominfo/BBP3SDM Makassar (2024, 24 training hours).</p><div class="cert-links"><a class="lnk" href="https://dasril.my.id/assets/sertifikat/vsga-junior-web-administrator.pdf" rel="noopener">View certificate (PDF)</a></div></div><div class="cert rv"><h3>Prokerna</h3><p>Python Programming Basics training (2023, grade Excellent).</p><div class="cert-links"><a class="lnk" href="https://dasril.my.id/assets/sertifikat/prokerna-python-dasar.pdf" rel="noopener">View certificate (PDF)</a></div></div></div>
+</section><section class="sec wrap" data-sec="pendidikan"><div class="two">
+  <div><div class="sec-h rv"><h2 class="h2">education</h2></div><div class="rv"><div class="edu-row"><h3>Universitas Muhammadiyah Makassar</h3><p>Bachelor of Engineering (S1), Informatics GPA 3.61, graduated January 2026.</p></div><div class="edu-row"><h3>SMK Muhammadiyah 2 Bontoala, Makassar</h3><p>2020.</p></div></div></div>
+  <div><div class="sec-h rv"><h2 class="h2">languages</h2></div><div class="rv"><div class="edu-row"><h3>Indonesian</h3><p>native speaker</p></div><div class="edu-row"><h3>English</h3><p>C1 Advanced (EF SET 66/100, certificate 2022)</p></div></div></div>
+</div></section><section class="sec wrap" data-sec="kontak">
+  <div class="cbox rv">
+    <div><h2 class="h2">Let’s talk.</h2>
+      <a class="mail" href="mailto:dasril.hasdar27@gmail.com">dasril.hasdar27@gmail.com</a></div>
+    <div class="cbox-acts">
+      <a class="btn" href="https://dasril.my.id/assets/cv/cv-dasril-2026-12.pdf">Download CV (PDF)</a>
+      <a class="lnk" href="https://github.com/LIinz27" rel="noopener">github · LIinz27</a>
+    </div>
+  </div>
+</section></div>
+<div class="page" data-page data-v="proyek" data-l="id"><div class="wrap">
+  <div class="page-h"><h1 class="h1">Proyek</h1><p class="page-intro">Enam proyek dari CV dan repositori publik LIinz27. Tiap tautan mengarah ke repositori publik; semua angka yang disebut ada di CV.</p></div>
+  <article class="prj-full rv">
+      <div><span class="mono">01</span><h2>Kedaiin POS</h2>
+        <div class="meta"><span class="mono">2026</span><span class="mono">Pembuat produk POS</span></div>
+        <p class="meta"><a class="frame-link" href="https://github.com/LIinz27/Kedaiin-release" rel="noopener">feed rilis Kedaiin-release</a></p></div>
+      <div><ul class="long"><li>Aplikasi kasir (point of sale) untuk resto: aplikasi tablet pelayan dan PC kasir/pelayan, plus server di PC resto.</li><li>Pembaruan lewat feed publik update.json (versi, sha256, URL paket); resto tetap jalan penuh tanpa internet.</li><li>Kode aplikasi tidak dipublikasikan; repo Kedaiin-release hanya memuat feed dan paket rilis.</li></ul><div class="meta"><span class="mono">POS / Kedaiin-release</span></div></div>
+    </article><article class="prj-full rv">
+      <div><span class="mono">02</span><h2>PC Monitor</h2>
+        <div class="meta"><span class="mono">2026</span><span class="mono">Pemantau PC &amp; server</span></div>
+        <p class="meta"><a class="frame-link" href="https://github.com/LIinz27/pc-monitor" rel="noopener">repo pc-monitor</a></p></div>
+      <div><ul class="long"><li>Ditulis dalam TypeScript dengan Next.js.</li></ul><div class="meta"><span class="mono">TypeScript</span></div></div>
+    </article><article class="prj-full rv">
+      <div><span class="mono">03</span><h2>Sceatt</h2>
+        <div class="meta"><span class="mono">2026</span><span class="mono">Aplikasi keuangan pribadi, Android</span></div>
+        <p class="meta"><a class="frame-link" href="https://github.com/LIinz27/sceatt" rel="noopener">repo sceatt</a></p></div>
+      <div><ul class="long"><li>Aplikasi Android pencatatan keuangan pribadi: dompet harian, kepemilikan emas UBS, dan simpanan berbunga.</li><li>Offline-first: data tinggal di SQLite HP; koneksi keluar hanya untuk mengambil harga emas.</li><li>Inti Rust (JNI) dengan antarmuka WebView; dibangun tanpa Gradle.</li></ul><div class="meta"><span class="mono">Rust / WebView</span></div></div>
+    </article><article class="prj-full rv">
+      <div><span class="mono">04</span><h2>Race Engineer</h2>
+        <div class="meta"><span class="mono">Tool Python</span></div>
+        <p class="meta"><a class="frame-link" href="https://github.com/LIinz27/race-engineer" rel="noopener">repo race-engineer</a></p></div>
+      <div><ul class="long"><li>Dashboard telemetri F1 real-time: data balapan langsung dengan tata letak yang terbaca sekilas.</li><li>Arsitektur client/server terpisah: tampilan dan pengumpul data bisa berjalan di mesin berbeda.</li><li>Mendukung F1 2023, 2024, dan 2025; berdasarkan proyek Pits n’ Giggles (kredit di README).</li></ul><div class="meta"><span class="mono">Python</span></div></div>
+    </article><article class="prj-full rv">
+      <div><span class="mono">05</span><h2>Code-Turnitin</h2>
+        <div class="meta"><span class="mono">2025-2026</span><span class="mono">Fullstack Developer, skripsi</span></div>
+        <p class="meta"><a class="frame-link" href="https://github.com/LIinz27/Code-Turnitin" rel="noopener">repo Code-Turnitin</a></p></div>
+      <div><ul class="long"><li>Sistem deteksi kemiripan source code dengan algoritma Winnowing dan Jaccard Similarity.</li><li>Backend Python/Flask dengan rolling hash Rabin-Karp; antarmuka komparasi dua kolom (Tailwind CSS, Alpine.js).</li><li>Diuji pada 97 repositori (Java, JavaScript, Python), di bawah 10 ms per komparasi.</li></ul><div class="meta"><span class="mono">Python / Flask / Tailwind CSS / Alpine.js</span></div></div>
+    </article><article class="prj-full rv">
+      <div><span class="mono">06</span><h2>Situs Portofolio (dasril.my.id)</h2>
+        <div class="meta"><span class="mono">2026</span><span class="mono">Developer &amp; Infrastruktur</span></div>
+        <p class="meta"><a class="frame-link" href="https://github.com/LIinz27/portfolio" rel="noopener">repo portfolio</a></p></div>
+      <div><ul class="long"><li>Situs statis dwibahasa ID/EN, tema gelap saja: GSAP, Lenis, dan Three.js (topologi 3D WebGL) di-vendor lokal di repo dan dibundel dengan esbuild (tools/build-vendor.sh).</li><li>Di-host sendiri: nginx di VM Proxmox VE, diekspos lewat Cloudflare Tunnel (DNS apex/www di Cloudflare), unit systemd.</li><li>Tanpa port forward router; PDF CV dan sertifikat disajikan sebagai aset statis. Konten tetap terbaca penuh tanpa JS dan di bawah 980 px (SVG topologi statis).</li></ul><div class="meta"><span class="mono">HTML / CSS / JS / GSAP / Three.js / esbuild / nginx / Cloudflare Tunnel</span></div></div>
+    </article>
+</div></div>
+<div class="page" data-page data-v="proyek" data-l="en"><div class="wrap">
+  <div class="page-h"><h1 class="h1">Projects</h1><p class="page-intro">Six projects from the CV and LIinz27’s public repositories. Each link points to the project’s public repository; every number mentioned comes from the CV.</p></div>
+  <article class="prj-full rv">
+      <div><span class="mono">01</span><h2>Kedaiin POS</h2>
+        <div class="meta"><span class="mono">2026</span><span class="mono">POS product maker</span></div>
+        <p class="meta"><a class="frame-link" href="https://github.com/LIinz27/Kedaiin-release" rel="noopener">Kedaiin-release feed</a></p></div>
+      <div><ul class="long"><li>Point-of-sale app for restaurants: a waiter tablet app and a cashier/waiter PC app, plus a server on the restaurant PC.</li><li>Updates through the public update.json feed (version, sha256, package URL); the restaurant keeps running fully offline.</li><li>Application code is not published; the Kedaiin-release repo only carries the feed and release packages.</li></ul><div class="meta"><span class="mono">POS / Kedaiin-release</span></div></div>
+    </article><article class="prj-full rv">
+      <div><span class="mono">02</span><h2>PC Monitor</h2>
+        <div class="meta"><span class="mono">2026</span><span class="mono">PC &amp; server monitor</span></div>
+        <p class="meta"><a class="frame-link" href="https://github.com/LIinz27/pc-monitor" rel="noopener">pc-monitor repo</a></p></div>
+      <div><ul class="long"><li>Written in TypeScript with Next.js.</li></ul><div class="meta"><span class="mono">TypeScript</span></div></div>
+    </article><article class="prj-full rv">
+      <div><span class="mono">03</span><h2>Sceatt</h2>
+        <div class="meta"><span class="mono">2026</span><span class="mono">Personal finance app, Android</span></div>
+        <p class="meta"><a class="frame-link" href="https://github.com/LIinz27/sceatt" rel="noopener">sceatt repo</a></p></div>
+      <div><ul class="long"><li>Personal finance Android app: daily wallets, UBS gold holdings, and interest-bearing savings.</li><li>Offline-first: data stays in on-device SQLite; the only outbound connection fetches gold prices.</li><li>Rust core (JNI) with a WebView interface; built without Gradle.</li></ul><div class="meta"><span class="mono">Rust / WebView</span></div></div>
+    </article><article class="prj-full rv">
+      <div><span class="mono">04</span><h2>Race Engineer</h2>
+        <div class="meta"><span class="mono">Python tool</span></div>
+        <p class="meta"><a class="frame-link" href="https://github.com/LIinz27/race-engineer" rel="noopener">race-engineer repo</a></p></div>
+      <div><ul class="long"><li>Real-time F1 telemetry dashboard: live race data in a layout readable at a glance.</li><li>Separate client/server architecture: display and data collector can run on different machines.</li><li>Supports F1 2023, 2024, and 2025; based on the Pits n’ Giggles project (credited in the README).</li></ul><div class="meta"><span class="mono">Python</span></div></div>
+    </article><article class="prj-full rv">
+      <div><span class="mono">05</span><h2>Code-Turnitin</h2>
+        <div class="meta"><span class="mono">2025-2026</span><span class="mono">Fullstack Developer, thesis</span></div>
+        <p class="meta"><a class="frame-link" href="https://github.com/LIinz27/Code-Turnitin" rel="noopener">Code-Turnitin repo</a></p></div>
+      <div><ul class="long"><li>Source-code similarity detection system using Winnowing and Jaccard similarity.</li><li>Python/Flask backend with Rabin-Karp rolling hash; two-column comparison interface (Tailwind CSS, Alpine.js).</li><li>Tested on 97 repositories (Java, JavaScript, Python), under 10 ms per comparison.</li></ul><div class="meta"><span class="mono">Python / Flask / Tailwind CSS / Alpine.js</span></div></div>
+    </article><article class="prj-full rv">
+      <div><span class="mono">06</span><h2>Portfolio Site (dasril.my.id)</h2>
+        <div class="meta"><span class="mono">2026</span><span class="mono">Developer &amp; Infrastructure</span></div>
+        <p class="meta"><a class="frame-link" href="https://github.com/LIinz27/portfolio" rel="noopener">portfolio repo</a></p></div>
+      <div><ul class="long"><li>Bilingual ID/EN static site, dark theme only: GSAP, Lenis, and Three.js (3D WebGL topology) vendored locally in the repo and bundled with esbuild (tools/build-vendor.sh).</li><li>Self-hosted: nginx on a Proxmox VE VM, exposed through Cloudflare Tunnel (apex/www DNS on Cloudflare), systemd units.</li><li>No router port forwarding; the CV PDF and certificates are served as static assets. Content stays fully readable without JS and below 980 px (static topology SVG).</li></ul><div class="meta"><span class="mono">HTML / CSS / JS / GSAP / Three.js / esbuild / nginx / Cloudflare Tunnel</span></div></div>
+    </article>
+</div></div>
+<div class="page" data-page data-v="cv" data-l="id"><div class="wrap">
+  <div class="cv-head"><div>
+      <h1 class="h1" style="font-size:clamp(2.6rem,6vw,4.6rem)">Muhammad<br>Dasril Asdar</h1>
+      <p class="cv-role">Teknisi IT Support &amp; Jaringan · Web Developer</p></div>
+    <a class="btn" href="https://dasril.my.id/assets/cv/cv-dasril-2026-12.pdf">Unduh CV (PDF)</a></div></div>
+  <section class="sec wrap" data-sec="cv-sum"><div class="sec-h rv"><h2 class="h2">Ringkasan profil</h2></div>
+    <p class="lead rv" style="max-width:60ch">Teknisi IT Support &amp; Jaringan bersertifikat MTCNA: 100+ titik CCTV dan 20-40 kasus perbaikan PC di puluhan klien perusahaan dan retail. Terbiasa instalasi LAN/WLAN, troubleshooting hardware &amp; software Windows, serta on-call support mandiri. Menjalankan homelab sendiri (Proxmox VE, Linux server, nginx, Cloudflare Tunnel) dan mengembangkan aplikasi web serta Android. S1 Informatika (IPK 3.61).</p></section>
+  <section class="sec wrap" data-sec="cv-skill">
+  <div class="sec-h rv"><h2 class="h2">Keahlian</h2><span class="mono">4 grup</span></div>
+  <div class="skills rv"><div class="skill"><span class="skill-no">01</span><h3>IT Support &amp; Infrastruktur</h3><ul class="skill-list"><li><span class="mono">01.01</span><span>CCTV/NVR (100+ titik)</span></li><li><span class="mono">01.02</span><span>Jaringan LAN/WLAN &amp; penarikan kabel</span></li><li><span class="mono">01.03</span><span>Router MikroTik</span></li><li><span class="mono">01.04</span><span>Troubleshooting hardware &amp; perakitan PC</span></li><li><span class="mono">01.05</span><span>Instalasi Windows</span></li><li><span class="mono">01.06</span><span>On-call support</span></li></ul></div><div class="skill"><span class="skill-no">02</span><h3>Server &amp; Jaringan</h3><ul class="skill-list"><li><span class="mono">02.01</span><span>Proxmox VE (VM)</span></li><li><span class="mono">02.02</span><span>Linux server (Ubuntu/Debian)</span></li><li><span class="mono">02.03</span><span>Homelab (self-hosting)</span></li><li><span class="mono">02.04</span><span>AI (LLM &amp; agent workflow)</span></li></ul></div><div class="skill"><span class="skill-no">03</span><h3>Pemrograman &amp; Web</h3><ul class="skill-list"><li><span class="mono">03.01</span><span>JavaScript</span></li><li><span class="mono">03.02</span><span>Python</span></li><li><span class="mono">03.03</span><span>PHP (Laravel)</span></li><li><span class="mono">03.04</span><span>Rust</span></li><li><span class="mono">03.05</span><span>HTML5 &amp; CSS3 (Tailwind CSS)</span></li><li><span class="mono">03.06</span><span>Alpine.js</span></li></ul></div><div class="skill"><span class="skill-no">04</span><h3>Database &amp; Tools</h3><ul class="skill-list"><li><span class="mono">04.01</span><span>MySQL</span></li><li><span class="mono">04.02</span><span>SQLite</span></li><li><span class="mono">04.03</span><span>Git/GitHub</span></li></ul></div></div>
+</section>
+  <section class="sec wrap" data-sec="cv-exp">
+  <div class="sec-h rv"><h2 class="h2">Pengalaman kerja</h2><span class="mono">2 tempat</span></div>
+  <div class="jobs"><div class="job rv">
+      <div><h3>Prima Karya</h3><span class="mono">sejak Desember 2025, Makassar</span></div>
+      <div><p class="job-role">Teknisi IT Support &amp; Jaringan</p><ul><li>Memasang dan mengonfigurasi lebih dari 100 titik CCTV (kamera, NVR, jalur jaringan) untuk puluhan klien perusahaan dan retail.</li><li>Menyelesaikan 20-40 kasus perbaikan PC di lokasi klien (hardware, software, konektivitas).</li><li>Membangun jaringan LAN/WLAN klien, instalasi Windows, dan pembaruan aplikasi pendukung.</li></ul></div>
+    </div><div class="job rv">
+      <div><h3>PT Sinar Galesong Pratama</h3><span class="mono">Oktober 2024 sampai Desember 2024, Makassar</span></div>
+      <div><p class="job-role">Web Developer &amp; IT Support Intern</p><ul><li>Mengembangkan website portofolio berbasis PHP Laravel untuk operasional tim sales.</li><li>Menangani IT support harian karyawan (hardware &amp; software) serta mengelola kode dengan Git/GitHub.</li></ul></div>
+    </div></div>
+</section>
+  <section class="sec wrap" data-sec="cv-proj"><div class="sec-h rv"><h2 class="h2">Proyek</h2></div>
+    <div class="frames"><article class="cvcard"><h3>Kedaiin: POS F&amp;B Offline (PWA)</h3><p class="role">Fullstack Developer, Proyek Pribadi</p>
+      <p>Mengembangkan POS kafe/rumah makan offline-first (PWA): server lokal Node.js/Fastify + SQLite, React 19 + Vite; peran kasir/pelayan/admin, split bill, struk &amp; KOT ESC/POS, stok/HPP, laporan + CSV.</p><p class="num">Terverifikasi 1.354 test server lulus; rilis terakhir 1.3.2.</p><p class="num"><a href="https://github.com/LIinz27/Kedaiin-release" rel="noopener">github/LIinz27/Kedaiin-release</a></p></article><article class="cvcard"><h3>Sceatt: Aplikasi Keuangan Android</h3><p class="role">Android Developer, Proyek Pribadi</p>
+      <p>Membangun aplikasi keuangan pribadi offline-first (SQLite): dompet multi-akun, kepemilikan emas, simpanan berbunga, anggaran, dan usulan transaksi dari notifikasi mutasi bank/e-wallet.</p><p class="num">Core Rust (JNI) + UI WebView (HTML/CSS/JS) + shell Java; 111 test Rust, 1.048 test UI lulus; APK 2,5 MB.</p><p class="num"><a href="https://github.com/LIinz27/sceatt" rel="noopener">github/LIinz27/sceatt</a></p></article><article class="cvcard"><h3>Code-Turnitin: Detektor Kemiripan Kode</h3><p class="role">Fullstack Developer, Skripsi</p>
+      <p>Membangun sistem deteksi kemiripan source code (Winnowing + Jaccard Similarity): backend Python dengan rolling hash Rabin-Karp, antarmuka komparasi dua kolom (Tailwind CSS, Alpine.js).</p><p class="num">Menguji pada 97 repositori (Java, JavaScript, Python), di bawah 10 ms per komparasi.</p><p class="num"><a href="https://github.com/LIinz27/Code-Turnitin" rel="noopener">github/LIinz27/Code-Turnitin</a></p></article><article class="cvcard"><h3>Situs Portofolio &amp; Hosting Homelab (dasril.my.id)</h3><p class="role">Developer &amp; Infrastruktur</p>
+      <p>Membangun situs statis dwibahasa ID/EN bertema gelap dengan animasi GSAP/Lenis dan topologi 3D WebGL Three.js (library di-vendor lokal, build esbuild), serta hosting sendiri: VM Linux (Ubuntu) + nginx + Cloudflare Tunnel, DNS apex/www di Cloudflare, unit systemd.</p><p class="num"><a href="https://github.com/LIinz27/portfolio" rel="noopener">github/LIinz27/portfolio</a></p></article></div></section>
+  <section class="sec wrap" data-sec="cv-cert">
+  <div class="sec-h rv"><h2 class="h2">Sertifikasi &amp; pendidikan</h2><span class="mono">6 PDF</span></div>
+  <div class="certlist"><div class="cert rv"><h3>MTCNA</h3><p>MikroTik Certified Network Associate. No. 2602NA6309 (Februari 2026 sampai Februari 2029).</p><div class="cert-links"><a class="lnk" href="https://dasril.my.id/assets/sertifikat/mtcna.pdf" rel="noopener">Lihat sertifikat (PDF)</a></div></div><div class="cert rv"><h3>EF SET Certificate</h3><p>English C1 Advanced, skor 66/100 (2022).</p><div class="cert-links"><a class="lnk" href="https://dasril.my.id/assets/sertifikat/ef-set-c1-advanced.pdf" rel="noopener">Lihat sertifikat (PDF)</a></div></div><div class="cert rv"><h3>Oracle Academy</h3><p>Java Foundations (2022) dan Database Programming with SQL (2023).</p><div class="cert-links"><a class="lnk" href="https://dasril.my.id/assets/sertifikat/oracle-java-foundations.pdf" rel="noopener">Lihat: Java Foundations</a><a class="lnk" href="https://dasril.my.id/assets/sertifikat/oracle-database-sql.pdf" rel="noopener">Lihat: Database SQL</a></div></div><div class="cert rv"><h3>Digitalent VSGA</h3><p>Junior Web Administrator, Kominfo/BBP3SDM Makassar (2024, 24 jam pelatihan).</p><div class="cert-links"><a class="lnk" href="https://dasril.my.id/assets/sertifikat/vsga-junior-web-administrator.pdf" rel="noopener">Lihat sertifikat (PDF)</a></div></div><div class="cert rv"><h3>Prokerna</h3><p>Pelatihan Pemrograman Python Tingkat Dasar (2023, predikat Sangat Baik).</p><div class="cert-links"><a class="lnk" href="https://dasril.my.id/assets/sertifikat/prokerna-python-dasar.pdf" rel="noopener">Lihat sertifikat (PDF)</a></div></div></div>
+</section>
+  <section class="sec wrap" data-sec="cv-edu"><div class="two">
+    <div><div class="sec-h rv"><h2 class="h2">pendidikan</h2></div><div class="rv"><div class="edu-row"><h3>Universitas Muhammadiyah Makassar</h3><p>Sarjana Teknik (S1), Teknik Informatika IPK 3.61, lulus Januari 2026.</p></div><div class="edu-row"><h3>SMK Muhammadiyah 2 Bontoala, Makassar</h3><p> 2020.</p></div></div></div>
+    <div><div class="sec-h rv"><h2 class="h2">bahasa</h2></div><div class="rv"><div class="edu-row"><h3>Indonesia</h3><p>penutur asli</p></div><div class="edu-row"><h3>Inggris</h3><p>C1 Advanced (EF SET 66/100, sertifikat 2022)</p></div></div></div>
+  </div></section>
+  <section class="sec wrap" data-sec="cv-kontak">
+  <div class="cbox rv">
+    <div><h2 class="h2">Mari bicara.</h2>
+      <a class="mail" href="mailto:dasril.hasdar27@gmail.com">dasril.hasdar27@gmail.com</a></div>
+    <div class="cbox-acts">
+      <a class="btn" href="https://dasril.my.id/assets/cv/cv-dasril-2026-12.pdf">Unduh CV (PDF)</a>
+      <a class="lnk" href="https://github.com/LIinz27" rel="noopener">github · LIinz27</a>
+    </div>
+  </div>
+</section></div>
+<div class="page" data-page data-v="cv" data-l="en"><div class="wrap">
+  <div class="cv-head"><div>
+      <h1 class="h1" style="font-size:clamp(2.6rem,6vw,4.6rem)">Muhammad<br>Dasril Asdar</h1>
+      <p class="cv-role">IT Support &amp; Network Technician · Web Developer</p></div>
+    <a class="btn" href="https://dasril.my.id/assets/cv/cv-dasril-2026-12.pdf">Download CV (PDF)</a></div></div>
+  <section class="sec wrap" data-sec="cv-sum"><div class="sec-h rv"><h2 class="h2">Profile summary</h2></div>
+    <p class="lead rv" style="max-width:60ch">MTCNA-certified IT support &amp; network technician: 100+ CCTV endpoints and 20-40 PC repair cases for dozens of corporate and retail clients. Experienced in LAN/WLAN installation, Windows hardware &amp; software troubleshooting, and independent on-call support. Runs a personal homelab (Proxmox VE, Linux servers, nginx, Cloudflare Tunnel) and builds web and Android applications. Bachelor of Informatics (GPA 3.61).</p></section>
+  <section class="sec wrap" data-sec="cv-skill">
+  <div class="sec-h rv"><h2 class="h2">Skills</h2><span class="mono">4 groups</span></div>
+  <div class="skills rv"><div class="skill"><span class="skill-no">01</span><h3>IT support &amp; infrastructure</h3><ul class="skill-list"><li><span class="mono">01.01</span><span>CCTV/NVR (100+ endpoints)</span></li><li><span class="mono">01.02</span><span>LAN/WLAN networking &amp; cabling</span></li><li><span class="mono">01.03</span><span>MikroTik routers</span></li><li><span class="mono">01.04</span><span>Hardware troubleshooting &amp; PC assembly</span></li><li><span class="mono">01.05</span><span>Windows installation</span></li><li><span class="mono">01.06</span><span>On-call support</span></li></ul></div><div class="skill"><span class="skill-no">02</span><h3>Servers &amp; networking</h3><ul class="skill-list"><li><span class="mono">02.01</span><span>Proxmox VE (VMs)</span></li><li><span class="mono">02.02</span><span>Linux servers (Ubuntu/Debian)</span></li><li><span class="mono">02.03</span><span>Homelab (self-hosting)</span></li><li><span class="mono">02.04</span><span>AI (LLM &amp; agent workflow)</span></li></ul></div><div class="skill"><span class="skill-no">03</span><h3>Programming &amp; web</h3><ul class="skill-list"><li><span class="mono">03.01</span><span>JavaScript</span></li><li><span class="mono">03.02</span><span>Python</span></li><li><span class="mono">03.03</span><span>PHP (Laravel)</span></li><li><span class="mono">03.04</span><span>Rust</span></li><li><span class="mono">03.05</span><span>HTML5 &amp; CSS3 (Tailwind CSS)</span></li><li><span class="mono">03.06</span><span>Alpine.js</span></li></ul></div><div class="skill"><span class="skill-no">04</span><h3>Databases &amp; tools</h3><ul class="skill-list"><li><span class="mono">04.01</span><span>MySQL</span></li><li><span class="mono">04.02</span><span>SQLite</span></li><li><span class="mono">04.03</span><span>Git/GitHub</span></li></ul></div></div>
+</section>
+  <section class="sec wrap" data-sec="cv-exp">
+  <div class="sec-h rv"><h2 class="h2">Work experience</h2><span class="mono">2 places</span></div>
+  <div class="jobs"><div class="job rv">
+      <div><h3>Prima Karya</h3><span class="mono">since December 2025, Makassar</span></div>
+      <div><p class="job-role">IT support &amp; network technician</p><ul><li>Installed and configured 100+ CCTV endpoints (cameras, NVR, network cabling) for dozens of corporate and retail clients.</li><li>Resolved 20-40 PC repair cases at client sites (hardware, software, connectivity).</li><li>Built client LAN/WLAN networks, installed Windows, and updated supporting applications.</li></ul></div>
+    </div><div class="job rv">
+      <div><h3>PT Sinar Galesong Pratama</h3><span class="mono">October 2024 to December 2024, Makassar</span></div>
+      <div><p class="job-role">Web developer &amp; IT support intern</p><ul><li>Developed a PHP Laravel portfolio website for the sales team operations.</li><li>Handled daily employee IT support (hardware &amp; software) and managed code with Git/GitHub.</li></ul></div>
+    </div></div>
+</section>
+  <section class="sec wrap" data-sec="cv-proj"><div class="sec-h rv"><h2 class="h2">Projects</h2></div>
+    <div class="frames"><article class="cvcard"><h3>Kedaiin: Offline F&amp;B POS (PWA)</h3><p class="role">Fullstack Developer, Personal Project</p>
+      <p>Built an offline-first cafe/restaurant POS (PWA): local Node.js/Fastify + SQLite server, React 19 + Vite; cashier/waiter/admin roles, split bill, ESC/POS receipts &amp; KOT, stock/COGS, reports + CSV.</p><p class="num">Verified 1,354 server tests passing; latest release 1.3.2.</p><p class="num"><a href="https://github.com/LIinz27/Kedaiin-release" rel="noopener">github/LIinz27/Kedaiin-release</a></p></article><article class="cvcard"><h3>Sceatt: Android Finance App</h3><p class="role">Android Developer, Personal Project</p>
+      <p>Built an offline-first personal finance app (SQLite): multi-account wallets, gold holdings, interest-bearing savings, budgets, and transaction suggestions from bank/e-wallet mutation notifications.</p><p class="num">Rust core (JNI) + WebView UI (HTML/CSS/JS) + Java shell; 111 Rust tests, 1,048 UI tests passing; 2.5 MB APK.</p><p class="num"><a href="https://github.com/LIinz27/sceatt" rel="noopener">github/LIinz27/sceatt</a></p></article><article class="cvcard"><h3>Code-Turnitin: Code Similarity Detector</h3><p class="role">Fullstack Developer, Thesis</p>
+      <p>Built a source-code similarity detection system (Winnowing + Jaccard similarity): Python backend with Rabin-Karp rolling hash, two-column comparison interface (Tailwind CSS, Alpine.js).</p><p class="num">Tested on 97 repositories (Java, JavaScript, Python), under 10 ms per comparison.</p><p class="num"><a href="https://github.com/LIinz27/Code-Turnitin" rel="noopener">github/LIinz27/Code-Turnitin</a></p></article><article class="cvcard"><h3>Portfolio Site &amp; Homelab Hosting (dasril.my.id)</h3><p class="role">Developer &amp; Infrastructure</p>
+      <p>Built a dark-only bilingual ID/EN static site with GSAP/Lenis animation and a 3D WebGL topology (Three.js), libraries vendored locally with an esbuild build step, and self-hosted it: Linux VM (Ubuntu) + nginx + Cloudflare Tunnel, apex/www DNS on Cloudflare, systemd units.</p><p class="num"><a href="https://github.com/LIinz27/portfolio" rel="noopener">github/LIinz27/portfolio</a></p></article></div></section>
+  <section class="sec wrap" data-sec="cv-cert">
+  <div class="sec-h rv"><h2 class="h2">Certifications &amp; education</h2><span class="mono">6 PDF</span></div>
+  <div class="certlist"><div class="cert rv"><h3>MTCNA</h3><p>MikroTik Certified Network Associate. No. 2602NA6309 (February 2026 to February 2029).</p><div class="cert-links"><a class="lnk" href="https://dasril.my.id/assets/sertifikat/mtcna.pdf" rel="noopener">View certificate (PDF)</a></div></div><div class="cert rv"><h3>EF SET Certificate</h3><p>English C1 Advanced, score 66/100 (2022).</p><div class="cert-links"><a class="lnk" href="https://dasril.my.id/assets/sertifikat/ef-set-c1-advanced.pdf" rel="noopener">View certificate (PDF)</a></div></div><div class="cert rv"><h3>Oracle Academy</h3><p>Java Foundations (2022) and Database Programming with SQL (2023).</p><div class="cert-links"><a class="lnk" href="https://dasril.my.id/assets/sertifikat/oracle-java-foundations.pdf" rel="noopener">View: Java Foundations</a><a class="lnk" href="https://dasril.my.id/assets/sertifikat/oracle-database-sql.pdf" rel="noopener">View: Database SQL</a></div></div><div class="cert rv"><h3>Digitalent VSGA</h3><p>Junior Web Administrator, Kominfo/BBP3SDM Makassar (2024, 24 training hours).</p><div class="cert-links"><a class="lnk" href="https://dasril.my.id/assets/sertifikat/vsga-junior-web-administrator.pdf" rel="noopener">View certificate (PDF)</a></div></div><div class="cert rv"><h3>Prokerna</h3><p>Python Programming Basics training (2023, grade Excellent).</p><div class="cert-links"><a class="lnk" href="https://dasril.my.id/assets/sertifikat/prokerna-python-dasar.pdf" rel="noopener">View certificate (PDF)</a></div></div></div>
+</section>
+  <section class="sec wrap" data-sec="cv-edu"><div class="two">
+    <div><div class="sec-h rv"><h2 class="h2">education</h2></div><div class="rv"><div class="edu-row"><h3>Universitas Muhammadiyah Makassar</h3><p>Bachelor of Engineering (S1), Informatics GPA 3.61, graduated January 2026.</p></div><div class="edu-row"><h3>SMK Muhammadiyah 2 Bontoala, Makassar</h3><p> 2020.</p></div></div></div>
+    <div><div class="sec-h rv"><h2 class="h2">languages</h2></div><div class="rv"><div class="edu-row"><h3>Indonesian</h3><p>native speaker</p></div><div class="edu-row"><h3>English</h3><p>C1 Advanced (EF SET 66/100, certificate 2022)</p></div></div></div>
+  </div></section>
+  <section class="sec wrap" data-sec="cv-kontak">
+  <div class="cbox rv">
+    <div><h2 class="h2">Let’s talk.</h2>
+      <a class="mail" href="mailto:dasril.hasdar27@gmail.com">dasril.hasdar27@gmail.com</a></div>
+    <div class="cbox-acts">
+      <a class="btn" href="https://dasril.my.id/assets/cv/cv-dasril-2026-12.pdf">Download CV (PDF)</a>
+      <a class="lnk" href="https://github.com/LIinz27" rel="noopener">github · LIinz27</a>
+    </div>
+  </div>
+</section></div>
+</main>
+<div class="l-id"><footer class="foot"><div class="wrap foot-in"><span>© 2026 Muhammad Dasril Asdar</span><span>MTCNA 2602NA6309</span><a href="https://github.com/LIinz27" rel="noopener">github: LIinz27</a><a href="mailto:dasril.hasdar27@gmail.com">dasril.hasdar27@gmail.com</a></div></footer></div>
+<div class="l-en"><footer class="foot"><div class="wrap foot-in"><span>© 2026 Muhammad Dasril Asdar</span><span>MTCNA 2602NA6309</span><a href="https://github.com/LIinz27" rel="noopener">github: LIinz27</a><a href="mailto:dasril.hasdar27@gmail.com">dasril.hasdar27@gmail.com</a></div></footer></div>
+<div class="mockbar" role="group" aria-label="Lembar mockup">
+    <span class="mockbar-tag">mockup r2-2 / RUMAH GELAP</span>
+    <button type="button" data-v="home" aria-pressed="true">Beranda</button>
+    <button type="button" data-v="proyek" aria-pressed="false">Proyek</button>
+    <button type="button" data-v="cv" aria-pressed="false">CV</button>
+  </div>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script>document.documentElement.classList.add("js");
+
+(function(){
+  var root = document.documentElement;
+  var S = {view: 'home', lang: root.getAttribute('data-lang') || 'id'};
+  try {
+    var q = new URLSearchParams(location.search);
+    if (q.get('view') && ['home','proyek','cv'].indexOf(q.get('view')) >= 0) S.view = q.get('view');
+    if (q.get('lang') === 'en') S.lang = 'en';
+  } catch (e) {}
+
+  function apply(push){
+    root.setAttribute('data-view', S.view);
+    root.setAttribute('data-lang', S.lang);
+    root.lang = S.lang;
+    document.querySelectorAll('.mockbar [data-v]').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === S.view));
+    });
+    document.querySelectorAll('.lang [data-lang]').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === S.lang));
+    });
+    document.querySelectorAll('.nav [data-v]').forEach(function(a){
+      var on = a.getAttribute('data-v') === S.view && !a.getAttribute('data-anchor');
+      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (push) {
+      try { history.replaceState(null, '', '?view=' + S.view + '&lang=' + S.lang); } catch (e) {}
+    }
+    document.dispatchEvent(new CustomEvent('mock:view', {detail: S}));
+  }
+
+  document.addEventListener('click', function(ev){
+    var lang = ev.target.closest('.lang [data-lang]');
+    if (lang) { S.lang = lang.getAttribute('data-lang'); apply(true); return; }
+    var btn = ev.target.closest('[data-v]');
+    if (!btn) return;
+    if (btn.tagName === 'A') {
+      var href = btn.getAttribute('href') || '';
+      if (href.indexOf('http') === 0 || href.indexOf('mailto:') === 0) return;
+      ev.preventDefault();
+    }
+    S.view = btn.getAttribute('data-v');
+    apply(true);
+    var anchor = btn.getAttribute('data-anchor');
+    if (anchor) {
+      var name = anchor.replace('#', '');
+      var el = document.querySelector('.page[data-v="' + S.view + '"][data-l="' + S.lang + '"] [data-sec="' + name + '"]');
+      if (el) requestAnimationFrame(function(){ el.scrollIntoView({block: 'start'}); });
+    } else if (S.view !== 'home' || btn.closest('.nav') || btn.closest('.mockbar') || btn.closest('.brand')) {
+      if (!btn.getAttribute('data-anchor')) window.scrollTo(0, 0);
+    }
+  });
+
+  apply(false);
+  window.__mock = S;
+})();
+
+
+(function(){
+  var rm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (rm.matches || !window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+  document.documentElement.classList.add('gs');
+  function build(){
+    ScrollTrigger.getAll().forEach(function(t){ t.kill(); });
+    var lg = document.documentElement.getAttribute('data-lang') || 'id';
+    var view = document.documentElement.getAttribute('data-view') || 'home';
+    var root = document.querySelector('.page[data-v="' + view + '"][data-l="' + lg + '"]');
+    if (!root) return;
+    gsap.utils.toArray(root.querySelectorAll('.rv')).forEach(function(el){
+      gsap.set(el, {clearProps:'opacity,transform'});
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.9) { gsap.set(el, {opacity:1, y:0, clearProps:'opacity,transform'}); return; }
+      gsap.set(el, {opacity:0, y:20});
+      ScrollTrigger.create({trigger:el, start:'top 88%', once:true, onEnter:function(){
+        gsap.to(el, {opacity:1, y:0, duration:.9, ease:'expo.out', overwrite:true, clearProps:'opacity,transform'});
+      }});
+    });
+    if (view === 'home') {
+      var photo = root.querySelector('.photo');
+      var img = root.querySelector('.photo img');
+      if (photo) {
+        var tl = gsap.timeline({defaults:{ease:'expo.out'}});
+        tl.fromTo(photo, {clipPath:'inset(0 0 0 100%)'}, {clipPath:'inset(0 0 0 0%)', duration:.9, clearProps:'clipPath'}, 0);
+        tl.from(root.querySelectorAll('.hero-copy > *'), {y:18, opacity:0, duration:.85, stagger:.08, clearProps:'opacity,transform'}, .1);
+      }
+      if (img) {
+        gsap.to(img, {yPercent:-6, ease:'none', scrollTrigger:{trigger:root.querySelector('.hero'), start:'top top', end:'bottom top', scrub:.6}});
+      }
+    }
+  }
+  build();
+  document.addEventListener('mock:view', function(){ setTimeout(build, 30); });
+})();
+
+</script>
+</body>
+</html>
