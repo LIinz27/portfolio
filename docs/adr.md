@@ -2,9 +2,10 @@
 
 | | |
 |---|---|
-| Versi | v1.4 — 2026-12-28 (v1.3: 2026-12-22; v1.2: 2026-12-22; v1.1: 2026-12-22; v1: 2026-12-22) |
-| Penulis | karta (kartu kanban `t_33571316`; amandemen v1.2 `t_20d9b960`; v1.3 `t_985415aa`; v1.4 `t_7ec1c1a6`) |
+| Versi | v1.5 — 2026-12-28 (v1.4: 2026-12-28; v1.3: 2026-12-22; v1.2: 2026-12-22; v1.1: 2026-12-22; v1: 2026-12-22) |
+| Penulis | karta (kartu kanban `t_33571316`; amandemen v1.2 `t_20d9b960`; v1.3 `t_985415aa`; v1.4 `t_7ec1c1a6`; v1.5 `t_8077826e`) |
 | Status | Diterima (semua ADR di bawah), kecuali yang ditandai **Digantikan** |
+| Revisi v1.5 | **ADR-14**: desain **r2-3+ TERANG CAIR+** dipilih Sir menggantikan K1 (menggantikan ADR-10) — terang saja, satu palet gading + kanvas medan cair teal/amber, 20 interaksi, GSAP trio (Lenis + Three dilepas). ADR-10 ditandai digantikan; ADR-12 dicatat sebagian (daftar library); ADR-13 tidak berubah (tetap 6 kode; aksen traceroute kini 5 hop). Angka CV tidak disentuh. |
 | Revisi v1.4 | Empat ADR baru: **ADR-10** K1 KONSTELASI HOP dipilih menggantikan P1/P4 dua-mode (menggantikan ADR-09, mode gelap saja, toggle dilepas); **ADR-11** pencabutan batasan lama (Sir, 24 Des 2026); **ADR-12** vendor library GSAP/Lenis/Three + build step esbuild (menggantikan ADR-08, sebagian ADR-07); **ADR-13** halaman error via nginx `error_page` + batas Cloudflare Free. Semua **Diterima**, tanggal 2026-12-28 (rentang kartu 28–29 Des 2026). Angka CV tidak disentuh. |
 | Revisi v1.3 | Dua mode terang/gelap jadi keputusan desain final (keputusan Sir 2026-12-22: terang = P1 Editorial Ivory, gelap = P4 Charcoal Ivory). **ADR-09** ditambahkan: satu set token semantik dengan dua palet + satu toggle + skrip pra-paint, bukan dua situs/CSS terpisah. ADR-01 dan ADR-03 diberi catatan silang; ADR-07 diberi catatan P5 (13 animasi yang sama, jalan di dua mode), ADR-08 tidak berubah. Rujukan implementasi pindah dari P4 ke `mockup/premium-5.html`. **Angka CV dan arah visual tidak disentuh.** |
 | Revisi v1.2 | Animasi jadi fitur (keputusan Sir 2026-12-22, desain mewah dengan beragam animasi): **ADR-07** (animasi tanpa library — JS vanilla) dan **ADR-08** (tetap statis tanpa framework meski beranimasi) ditambahkan. ADR-01 opsi 1, keputusan, dan alasan diperbarui: JS bukan lagi "minimal" saja, tapi mesin animasi progressive enhancement. Angka CV dan keputusan visual tidak disentuh. |
@@ -278,7 +279,7 @@ Format tiap ADR: **Konteks → Opsi → Keputusan → Alasan → Alternatif yang
 
 ## ADR-10: Desain K1 KONSTELASI HOP dipilih — menggantikan P1/P4 dua-mode
 
-**Status:** Diterima (2026-12-28).
+**Status:** Diterima (2026-12-28) — **digantikan ADR-14 (2026-12-28)**.
 
 **Konteks.** Sir meminta situs lebih *interaktif* (24 Des 2026) dan mencabut batasan lama (ADR-11). Riset `docs/riset-interaktif.md` v2 (`t_8b1dcb17`) dan tiga kandidat + mockup `docs/desain-interaktif.md` (`t_c1efbac8`, commit `20360b5`) dibuat; masing-masing kandidat punya desain semua halaman dan halaman error. Konteks yang berlaku saat itu: situs v1.3 dua mode (terang P1 / gelap P4, toggle, ADR-09). Sir memilih **Kandidat 1 KONSTELASI HOP** (28 Des 2026); implementasi `t_e761c8c2` commit `83597c0` + `2afd13c`.
 
@@ -340,7 +341,7 @@ Format tiap ADR: **Konteks → Opsi → Keputusan → Alasan → Alternatif yang
 
 ## ADR-12: Library vendor (GSAP, Lenis, Three.js) + build step esbuild
 
-**Status:** Diterima (2026-12-28).
+**Status:** Diterima (2026-12-28) — **sebagian dicatat ADR-14**: Lenis 1.3.32 dan Three.js 0.188.0 dilepas (r2-3+ tidak memakainya); yang tetap berlaku: library di-vendor lokal + build step esbuild, kini untuk GSAP trio saja.
 
 **Konteks.** K1 butuh timeline/scroll (GSAP ScrollTrigger + SplitText), smooth scroll (Lenis), dan kanvas 3D (Three.js). Mockup memakai CDN jsDelivr: Three.js 0.188.0 di sana 420,4 KB gzip (modul penuh), tree-shake ±134,8 KB. Situs di-host statis di VM101 di belakang Cloudflare Tunnel; `desain-interaktif.md` §9.2/§10 menyarankan vendor + bundle untuk produksi. Batasan lama sudah dicabut (ADR-11).
 
@@ -413,3 +414,40 @@ Implementasi file: `83597c0` (`t_e761c8c2`); pemasangan nginx: kartu `t_54af6583
 - G-16 (baru) mengukur 6 kode + status benar; 502/503 edge Cloudflare tidak bisa diuji lewat situs sendiri — dicatat sebagai batas paket di `spec.md` §6 backlog.
 - Naik ke paket Cloudflare berbayar = satu-satunya cara menampilkan halaman sendiri untuk 502/503 edge; keputusan itu belum diambil.
 - Temuan uji 2026-12-28: lewat edge Cloudflare Free, **502 yang keluar dari origin pun** diganti halaman Cloudflare (16 B); hanya 403/410/500/503/404 yang menampilkan templat kita. Dicatat di `docs/DEPLOY.md`.
+
+**Catatan (2026-12-28, ADR-14).** Sejak r2-3+ aksen traceroute di halaman error menjadi **5 hop** (peramban → edge Cloudflare → tunnel cloudflared → nginx VM101 → berkas statis) + tombol **Putar ulang**; 6 kode dan konfigurasi nginx `error_page` tidak berubah. File error 6.169–6.278 B; hop berhenti per kode: 403→2, 404/410→4, 500/503→5, 502→3.
+
+---
+
+## ADR-14: Desain r2-3+ TERANG CAIR+ dipilih — menggantikan K1 KONSTELASI HOP
+
+**Status:** Diterima (2026-12-28). **Menggantikan ADR-10.**
+
+**Konteks.** Setelah K1 live (ADR-10), Sir meminta putaran desain baru. `docs/riset-r2.md` (nara, `t_63f204bb`) → tiga kandidat putaran 2 + mockup di `docs/desain-r2.md` (rupa, `t_9d3ec482`, commit `f898d7f`): r2-1 LEMBAR CETAK, r2-2 RUMAH GELAP, r2-3 TERANG CAIR. Sir memilih **r2-3 TERANG CAIR** lalu minta "tambahkan Interactive sebanyak mungkin" → perluasan r2-3+ (20 interaksi) di `docs/desain-r2-plus.md` (rupa, `t_19551498`, commit `2519319`). Implementasi ke situs live: laras `t_5629c306` (commit `5b4b2b2` + `dadb067` + `84e6ffc` + `47bbc11`).
+
+**Opsi.**
+1. **r2-3+ TERANG CAIR+** — terang (gading), satu kanvas WebGL medan cair teal/amber (WebGL mentah, bukan Three.js), 20 interaksi, GSAP 3.15.1 core + ScrollTrigger + SplitText, Space Grotesk + IBM Plex Mono, error traceroute 5 hop.
+2. r2-1 LEMBAR CETAK — terang, cetak/riso, kode error raksasa dua pelat (biru + merah), memakai foto profil.
+3. r2-2 RUMAH GELAP — gelap, safelight, lembar kontak film, memakai foto profil.
+4. K1 KONSTELASI HOP (status quo, ADR-10) — gelap, topologi 3D Three.js, 12 animasi.
+
+**Keputusan.** Opsi 1: **r2-3+ TERANG CAIR+**, terang saja, satu palet gading. ADR-10 digantikan. F-15 (tema gelap K1) dicabut dan diganti tema terang (`spec.md` v1.5).
+
+**Alasan.**
+- Sir memilih r2-3 dari tiga kandidat r2 setelah menilai mockup, PNG, dan angka; **alasan penolakan r2-1/r2-2 oleh Sir tidak dicatat** di dokumen — yang ada risiko terukurnya (`desain-r2.md` §8).
+- Permintaan Sir "interactive sebanyak mungkin" dijawab r2-3+ dengan 20 interaksi yang tiap-tiapnya punya alasan fungsional (cari cepat, baca, bandingkan proyek), fallback `prefers-reduced-motion`/ponsel, dan atribut a11y (`desain-r2-plus.md` §2).
+- Lebih ringan dari K1: shader WebGL mentah `fl.js` 5,3 KB menggantikan `three.topo.min.js` (138,3 KB gzip) dan Lenis (24,6 KB) dilepas → JS+CSS satu halaman konten 72.128 B gzip; transfer beranda ±114 KB (K1: ±267 KB), di bawah target G-09 250 KB.
+- Tanpa foto: r2-3 tidak memakai foto (r2-1/r2-2 memakai), dan "tanpa foto" memang sudah dicabut sebagai kewajiban (ADR-11) — jadi ini pilihan desain, bukan batasan.
+
+**Alternatif yang ditolak.**
+- **r2-1 LEMBAR CETAK, r2-2 RUMAH GELAP:** tidak dipilih Sir. Keduanya memakai foto profil (19.559 B terpotong) dan aksen error masing-masing; risiko terukur ada di `desain-r2.md` §8.
+- **Mempertahankan K1:** berarti merawat kode yang tidak lagi dipilih Sir (Three.js 138 KB, Lenis, pin 140%) dan desain gelap; digantikan.
+- **Menambah mode gelap di r2-3+:** di luar lingkup; menggandakan palet, uji kontras, dan state (sama dengan alasan ADR-10 dulu). Rata-rata tema = ADR baru.
+
+**Konsekuensi.**
+- Tema: satu palet terang — `--bg #F6F4EE`, `--fg #14130E`, `--teal #1F6F6B`, `--amber #D79A3C`, `--accent-ink #F7F5EF`; `color-scheme: light`; tanpa toggle, tanpa `data-theme`, tanpa `localStorage` (`spec.md` §4).
+- Library: GSAP 3.15.1 core + ScrollTrigger + SplitText di `assets/vendor/` (ADR-12 tetap berlaku untuk vendor lokal + esbuild); **Lenis 1.3.32 + Three.js 0.188.0 dihapus**; shader WebGL ditulis sendiri di `assets/js/fl.js`; font Space Grotesk variable + IBM Plex Mono 500 (dua file, 37.192 B, OFL).
+- Halaman error tetap 6 kode + nginx `error_page` (ADR-13 berlaku); aksen traceroute berubah dari 6 hop → **5 hop** + tombol Putar ulang; file error 6.169–6.278 B.
+- Konten: kartu proyek ke-6 — Hyundai MKS diganti **Situs Portofolio** (`portfolio`); Hyundai MKS tetap di CV sebagai pengalaman kerja. Angka CV tidak berubah.
+- `design.md` naik ke **v4** (r2-3+; K1 turun ke §8 Sejarah); `spec.md` v1.5.
+- Verifikasi independent: audit sela `t_550c430b` (laporan `docs/audit-r2-k1.md`).
