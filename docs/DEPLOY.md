@@ -1,6 +1,6 @@
 # DEPLOY — situs portofolio (VM101 + Cloudflare Tunnel)
 
-Status per 2026-12-23: **web server nginx hidup di VM101 + tunnel `cloudflared-portofolio` enabled+active (tunnel remote-managed via token); `https://www.dasril.my.id/` 200 lewat tunnel**.
+Status per 2026-12-28: **web server nginx hidup di VM101 + tunnel `cloudflared-portofolio` enabled+active (tunnel remote-managed via token); `https://www.dasril.my.id/` 200 lewat tunnel; 404/403/410/500/502/503 dipetakan ke halaman error K1 lewat `error_page` (lihat bagian Halaman error kustom)**.
 Domain `dasril.my.id` aktif di Cloudflare (NS `ali`/`toby.ns.cloudflare.com`). Tunnel diatur remote dari dashboard Cloudflare (ingress di sisi Cloudflare, **tanpa `config.yml`**; token di `/etc/cloudflared/tunnel.env`). DNS apex `@` dan `www` sama-sama CNAME proxied ke tunnel; HTTPS publik 200 untuk keduanya — uji apex lewat DoH / `curl --resolve` karena resolver lokal homelab kadang masih NODATA (lihat Troubleshooting).
 
 ## Prasyarat
@@ -83,7 +83,14 @@ server {
     access_log /var/log/nginx/portofolio.access.log;
     error_log  /var/log/nginx/portofolio.error.log;
 
+    # Halaman error kustom K1: redirect internal, URL di browser tidak berubah,
+    # status HTTP tetap kode aslinya (403 -> 403, dst).
+    error_page 403 /403.html;
     error_page 404 /404.html;
+    error_page 410 /410.html;
+    error_page 500 /500.html;
+    error_page 502 /502.html;
+    error_page 503 /503.html;
 
     include /etc/nginx/snippets/portofolio-headers.conf;
 
@@ -91,8 +98,43 @@ server {
         try_files $uri $uri/ =404;
     }
 
+    # File halaman error: hanya disajikan lewat redirect internal error_page,
+    # tidak bisa diminta langsung (akses langsung -> 404 halaman 404).
+    # add_header di location menimpa warisan server, jadi snippet di-include ulang.
+    location = /403.html {
+        internal;
+        include /etc/nginx/snippets/portofolio-headers.conf;
+        add_header X-Robots-Tag "noindex" always;
+    }
+
     location = /404.html {
         internal;
+        include /etc/nginx/snippets/portofolio-headers.conf;
+        add_header X-Robots-Tag "noindex" always;
+    }
+
+    location = /410.html {
+        internal;
+        include /etc/nginx/snippets/portofolio-headers.conf;
+        add_header X-Robots-Tag "noindex" always;
+    }
+
+    location = /500.html {
+        internal;
+        include /etc/nginx/snippets/portofolio-headers.conf;
+        add_header X-Robots-Tag "noindex" always;
+    }
+
+    location = /502.html {
+        internal;
+        include /etc/nginx/snippets/portofolio-headers.conf;
+        add_header X-Robots-Tag "noindex" always;
+    }
+
+    location = /503.html {
+        internal;
+        include /etc/nginx/snippets/portofolio-headers.conf;
+        add_header X-Robots-Tag "noindex" always;
     }
 
     location ~* \.(css|js|woff2|svg|pdf|png|jpg|jpeg|webp|ico)$ {
@@ -124,6 +166,66 @@ sudo nginx -t && sudo systemctl reload nginx
 ```
 
 Setelah `reload`, tunggu worker baru sempat melayani (curl pertama bisa masih dilayani worker lama): `curl -sI http://127.0.0.1/ | grep -i strict-transport`. Verifikasi 2026-12-23: `nginx -t` OK; `/en`, `/proyek`, `/cv` → 301 `Location: /en/` dst (relatif, bukan http); header keamanan + HSTS muncul di 200 `/`, 404 kustom, dan aset PDF/CSS; ukuran halaman tetap sama dengan file origin (`/` 22169 B = `index.html`, `/en/` 22185 B).
+
+## Halaman error kustom (403/404/410/500/502/503)
+
+Sejak 2026-12-28 nginx memetakan 6 kode error ke halaman K1 di `/srv/portofolio`:
+
+| Kode | File | Status yang dikirim |
+|---|---|---|
+| 403 | `/403.html` | 403 |
+| 404 | `/404.html` | 404 |
+| 410 | `/410.html` | 410 |
+| 500 | `/500.html` | 500 |
+| 502 | `/502.html` | 502 |
+| 503 | `/503.html` | 503 |
+
+- `error_page <kode> /<kode>.html` = redirect **internal** (tanpa `=`): URL di browser tidak berubah dan status HTTP tetap kode aslinya.
+- Semua `location = /<kode>.html` diberi `internal` → file tidak bisa diminta langsung; `GET /403.html` → 404 dengan halaman 404 (tidak loop; nginx berhenti setelah redirect internal untuk kode yang sama).
+- Tiap location error meng-`include` `portofolio-headers.conf` lagi (`add_header` di location menimpa warisan server) + `add_header X-Robots-Tag "noindex" always`. Halaman HTML-nya sendiri juga sudah punya `<meta name="robots" content="noindex">`.
+- 404 sudah ada sebelumnya; 403/410/500/502/503 ditambahkan 2026-12-28 (backup config: `/etc/nginx/sites-available/portofolio.bak-2026-12-28-0838`).
+
+### Cara uji tanpa menunggu insiden
+
+```bash
+# 1) tambah sementara di /etc/nginx/sites-available/portofolio:
+#    location = /uji-403 { return 403; }
+#    location = /uji-410 { return 410; }
+#    location = /uji-500 { return 500; }
+#    location = /uji-502 { return 502; }
+#    location = /uji-503 { return 503; }
+sudo nginx -t && sudo systemctl reload nginx
+
+# 2) uji lokal + edge
+for c in 403 410 500 502 503; do
+  printf '%-4s lokal=%s edge=%s\n' $c \
+    "$(curl -s -o /dev/null -w '%{http_code} %{size_download}B' http://127.0.0.1/uji-$c)" \
+    "$(curl -s --resolve dasril.my.id:443:104.21.31.84 -o /dev/null -w '%{http_code} %{size_download}B' https://dasril.my.id/uji-$c)"
+done
+curl -sI http://127.0.0.1/uji-403 | grep -iE 'x-robots-tag|strict-transport-security|x-content-type-options'
+
+# 3) hapus location uji, lalu nginx -t && sudo systemctl reload nginx
+grep -c 'uji-' /etc/nginx/sites-available/portofolio   # harus 0
+curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1/uji-403   # 404 (location uji sudah hilang)
+```
+
+Hasil terukur 2026-12-28 (dengan location uji terpasang):
+
+| Uji | Lokal (127.0.0.1) | Edge (`--resolve dasril.my.id:443:104.21.31.84`) |
+|---|---|---|
+| `/uji-403` | 403, 9150 B (isi `403.html`) | 403, 9150 B, `<title>403 Forbidden · Muhammad Dasril Asdar</title>` |
+| `/uji-410` | 410, 9108 B | 410, 9108 B, judul 410 Gone |
+| `/uji-500` | 500, 9204 B | 500, 9204 B, judul 500 Internal Server Error |
+| `/uji-502` | 502, 9192 B | **502, 16 B — halaman Cloudflare sendiri, bukan halaman K1** |
+| `/uji-503` | 503, 9232 B | 503, 9232 B, judul 503 Service Unavailable |
+| `/tidak-ada` | 404, 9219 B | 404, 9219 B, judul 404 Not Found |
+
+Header yang ikut terkirim di halaman error (lokal & edge, terukur): `x-content-type-options: nosniff`, `referrer-policy: strict-origin-when-cross-origin`, `x-frame-options: SAMEORIGIN`, `permissions-policy: geolocation=(), microphone=(), camera=()`, `strict-transport-security: max-age=86400`, `x-robots-tag: noindex`. Ukuran body = ukuran file di `/srv/portofolio`.
+
+Batas yang jujur (paket Cloudflare Free):
+- **502 dari origin diganti Cloudflare** dengan halaman 502-nya sendiri (body 16 B) — `502.html` hanya tampil saat akses langsung ke nginx (localhost/LAN). Tidak bisa diatur di paket Free.
+- 502/503 yang lahir di **edge** saat tunnel mati juga halaman Cloudflare, bukan halaman K1.
+- 403/410/500/503 dari origin diteruskan edge apa adanya (lihat tabel); 503 dari nginx (mis. maintenance `return 503`) tetap tampil di publik.
 
 ### 2. Salin situs dari VM103 ke VM101
 
