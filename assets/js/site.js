@@ -116,6 +116,13 @@ function spy(){
   var secs = $$('[data-sec]', pg).filter(function(el){ return el.getClientRects().length > 0; });
   var y = window.scrollY + window.innerHeight * 0.38, name = null;
   secs.forEach(function(el){ if (el.getBoundingClientRect().top + window.scrollY <= y) name = el.getAttribute('data-sec'); });
+  /* di dasar halaman: seksi terakhir yang punya tautan nav (mis. kontak tidak pernah melewati ambang 38%) */
+  if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+    for (var i = secs.length - 1; i >= 0; i--) {
+      var nm = secs[i].getAttribute('data-sec');
+      if (anchors.some(function(a){ return a.getAttribute('data-anchor') === '#' + nm; })) { name = nm; break; }
+    }
+  }
   anchors.forEach(function(a){
     var m = a.getAttribute('data-anchor').slice(1);
     if (m === name) a.setAttribute('aria-current', 'location');
