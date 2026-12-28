@@ -1,12 +1,12 @@
 # Portofolio
 
-Situs portofolio pribadi **Muhammad Dasril Asdar** ([@LIinz27](https://github.com/LIinz27)) — teknisi jaringan & infrastruktur di Makassar yang juga menulis kode. Beranda, CV, dan halaman proyek terkurasi; dua bahasa (Indonesia default, Inggris di `/en/`), tema gelap **KONSTELASI HOP**, di-host di homelab sendiri.
+Situs portofolio pribadi **Muhammad Dasril Asdar** ([@LIinz27](https://github.com/LIinz27)) — teknisi jaringan & infrastruktur di Makassar yang juga menulis kode. Beranda, CV, dan halaman proyek terkurasi; dua bahasa (Indonesia default, Inggris di `/en/`), desain terang **TERANG CAIR+**, di-host di homelab sendiri.
 
 *Personal portfolio site of Muhammad Dasril Asdar ([@LIinz27](https://github.com/LIinz27)) — an IT support & network technician who also writes code. Bilingual Indonesian/English, Indonesian by default.*
 
 ## Stack
 
-Situs statis: HTML pra-render penuh (konten terbaca tanpa JS) + satu file CSS + satu file JS, tanpa framework. Interaksinya memakai library yang di-vendor ke `assets/vendor/` (tanpa CDN saat runtime): GSAP core + ScrollTrigger + SplitText, Lenis, dan Three.js yang di-bundle tree-shake khusus kanvas topologi hero. Nol request ke domain luar, tanpa analytics, tanpa cookie. Keputusan lama ada di [`docs/adr.md`](docs/adr.md), [`docs/spec.md`](docs/spec.md), [`docs/design.md`](docs/design.md); desain K1 di [`docs/desain-interaktif.md`](docs/desain-interaktif.md) §2.
+Situs statis: HTML pra-render penuh (konten terbaca tanpa JS) + satu file CSS + satu file JS, tanpa framework. Interaksinya memakai library yang di-vendor ke `assets/vendor/` (tanpa CDN saat runtime): GSAP core + ScrollTrigger + SplitText; kanvas medan cair ditulis sendiri (~4 KB WebGL mentah). Nol request ke domain luar, tanpa analytics, tanpa cookie. Keputusan lama ada di [`docs/adr.md`](docs/adr.md), [`docs/spec.md`](docs/spec.md), [`docs/design.md`](docs/design.md); spesifikasi r2-3+ di [`docs/desain-r2-plus.md`](docs/desain-r2-plus.md).
 
 ## Prasyarat
 
@@ -49,12 +49,13 @@ error_page 503 /503.html;
 location ~ ^/(403|404|410|500|502|503)\.html$ { internal; }
 ```
 
-## Desain — KONSTELASI HOP (K1)
+## Desain — TERANG CAIR+ (r2-3+)
 
-- Tema gelap saja (token P4 Charcoal Ivory di `assets/css/site.css`, `color-scheme: dark`). Tidak ada toggle terang/gelap.
-- Hero beranda: kanvas Three.js topologi 3D (6 node, 300 titik debu). Kursor mengarahkan kamera; gulir = pin 140% + dolly kamera + hop 1/6 → 6/6 dengan panel fakta. Judul seksi dipecah per kata (SplitText), seksi muncul saat digulir, kartu proyek tilt, marquee stack, kursor cincin, veil transisi antar halaman.
-- **Fallback**: layar <980 px, `prefers-reduced-motion: reduce`, WebGL gagal, atau JS mati → topologi SVG statis (vertikal di ponsel), semua konten tampil normal, tanpa kursor kustom. Three.js hanya diunduh kalau kanvas benar-benar dipakai.
-- Halaman error: satu templat untuk 6 kode, dua bahasa (tombol ID/EN), traceroute 6 hop yang berhenti di hop sesuai kode, satu efek dash + tombol "Matikan efek". `noindex`, tanpa JS tetap terbaca.
+- Tema terang saja: token gading/teal/amber di `assets/css/site.css` (`color-scheme: light`), kanvas WebGL medan cair penuh di belakang (`assets/js/fl.js`: scroll → `uP`, pointer → `uPtr`, klik → ripple `uRip`).
+- Font Space Grotesk (variable) + IBM Plex Mono 500, lokal di `assets/fonts/` (OFL).
+- Interaksi (`assets/js/site.js`): reveal nama per huruf (SplitText), tombol magnet, progress baca + scrollspy, count-up statistik, filter chip + dialog detail proyek + deep-link `#proyek-<slug>`, dialog pratinjau PDF sertifikat, chip keahlian → sorot proyek, garis waktu pengalaman (ScrollTrigger), command palette (Ctrl/Cmd+K, `/`, Esc), salin email + toast `aria-live`, kursor cincin (`pointer:fine`), konsol infra, view transition lintas-halaman.
+- **Fallback**: layar <768 px, `prefers-reduced-motion: reduce`, atau WebGL gagal → kanvas disembunyikan, latar gradien CSS statis, tanpa kursor/magnet/tilt, tanpa `.rv`; tanpa JS semua konten & tautan PDF tetap jalan.
+- Halaman error: satu templat untuk 6 kode, dua bahasa (tombol ID/EN, ID default), traceroute 5 hop yang bisa diputar ulang (`assets/js/err.js`), hop berhenti sesuai kode; medan cair membeku di satu titik per kode. `noindex`, tanpa JS tetap terbaca.
 
 ## Build
 
@@ -82,14 +83,16 @@ portofolio/
 ├── en/                  # beranda, cv/, projects/ — versi Inggris
 ├── 403.html 404.html 410.html 500.html 502.html 503.html  # halaman error (path akar, dua bahasa)
 ├── assets/
-│   ├── css/site.css     # token K1 + seluruh gaya (halaman + error)
-│   ├── js/site.js       # WebGL, pin/scroll, veil, kursor, tilt
-│   ├── vendor/          # GSAP + ScrollTrigger + SplitText, Lenis, Three (bundle) + lisensi
-│   ├── fonts/           # 3 WOFF2 + lisensi OFL
+│   ├── css/site.css     # token r2-3+ + seluruh gaya (halaman + error)
+│   ├── js/fl.js         # shader WebGL medan cair (raw, ~4 KB)
+│   ├── js/site.js       # interaksi halaman (GSAP + ScrollTrigger + SplitText)
+│   ├── js/err.js        # halaman error: ganti bahasa + traceroute replay
+│   ├── vendor/          # GSAP + ScrollTrigger + SplitText + lisensi
+│   ├── fonts/           # Space Grotesk (variable) + IBM Plex Mono 500 + lisensi OFL
 │   ├── cv/              # PDF CV
 │   ├── sertifikat/      # PDF bukti sertifikat
 │   └── favicon.svg
-├── tools/               # gen.py, build-vendor.sh, three-entry.js, README
+├── tools/               # gen.py, build-vendor.sh, README
 ├── robots.txt
 ├── sitemap.xml
 └── docs/                # spec, ADR, desain, mockup (bukan bagian runtime)

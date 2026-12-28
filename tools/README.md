@@ -18,8 +18,8 @@ Menulis ulang 12 file dari satu sumber:
 | `cv/index.html`, `en/cv/index.html` | halaman CV ID / EN |
 | `403.html` `404.html` `410.html` `500.html` `502.html` `503.html` | halaman error (dua bahasa dalam satu file, `noindex`) |
 
-Isi teks (ID + EN) dan templat ada di dalam `gen.py` (`CONTENT`, `ERR`, fungsi `*_main`).
-Ubah teks di sana lalu jalankan ulang — jangan sunting HTML hasil generate.
+Isi halaman (`BODY`, konten dari r2-3+) dan templat ada di dalam `gen.py` (`UI`, `header`,
+`overlay`, `ERR`, `ERR_UI`). Ubah teks di sana lalu jalankan ulang — jangan sunting HTML hasil generate.
 
 ## build-vendor.sh — library di `assets/vendor/`
 
@@ -30,8 +30,6 @@ bash tools/build-vendor.sh   # butuh Node + npm; hanya saat membangun ulang
 | Berkas | Sumber | Lisensi |
 |---|---|---|
 | `gsap.min.js`, `ScrollTrigger.min.js`, `SplitText.min.js` | gsap@3.15.1 (dist resmi) | Standard "no charge" — `assets/vendor/LICENSE-gsap.txt` |
-| `lenis.min.js` | lenis@1.3.32 | MIT — `LICENSE-lenis.txt` |
-| `three.topo.min.js` | three@0.188.0, entry `tools/three-entry.js`, esbuild IIFE tree-shake | MIT — `LICENSE-three.txt` |
 
-`three.topo.min.js` hanya dimuat saat kanvas hero benar-benar dipakai (layar ≥980 px, tanpa
-`prefers-reduced-motion`, WebGL hidup). Di layar kecil / reduced motion, Three.js tidak diunduh.
+Shader medan cair (`assets/js/fl.js`) ditulis sendiri di repo (bukan library), ~4 KB.
+Font lokal di `assets/fonts/` (OFL): Space Grotesk (variable 300–700) + IBM Plex Mono 500.

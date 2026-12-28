@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="id" data-page="proyek">
+<html lang="id" data-page="proyek" data-v="proyek" data-l="id">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Proyek — Muhammad Dasril Asdar</title>
 <meta name="description" content="Proyek Muhammad Dasril Asdar: enam proyek dari CV dan repositori publik LIinz27 — POS, pemantau PC, keuangan Android, telemetri F1, deteksi kemiripan kode, situs portofolio.">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light">
 <link rel="canonical" href="https://dasril.my.id/proyek/">
 <link rel="alternate" hreflang="id" href="https://dasril.my.id/proyek/">
 <link rel="alternate" hreflang="en" href="https://dasril.my.id/en/projects/">
@@ -16,31 +16,98 @@
 <meta property="og:description" content="Proyek Muhammad Dasril Asdar: enam proyek dari CV dan repositori publik LIinz27 — POS, pemantau PC, keuangan Android, telemetri F1, deteksi kemiripan kode, situs portofolio.">
 <meta property="og:locale" content="id_ID">
 <meta property="og:locale:alternate" content="en_US">
-<link rel="preload" href="/assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:url" content="https://dasril.my.id/proyek/">
+<link rel="preload" href="/assets/fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ibm-plex-mono-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/site.css?h=fad26d77">
+<link rel="stylesheet" href="/assets/css/site.css?h=a874f298">
 <script src="/assets/vendor/gsap.min.js?h=b2cff385" defer></script>
 <script src="/assets/vendor/ScrollTrigger.min.js?h=c07f2876" defer></script>
 <script src="/assets/vendor/SplitText.min.js?h=ac0878d9" defer></script>
-<script src="/assets/vendor/lenis.min.js?h=434c0c01" defer></script>
-<script src="/assets/js/site.js?h=d45d7b61" defer></script>
+<script src="/assets/js/fl.js?h=4fe4afcc" defer></script>
+<script src="/assets/js/site.js?h=3a08ecc7" defer></script>
 </head>
 <body>
+<canvas id="fl" aria-hidden="true"></canvas>
+<div id="rp" aria-hidden="true"></div>
 <a class="skip" href="#main">Lewati ke konten</a>
-<div class="veil" id="veil" aria-hidden="true"></div>
-<header class="bar" id="bar"><div class="bar-in"><a class="brand" href="/"><i>MDA</i><span>Dasril Asdar</span></a><nav class="nav" aria-label="Navigasi utama"><a href="/#keahlian">Keahlian</a><a href="/#pengalaman">Pengalaman</a><a href="/cv/">CV</a><a href="/proyek/" aria-current="page">Proyek</a><a href="/#sertifikasi">Sertifikasi</a><a href="/#kontak">Kontak</a></nav><div class="lang" role="group" aria-label="Pilih bahasa"><a href="/proyek/" hreflang="id" lang="id" aria-current="true">ID</a><a href="/en/projects/" hreflang="en" lang="en">EN</a></div><a class="cvbtn" href="/assets/cv/cv-dasril-2026-12.pdf" download>PDF</a></div></header>
-<main id="main">
-  <div class="wrap">
-    <header class="page-h">
-      <span class="idx">04 / Proyek</span>
-      <h1>Proyek</h1>
-      <p>Enam proyek dari CV dan repositori publik LIinz27. Tiap tautan mengarah ke repositori publik; semua angka yang disebut ada di CV.</p>
-    </header>
-    <article class="prow" data-reveal><p class="prow-n"><b>01 / proyek</b>2026</p><div><h2>Kedaiin POS</h2><p class="prow-role">Pembuat produk POS</p><ul><li>Aplikasi kasir (point of sale) untuk resto: aplikasi tablet pelayan dan PC kasir/pelayan, plus server di PC resto.</li><li>Pembaruan lewat feed publik update.json (versi, sha256, URL paket); resto tetap jalan penuh tanpa internet.</li><li>Kode aplikasi tidak dipublikasikan; repo Kedaiin-release hanya memuat feed dan paket rilis.</li></ul><div class="prow-foot"><a class="proj-link" href="https://github.com/LIinz27/Kedaiin-release" target="_blank" rel="noopener noreferrer">feed rilis Kedaiin-release ↗</a><span class="prow-stack">POS / Kedaiin-release</span></div></div></article><article class="prow" data-reveal><p class="prow-n"><b>02 / proyek</b>2026</p><div><h2>PC Monitor</h2><p class="prow-role">Pemantau PC &amp; server</p><ul><li>Ditulis dalam TypeScript dengan Next.js.</li></ul><div class="prow-foot"><a class="proj-link" href="https://github.com/LIinz27/pc-monitor" target="_blank" rel="noopener noreferrer">repo pc-monitor ↗</a><span class="prow-stack">TypeScript</span></div></div></article><article class="prow" data-reveal><p class="prow-n"><b>03 / proyek</b>2026</p><div><h2>Sceatt</h2><p class="prow-role">Aplikasi keuangan pribadi, Android</p><ul><li>Aplikasi Android pencatatan keuangan pribadi: dompet harian, kepemilikan emas UBS, dan simpanan berbunga.</li><li>Offline-first: data tinggal di SQLite HP; koneksi keluar hanya untuk mengambil harga emas.</li><li>Inti Rust (JNI) dengan antarmuka WebView; dibangun tanpa Gradle.</li></ul><div class="prow-foot"><a class="proj-link" href="https://github.com/LIinz27/sceatt" target="_blank" rel="noopener noreferrer">repo sceatt ↗</a><span class="prow-stack">Rust / WebView</span></div></div></article><article class="prow" data-reveal><p class="prow-n"><b>04 / proyek</b></p><div><h2>Race Engineer</h2><p class="prow-role">Tool Python</p><ul><li>Dashboard telemetri F1 real-time: data balapan langsung dengan tata letak yang terbaca sekilas.</li><li>Arsitektur client/server terpisah: tampilan dan pengumpul data bisa berjalan di mesin berbeda.</li><li>Mendukung F1 2023, 2024, dan 2025; berdasarkan proyek Pits n’ Giggles (kredit di README).</li></ul><div class="prow-foot"><a class="proj-link" href="https://github.com/LIinz27/race-engineer" target="_blank" rel="noopener noreferrer">repo race-engineer ↗</a><span class="prow-stack">Python</span></div></div></article><article class="prow" data-reveal><p class="prow-n"><b>05 / proyek</b>2025-2026</p><div><h2>Code-Turnitin</h2><p class="prow-role">Fullstack Developer, skripsi</p><ul><li>Sistem deteksi kemiripan source code dengan algoritma Winnowing dan Jaccard Similarity.</li><li>Backend Python/Flask dengan rolling hash Rabin-Karp; antarmuka komparasi dua kolom (Tailwind CSS, Alpine.js).</li><li>Diuji pada 97 repositori (Java, JavaScript, Python), di bawah 10 ms per komparasi.</li></ul><div class="prow-foot"><a class="proj-link" href="https://github.com/LIinz27/Code-Turnitin" target="_blank" rel="noopener noreferrer">repo Code-Turnitin ↗</a><span class="prow-stack">Python / Flask / Tailwind CSS / Alpine.js</span></div></div></article><article class="prow" data-reveal><p class="prow-n"><b>06 / proyek</b>2026</p><div><h2>Situs Portofolio (dasril.my.id)</h2><p class="prow-role">Developer &amp; Infrastruktur</p><ul><li>Situs statis dwibahasa ID/EN, tema gelap saja: GSAP, Lenis, dan Three.js (topologi 3D WebGL) di-vendor lokal di repo dan dibundel dengan esbuild (tools/build-vendor.sh).</li><li>Di-host sendiri: nginx di VM Proxmox VE, diekspos lewat Cloudflare Tunnel (DNS apex/www di Cloudflare), unit systemd.</li><li>Tanpa port forward router; PDF CV dan sertifikat disajikan sebagai aset statis. Konten tetap terbaca penuh tanpa JS dan di bawah 980 px (SVG topologi statis).</li></ul><div class="prow-foot"><a class="proj-link" href="https://github.com/LIinz27/portfolio" target="_blank" rel="noopener noreferrer">repo portfolio ↗</a><span class="prow-stack">HTML / CSS / JS / GSAP / Three.js / esbuild / nginx / Cloudflare Tunnel</span></div></div></article>
-    <p class="mono" style="padding:18px 0 40px">Tiap tautan mengarah ke repositori publik proyek.</p>
-  </div></main>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/"><b>MDA</b><span>Dasril Asdar</span></a>
+    <nav class="nav" aria-label="Navigasi utama">
+      <a href="/#keahlian" data-anchor="#keahlian">Keahlian</a>
+      <a href="/#pengalaman" data-anchor="#pengalaman">Pengalaman</a>
+      <a href="/cv/">CV</a>
+      <a href="/proyek/" aria-current="page">Proyek</a>
+      <a href="/#sertifikasi" data-anchor="#sertifikasi">Sertifikasi</a>
+      <a href="/#kontak" data-anchor="#kontak">Kontak</a>
+    </nav>
+    <button type="button" class="cmdk-btn" data-open-palette aria-haspopup="dialog">Cari <kbd>Ctrl K</kbd></button>
+    <div class="lang" role="group" aria-label="Pilih bahasa"><a href="/proyek/" hreflang="id" lang="id" aria-current="true">ID</a><a href="/en/projects/" hreflang="en" lang="en">EN</a></div>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div class="page" data-v="proyek" data-l="id"><div class="wrap">
+  <div class="page-h"><h1 class="h1">Proyek</h1><p class="page-intro">Enam proyek dari CV dan repositori publik LIinz27. Tiap tautan mengarah ke repositori publik; semua angka yang disebut ada di CV.</p></div>
+  <div class="chips" role="group" aria-label="Saring proyek"><button type="button" class="chip" data-f="all" aria-pressed="true">Semua<span>6</span></button><button type="button" class="chip" data-f="infra" aria-pressed="false">Infra<span>2</span></button><button type="button" class="chip" data-f="web" aria-pressed="false">Web<span>2</span></button><button type="button" class="chip" data-f="tool" aria-pressed="false">Tool<span>2</span></button><button type="button" class="chip" data-f="app" aria-pressed="false">Aplikasi<span>2</span></button><span class="mono chips-n" aria-live="polite">6 dari 6</span></div>
+  <article class="prj-full" data-slug="kedaiin" data-tags="app">
+      <div><span class="mono">01</span><h2>Kedaiin POS</h2>
+        <div class="meta"><span class="mono">2026</span><span class="mono">Pembuat produk POS</span></div>
+        <p class="meta"><a class="prj-link" href="https://github.com/LIinz27/Kedaiin-release" rel="noopener">feed rilis Kedaiin-release</a></p></div>
+      <div><ul class="long"><li>Aplikasi kasir (point of sale) untuk resto: aplikasi tablet pelayan dan PC kasir/pelayan, plus server di PC resto.</li><li>Pembaruan lewat feed publik update.json (versi, sha256, URL paket); resto tetap jalan penuh tanpa internet.</li><li>Kode aplikasi tidak dipublikasikan; repo Kedaiin-release hanya memuat feed dan paket rilis.</li></ul><div class="meta"><span class="mono">POS / Kedaiin-release</span></div></div>
+    </article><article class="prj-full" data-slug="pc-monitor" data-tags="infra tool">
+      <div><span class="mono">02</span><h2>PC Monitor</h2>
+        <div class="meta"><span class="mono">2026</span><span class="mono">Pemantau PC &amp; server</span></div>
+        <p class="meta"><a class="prj-link" href="https://github.com/LIinz27/pc-monitor" rel="noopener">repo pc-monitor</a></p></div>
+      <div><ul class="long"><li>Ditulis dalam TypeScript dengan Next.js.</li></ul><div class="meta"><span class="mono">TypeScript</span></div></div>
+    </article><article class="prj-full" data-slug="sceatt" data-tags="app">
+      <div><span class="mono">03</span><h2>Sceatt</h2>
+        <div class="meta"><span class="mono">2026</span><span class="mono">Aplikasi keuangan pribadi, Android</span></div>
+        <p class="meta"><a class="prj-link" href="https://github.com/LIinz27/sceatt" rel="noopener">repo sceatt</a></p></div>
+      <div><ul class="long"><li>Aplikasi Android pencatatan keuangan pribadi: dompet harian, kepemilikan emas UBS, dan simpanan berbunga.</li><li>Offline-first: data tinggal di SQLite HP; koneksi keluar hanya untuk mengambil harga emas.</li><li>Inti Rust (JNI) dengan antarmuka WebView; dibangun tanpa Gradle.</li></ul><div class="meta"><span class="mono">Rust / WebView</span></div></div>
+    </article><article class="prj-full" data-slug="race-engineer" data-tags="tool">
+      <div><span class="mono">04</span><h2>Race Engineer</h2>
+        <div class="meta"><span class="mono">Tool Python</span></div>
+        <p class="meta"><a class="prj-link" href="https://github.com/LIinz27/race-engineer" rel="noopener">repo race-engineer</a></p></div>
+      <div><ul class="long"><li>Dashboard telemetri F1 real-time: data balapan langsung dengan tata letak yang terbaca sekilas.</li><li>Arsitektur client/server terpisah: tampilan dan pengumpul data bisa berjalan di mesin berbeda.</li><li>Mendukung F1 2023, 2024, dan 2025; berdasarkan proyek Pits n’ Giggles (kredit di README).</li></ul><div class="meta"><span class="mono">Python</span></div></div>
+    </article><article class="prj-full" data-slug="code-turnitin" data-tags="web">
+      <div><span class="mono">05</span><h2>Code-Turnitin</h2>
+        <div class="meta"><span class="mono">2025-2026</span><span class="mono">Fullstack Developer, skripsi</span></div>
+        <p class="meta"><a class="prj-link" href="https://github.com/LIinz27/Code-Turnitin" rel="noopener">repo Code-Turnitin</a></p></div>
+      <div><ul class="long"><li>Sistem deteksi kemiripan source code dengan algoritma Winnowing dan Jaccard Similarity.</li><li>Backend Python/Flask dengan rolling hash Rabin-Karp; antarmuka komparasi dua kolom (Tailwind CSS, Alpine.js).</li><li>Diuji pada 97 repositori (Java, JavaScript, Python), di bawah 10 ms per komparasi.</li></ul><div class="meta"><span class="mono">Python / Flask / Tailwind CSS / Alpine.js</span></div></div>
+    </article><article class="prj-full" data-slug="portfolio" data-tags="web infra">
+      <div><span class="mono">06</span><h2>Situs Portofolio (dasril.my.id)</h2>
+        <div class="meta"><span class="mono">2026</span><span class="mono">Developer &amp; Infrastruktur</span></div>
+        <p class="meta"><a class="prj-link" href="https://github.com/LIinz27/portfolio" rel="noopener">repo portfolio</a></p></div>
+      <div><ul class="long"><li>Situs statis dwibahasa ID/EN terang (gading + kanvas WebGL medan cair): GSAP core, ScrollTrigger, dan SplitText di-vendor lokal di repo dan dibundel dengan esbuild (tools/build-vendor.sh); shader WebGL ditulis sendiri (~4 KB).</li><li>Di-host sendiri: nginx di VM Proxmox VE, diekspos lewat Cloudflare Tunnel (DNS apex/www di Cloudflare), unit systemd.</li><li>Tanpa port forward router; PDF CV dan sertifikat disajikan sebagai aset statis. Konten tetap terbaca penuh tanpa JS dan di bawah 768 px (gradien CSS menggantikan kanvas).</li></ul><div class="meta"><span class="mono">HTML / CSS / JS / GSAP / WebGL / esbuild / nginx / Cloudflare Tunnel</span></div></div>
+    </article>
+</div></div>
+</div>
+</main>
 <footer class="foot"><div class="wrap foot-in"><span>© 2026 Muhammad Dasril Asdar</span></div></footer>
-<div class="ring" id="ring" aria-hidden="true"></div>
+<div class="ov" id="pal" hidden>
+  <div class="ov-panel pal" role="dialog" aria-modal="true" aria-label="Palet perintah">
+    <div class="pal-in">
+      <span class="mono" aria-hidden="true">⌘K</span>
+      <input id="pal-q" type="text" role="combobox" aria-expanded="true" aria-controls="pal-list" aria-autocomplete="list" aria-activedescendant="" autocomplete="off" spellcheck="false" placeholder="Cari bagian, proyek, sertifikat…">
+      <kbd class="mono" aria-hidden="true">Esc</kbd>
+    </div>
+    <ul class="pal-list" id="pal-list" role="listbox" aria-label="Hasil pencarian"></ul>
+    <p class="pal-empty" id="pal-empty" hidden></p>
+    <div class="pal-foot" aria-hidden="true"><span>↑↓ pilih</span><span>Enter buka</span><span>Esc tutup</span></div>
+  </div>
+</div>
+<div class="ov" id="dlg" hidden>
+  <div class="ov-panel dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t" aria-describedby="dlg-meta">
+    <div class="dlg-h">
+      <div><h2 id="dlg-t"></h2><span class="mono" id="dlg-meta"></span></div>
+      <button type="button" class="dlg-x" data-close aria-label="Tutup">✕</button>
+    </div>
+    <div class="dlg-b" id="dlg-b"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+<div id="cur" aria-hidden="true"></div>
+<span class="sr" id="skl-note-live" aria-live="polite"></span>
 </body>
 </html>

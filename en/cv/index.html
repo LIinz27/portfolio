@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en" data-page="cv">
+<html lang="en" data-page="cv" data-v="cv" data-l="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CV — Muhammad Dasril Asdar</title>
 <meta name="description" content="CV of Muhammad Dasril Asdar: MTCNA-certified IT support &amp; network technician, Makassar.">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light">
 <link rel="canonical" href="https://dasril.my.id/en/cv/">
 <link rel="alternate" hreflang="id" href="https://dasril.my.id/cv/">
 <link rel="alternate" hreflang="en" href="https://dasril.my.id/en/cv/">
@@ -16,37 +16,109 @@
 <meta property="og:description" content="CV of Muhammad Dasril Asdar: MTCNA-certified IT support &amp; network technician, Makassar.">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="id_ID">
-<link rel="preload" href="/assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:url" content="https://dasril.my.id/en/cv/">
+<link rel="preload" href="/assets/fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ibm-plex-mono-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/site.css?h=fad26d77">
+<link rel="stylesheet" href="/assets/css/site.css?h=a874f298">
 <script src="/assets/vendor/gsap.min.js?h=b2cff385" defer></script>
 <script src="/assets/vendor/ScrollTrigger.min.js?h=c07f2876" defer></script>
 <script src="/assets/vendor/SplitText.min.js?h=ac0878d9" defer></script>
-<script src="/assets/vendor/lenis.min.js?h=434c0c01" defer></script>
-<script src="/assets/js/site.js?h=d45d7b61" defer></script>
+<script src="/assets/js/fl.js?h=4fe4afcc" defer></script>
+<script src="/assets/js/site.js?h=3a08ecc7" defer></script>
 </head>
 <body>
+<canvas id="fl" aria-hidden="true"></canvas>
+<div id="rp" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
-<div class="veil" id="veil" aria-hidden="true"></div>
-<header class="bar" id="bar"><div class="bar-in"><a class="brand" href="/en/"><i>MDA</i><span>Dasril Asdar</span></a><nav class="nav" aria-label="Main navigation"><a href="/en/#keahlian">Skills</a><a href="/en/#pengalaman">Experience</a><a href="/en/cv/" aria-current="page">CV</a><a href="/en/projects/">Projects</a><a href="/en/#sertifikasi">Certifications</a><a href="/en/#kontak">Contact</a></nav><div class="lang" role="group" aria-label="Choose language"><a href="/cv/" hreflang="id" lang="id">ID</a><a href="/en/cv/" hreflang="en" lang="en" aria-current="true">EN</a></div><a class="cvbtn" href="/assets/cv/cv-dasril-2026-12.pdf" download>PDF</a></div></header>
-<main id="main">
-  <div class="wrap"><header class="page-h">
-      <span class="idx">CV</span>
-      <h1>Muhammad Dasril Asdar</h1>
-      <p class="cv-role">IT Support &amp; Network Technician · Web Developer</p>
-      <div class="cv-acts"><a class="btn" href="/assets/cv/cv-dasril-2026-12.pdf" download>Download CV (PDF)</a><a class="ulink" href="mailto:dasril.hasdar27@gmail.com">Contact me</a></div>
-    </header>
-    <div class="cv">
-      <section class="cvsec" data-reveal><h2>Profile summary</h2><p class="lead">MTCNA-certified IT support &amp; network technician: 100+ CCTV endpoints and 20-40 PC repair cases for dozens of corporate and retail clients. Experienced in LAN/WLAN installation, Windows hardware &amp; software troubleshooting, and independent on-call support. Runs a personal homelab (Proxmox VE, Linux servers, nginx, Cloudflare Tunnel) and builds web and Android applications. Bachelor of Informatics (GPA 3.61).</p></section>
-      <section class="cvsec" data-reveal><h2>Core skills</h2><div class="skills"><div class="skill" data-reveal><div class="skill-h"><h3>IT support &amp; infrastructure</h3><span class="cnt">06</span></div><ul><li><span>CCTV/NVR (100+ endpoints)</span><span class="k">01.01</span></li><li><span>LAN/WLAN networking &amp; cabling</span><span class="k">01.02</span></li><li><span>MikroTik routers</span><span class="k">01.03</span></li><li><span>Hardware troubleshooting &amp; PC assembly</span><span class="k">01.04</span></li><li><span>Windows installation</span><span class="k">01.05</span></li><li><span>On-call support</span><span class="k">01.06</span></li></ul></div><div class="skill" data-reveal><div class="skill-h"><h3>Servers &amp; networking</h3><span class="cnt">04</span></div><ul><li><span>Proxmox VE (VMs)</span><span class="k">02.01</span></li><li><span>Linux servers (Ubuntu/Debian)</span><span class="k">02.02</span></li><li><span>Homelab (self-hosting)</span><span class="k">02.03</span></li><li><span>AI (LLM &amp; agent workflow)</span><span class="k">02.04</span></li></ul></div><div class="skill" data-reveal><div class="skill-h"><h3>Programming &amp; web</h3><span class="cnt">06</span></div><ul><li><span>JavaScript</span><span class="k">03.01</span></li><li><span>Python</span><span class="k">03.02</span></li><li><span>PHP (Laravel)</span><span class="k">03.03</span></li><li><span>Rust</span><span class="k">03.04</span></li><li><span>HTML5 &amp; CSS3 (Tailwind CSS)</span><span class="k">03.05</span></li><li><span>Alpine.js</span><span class="k">03.06</span></li></ul></div><div class="skill" data-reveal><div class="skill-h"><h3>Databases &amp; tools</h3><span class="cnt">03</span></div><ul><li><span>MySQL</span><span class="k">04.01</span></li><li><span>SQLite</span><span class="k">04.02</span></li><li><span>Git/GitHub</span><span class="k">04.03</span></li></ul></div></div></section>
-      <section class="cvsec" data-reveal><h2>Work experience</h2><article class="job" data-reveal><div class="job-side"><p class="job-co">Prima Karya</p><p class="job-period">since December 2025</p><p class="job-place">Makassar</p></div><div class="job-main"><h3>IT support &amp; network technician</h3><ul><li>Installed and configured 100+ CCTV endpoints (cameras, NVR, network cabling) for dozens of corporate and retail clients.</li><li>Resolved 20-40 PC repair cases at client sites (hardware, software, connectivity).</li><li>Built client LAN/WLAN networks, installed Windows, and updated supporting applications.</li></ul></div></article><article class="job" data-reveal><div class="job-side"><p class="job-co">PT Sinar Galesong Pratama</p><p class="job-period">October 2024 to December 2024</p><p class="job-place">Makassar</p></div><div class="job-main"><h3>Web developer &amp; IT support intern</h3><ul><li>Developed a PHP Laravel portfolio website for the sales team operations.</li><li>Handled daily employee IT support (hardware &amp; software) and managed code with Git/GitHub.</li></ul></div></article></section>
-      <section class="cvsec" data-reveal><h2>Projects</h2><article class="cv-proj"><p class="mono">01 / project</p><h3>Kedaiin: Offline F&amp;B POS (PWA)</h3><p class="prow-role">Fullstack Developer, Personal Project</p><p>Built an offline-first cafe/restaurant POS (PWA): local Node.js/Fastify + SQLite server, React 19 + Vite; cashier/waiter/admin roles, split bill, ESC/POS receipts &amp; KOT, stock/COGS, reports + CSV.</p><p>Verified 1,354 server tests passing; latest release 1.3.2.</p><p class="prow-stack" style="margin-top:6px">Node.js / Fastify / SQLite / React 19 / Vite</p></article><article class="cv-proj"><p class="mono">02 / project</p><h3>Sceatt: Android Finance App</h3><p class="prow-role">Android Developer, Personal Project</p><p>Built an offline-first personal finance app (SQLite): multi-account wallets, gold holdings, interest-bearing savings, budgets, and transaction suggestions from bank/e-wallet mutation notifications.</p><p>Rust core (JNI) + WebView UI (HTML/CSS/JS) + Java shell; 111 Rust tests, 1,048 UI tests passing; 2.5 MB APK.</p><p class="prow-stack" style="margin-top:6px">Rust / WebView / Java</p></article><article class="cv-proj"><p class="mono">03 / project</p><h3>Code-Turnitin: Code Similarity Detector</h3><p class="prow-role">Fullstack Developer, Thesis</p><p>Built a source-code similarity detection system (Winnowing + Jaccard similarity): Python backend with Rabin-Karp rolling hash, two-column comparison interface (Tailwind CSS, Alpine.js).</p><p>Tested on 97 repositories (Java, JavaScript, Python), under 10 ms per comparison.</p><p class="prow-stack" style="margin-top:6px">Python / Tailwind CSS / Alpine.js</p></article><article class="cv-proj"><p class="mono">04 / project</p><h3>Portfolio Site &amp; Homelab Hosting (dasril.my.id)</h3><p class="prow-role">Developer &amp; Infrastructure</p><p>Built a dark-only bilingual ID/EN static site with GSAP/Lenis animation and a 3D WebGL topology (Three.js), libraries vendored locally with an esbuild build step, and self-hosted it: Linux VM (Ubuntu) + nginx + Cloudflare Tunnel, apex/www DNS on Cloudflare, systemd units.</p><p class="prow-stack" style="margin-top:6px">HTML / CSS / JS / GSAP / Three.js / esbuild / nginx / Cloudflare Tunnel</p></article></section>
-      <section class="cvsec" data-reveal><h2>Certifications, education &amp; languages</h2><ul><li class="cert"><span class="cert-name">MTCNA</span><div class="cert-body"><span class="cert-desc">MikroTik Certified Network Associate. No. 2602NA6309 (February 2026 to February 2029).</span><div class="cert-links"><a class="cert-link" href="https://dasril.my.id/assets/sertifikat/mtcna.pdf" target="_blank" rel="noopener">View certificate (PDF)</a></div></div></li><li class="cert"><span class="cert-name">EF SET Certificate</span><div class="cert-body"><span class="cert-desc">English C1 Advanced, score 66/100 (2022).</span><div class="cert-links"><a class="cert-link" href="https://dasril.my.id/assets/sertifikat/ef-set-c1-advanced.pdf" target="_blank" rel="noopener">View certificate (PDF)</a></div></div></li><li class="cert"><span class="cert-name">Oracle Academy</span><div class="cert-body"><span class="cert-desc">Java Foundations (2022) and Database Programming with SQL (2023).</span><div class="cert-links"><a class="cert-link" href="https://dasril.my.id/assets/sertifikat/oracle-java-foundations.pdf" target="_blank" rel="noopener">View · Java Foundations</a><a class="cert-link" href="https://dasril.my.id/assets/sertifikat/oracle-database-sql.pdf" target="_blank" rel="noopener">View · Database SQL</a></div></div></li><li class="cert"><span class="cert-name">Digitalent VSGA</span><div class="cert-body"><span class="cert-desc">Junior Web Administrator, Kominfo/BBP3SDM Makassar (2024, 24 training hours).</span><div class="cert-links"><a class="cert-link" href="https://dasril.my.id/assets/sertifikat/vsga-junior-web-administrator.pdf" target="_blank" rel="noopener">View certificate (PDF)</a></div></div></li><li class="cert"><span class="cert-name">Prokerna</span><div class="cert-body"><span class="cert-desc">Python Programming Basics training (2023, grade Excellent).</span><div class="cert-links"><a class="cert-link" href="https://dasril.my.id/assets/sertifikat/prokerna-python-dasar.pdf" target="_blank" rel="noopener">View certificate (PDF)</a></div></div></li></ul>
-        <div class="edu" style="margin-top:22px"><div class="edu-item"><p class="edu-name">Universitas Muhammadiyah Makassar</p><p class="edu-line">Bachelor of Engineering (S1), Informatics</p><p class="edu-note">GPA 3.61, graduated January 2026.</p></div><div class="edu-item"><p class="edu-name">SMK Muhammadiyah 2 Bontoala, Makassar</p><p class="edu-note">2020.</p></div><div class="edu-item"><p class="edu-name">Indonesian</p><p class="edu-line">native speaker</p></div><div class="edu-item"><p class="edu-name">English</p><p class="edu-line">C1 Advanced (EF SET 66/100, certificate 2022)</p></div></div>
-      </section>
-    </div></div></main>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/en/"><b>MDA</b><span>Dasril Asdar</span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="/en/#keahlian" data-anchor="#keahlian">Skills</a>
+      <a href="/en/#pengalaman" data-anchor="#pengalaman">Experience</a>
+      <a href="/en/cv/" aria-current="page">CV</a>
+      <a href="/en/projects/">Projects</a>
+      <a href="/en/#sertifikasi" data-anchor="#sertifikasi">Certifications</a>
+      <a href="/en/#kontak" data-anchor="#kontak">Contact</a>
+    </nav>
+    <button type="button" class="cmdk-btn" data-open-palette aria-haspopup="dialog">Search <kbd>Ctrl K</kbd></button>
+    <div class="lang" role="group" aria-label="Choose language"><a href="/cv/" hreflang="id" lang="id">ID</a><a href="/en/cv/" hreflang="en" lang="en" aria-current="true">EN</a></div>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+<div class="page" data-v="cv" data-l="en"><div class="wrap">
+  <div class="cv-head"><div>
+      <h1 class="h1" style="font-size:clamp(2.5rem,6vw,4.6rem)">Muhammad<br>Dasril Asdar</h1>
+      <p class="cv-role">IT Support &amp; Network Technician · Web Developer</p></div>
+    <a class="btn" href="/assets/cv/cv-dasril-2026-12.pdf" download>Download CV (PDF)</a></div></div>
+  <section class="sec wrap" data-sec="cv-sum"><div class="sec-h"><h2 class="h2">Profile summary</h2></div>
+    <p class="lead" style="max-width:60ch">MTCNA-certified IT support &amp; network technician: 100+ CCTV endpoints and 20-40 PC repair cases for dozens of corporate and retail clients. Experienced in LAN/WLAN installation, Windows hardware &amp; software troubleshooting, and independent on-call support. Runs a personal homelab (Proxmox VE, Linux servers, nginx, Cloudflare Tunnel) and builds web and Android applications. Bachelor of Informatics (GPA 3.61).</p></section>
+  <section class="sec wrap" data-sec="cv-skill">
+  <div class="sec-h"><h2 class="h2">Skills</h2><span class="mono">4 groups</span><span class="mono skl-note" data-skl-note aria-live="polite"></span></div>
+  <div class="skills"><div class="skill"><span class="skill-no">01</span><h3>IT support &amp; infrastructure</h3><ul class="skill-list"><li><span class="mono">01.01</span><span>CCTV/NVR (100+ endpoints)</span></li><li><span class="mono">01.02</span><span>LAN/WLAN networking &amp; cabling</span></li><li><span class="mono">01.03</span><span>MikroTik routers</span></li><li><span class="mono">01.04</span><span>Hardware troubleshooting &amp; PC assembly</span></li><li><span class="mono">01.05</span><span>Windows installation</span></li><li><span class="mono">01.06</span><span>On-call support</span></li></ul></div><div class="skill"><span class="skill-no">02</span><h3>Servers &amp; networking</h3><ul class="skill-list"><li><span class="mono">02.01</span><span>Proxmox VE (VMs)</span></li><li><span class="mono">02.02</span><span>Linux servers (Ubuntu/Debian)</span></li><li><span class="mono">02.03</span><span>Homelab (self-hosting)</span></li><li><span class="mono">02.04</span><span>AI (LLM &amp; agent workflow)</span></li></ul></div><div class="skill"><span class="skill-no">03</span><h3>Programming &amp; web</h3><ul class="skill-list"><li><span class="mono">03.01</span><span>JavaScript</span></li><li><span class="mono">03.02</span><span>Python</span></li><li><span class="mono">03.03</span><span>PHP (Laravel)</span></li><li><span class="mono">03.04</span><span>Rust</span></li><li><span class="mono">03.05</span><span>HTML5 &amp; CSS3 (Tailwind CSS)</span></li><li><span class="mono">03.06</span><span>Alpine.js</span></li></ul></div><div class="skill"><span class="skill-no">04</span><h3>Databases &amp; tools</h3><ul class="skill-list"><li><span class="mono">04.01</span><span>MySQL</span></li><li><span class="mono">04.02</span><span>SQLite</span></li><li><span class="mono">04.03</span><span>Git/GitHub</span></li></ul></div></div>
+</section>
+  <section class="sec wrap" data-sec="cv-exp">
+  <div class="sec-h"><h2 class="h2">Work experience</h2><span class="mono">2 places</span></div>
+  <div class="jobs"><div class="job">
+      <div><h3>Prima Karya</h3><span class="mono">since December 2025, Makassar</span></div>
+      <div><p class="job-role">IT support &amp; network technician</p><ul><li>Installed and configured 100+ CCTV endpoints (cameras, NVR, network cabling) for dozens of corporate and retail clients.</li><li>Resolved 20-40 PC repair cases at client sites (hardware, software, connectivity).</li><li>Built client LAN/WLAN networks, installed Windows, and updated supporting applications.</li></ul></div>
+    </div><div class="job">
+      <div><h3>PT Sinar Galesong Pratama</h3><span class="mono">October 2024 to December 2024, Makassar</span></div>
+      <div><p class="job-role">Web developer &amp; IT support intern</p><ul><li>Developed a PHP Laravel portfolio website for the sales team operations.</li><li>Handled daily employee IT support (hardware &amp; software) and managed code with Git/GitHub.</li></ul></div>
+    </div></div>
+</section>
+  <section class="sec wrap" data-sec="cv-proj"><div class="sec-h"><h2 class="h2">Projects</h2></div>
+    <div class="certs"><article class="cvcard"><h3>Kedaiin: Offline F&amp;B POS (PWA)</h3><p class="role">Fullstack Developer, Personal Project</p>
+      <p>Built an offline-first cafe/restaurant POS (PWA): local Node.js/Fastify + SQLite server, React 19 + Vite; cashier/waiter/admin roles, split bill, ESC/POS receipts &amp; KOT, stock/COGS, reports + CSV.</p><p class="num">Verified 1,354 server tests passing; latest release 1.3.2.</p><p class="num"><a href="https://github.com/LIinz27/Kedaiin-release" rel="noopener">github/LIinz27/Kedaiin-release</a></p></article><article class="cvcard"><h3>Sceatt: Android Finance App</h3><p class="role">Android Developer, Personal Project</p>
+      <p>Built an offline-first personal finance app (SQLite): multi-account wallets, gold holdings, interest-bearing savings, budgets, and transaction suggestions from bank/e-wallet mutation notifications.</p><p class="num">Rust core (JNI) + WebView UI (HTML/CSS/JS) + Java shell; 111 Rust tests, 1,048 UI tests passing; 2.5 MB APK.</p><p class="num"><a href="https://github.com/LIinz27/sceatt" rel="noopener">github/LIinz27/sceatt</a></p></article><article class="cvcard"><h3>Code-Turnitin: Code Similarity Detector</h3><p class="role">Fullstack Developer, Thesis</p>
+      <p>Built a source-code similarity detection system (Winnowing + Jaccard similarity): Python backend with Rabin-Karp rolling hash, two-column comparison interface (Tailwind CSS, Alpine.js).</p><p class="num">Tested on 97 repositories (Java, JavaScript, Python), under 10 ms per comparison.</p><p class="num"><a href="https://github.com/LIinz27/Code-Turnitin" rel="noopener">github/LIinz27/Code-Turnitin</a></p></article><article class="cvcard"><h3>Portfolio Site &amp; Homelab Hosting (dasril.my.id)</h3><p class="role">Developer &amp; Infrastructure</p>
+      <p>Built a light bilingual ID/EN static site (ivory + WebGL liquid-field canvas) with GSAP/ScrollTrigger/SplitText (libraries vendored locally with an esbuild build step), and self-hosting: Linux VM (Ubuntu) + nginx + Cloudflare Tunnel, apex/www DNS on Cloudflare, systemd units.</p><p class="num"><a href="https://github.com/LIinz27/portfolio" rel="noopener">github/LIinz27/portfolio</a></p></article></div></section>
+  <section class="sec wrap" data-sec="cv-cert">
+  <div class="sec-h"><h2 class="h2">Certifications &amp; education</h2><span class="mono">6 PDF</span></div>
+  <div class="certs"><div class="cert"><h3>MTCNA</h3><p>MikroTik Certified Network Associate. No. 2602NA6309 (February 2026 to February 2029).</p><div class="cert-links"><a class="lnk" href="/assets/sertifikat/mtcna.pdf" rel="noopener">View certificate (PDF)</a></div></div><div class="cert"><h3>EF SET Certificate</h3><p>English C1 Advanced, score 66/100 (2022).</p><div class="cert-links"><a class="lnk" href="/assets/sertifikat/ef-set-c1-advanced.pdf" rel="noopener">View certificate (PDF)</a></div></div><div class="cert"><h3>Oracle Academy</h3><p>Java Foundations (2022) and Database Programming with SQL (2023).</p><div class="cert-links"><a class="lnk" href="/assets/sertifikat/oracle-java-foundations.pdf" rel="noopener">View: Java Foundations</a><a class="lnk" href="/assets/sertifikat/oracle-database-sql.pdf" rel="noopener">View: Database SQL</a></div></div><div class="cert"><h3>Digitalent VSGA</h3><p>Junior Web Administrator, Kominfo/BBP3SDM Makassar (2024, 24 training hours).</p><div class="cert-links"><a class="lnk" href="/assets/sertifikat/vsga-junior-web-administrator.pdf" rel="noopener">View certificate (PDF)</a></div></div><div class="cert"><h3>Prokerna</h3><p>Python Programming Basics training (2023, grade Excellent).</p><div class="cert-links"><a class="lnk" href="/assets/sertifikat/prokerna-python-dasar.pdf" rel="noopener">View certificate (PDF)</a></div></div></div>
+</section>
+  <section class="sec wrap" data-sec="cv-edu"><div class="two">
+    <div><div class="sec-h"><h2 class="h2">education</h2></div><div class="edu-row"><h3>Universitas Muhammadiyah Makassar</h3><p>Bachelor of Engineering (S1), Informatics GPA 3.61, graduated January 2026.</p></div><div class="edu-row"><h3>SMK Muhammadiyah 2 Bontoala, Makassar</h3><p> 2020.</p></div></div>
+    <div><div class="sec-h"><h2 class="h2">languages</h2></div><div class="edu-row"><h3>Indonesian</h3><p>native speaker</p></div><div class="edu-row"><h3>English</h3><p>C1 Advanced (EF SET 66/100, certificate 2022)</p></div></div>
+  </div></section>
+  <section class="sec wrap" data-sec="cv-kontak">
+  <div class="cbox">
+    <div><h2 class="h2">Let’s talk.</h2>
+      <a class="mail" href="mailto:dasril.hasdar27@gmail.com">dasril.hasdar27@gmail.com</a></div>
+    <div class="cbox-acts">
+      <button type="button" class="btn btn-ghost copy" data-copy="dasril.hasdar27@gmail.com" data-msg="Email copied: dasril.hasdar27@gmail.com">Copy email</button>
+      <a class="btn" href="/assets/cv/cv-dasril-2026-12.pdf" download>Download CV (PDF)</a>
+      <a class="lnk" href="https://github.com/LIinz27" rel="noopener">github · LIinz27</a>
+    </div>
+  </div>
+</section></div>
+</div>
+</main>
 <footer class="foot"><div class="wrap foot-in"><span>© 2026 Muhammad Dasril Asdar</span></div></footer>
-<div class="ring" id="ring" aria-hidden="true"></div>
+<div class="ov" id="pal" hidden>
+  <div class="ov-panel pal" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="pal-in">
+      <span class="mono" aria-hidden="true">⌘K</span>
+      <input id="pal-q" type="text" role="combobox" aria-expanded="true" aria-controls="pal-list" aria-autocomplete="list" aria-activedescendant="" autocomplete="off" spellcheck="false" placeholder="Search sections, projects, certificates…">
+      <kbd class="mono" aria-hidden="true">Esc</kbd>
+    </div>
+    <ul class="pal-list" id="pal-list" role="listbox" aria-label="Search results"></ul>
+    <p class="pal-empty" id="pal-empty" hidden></p>
+    <div class="pal-foot" aria-hidden="true"><span>↑↓ move</span><span>Enter open</span><span>Esc close</span></div>
+  </div>
+</div>
+<div class="ov" id="dlg" hidden>
+  <div class="ov-panel dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t" aria-describedby="dlg-meta">
+    <div class="dlg-h">
+      <div><h2 id="dlg-t"></h2><span class="mono" id="dlg-meta"></span></div>
+      <button type="button" class="dlg-x" data-close aria-label="Close">✕</button>
+    </div>
+    <div class="dlg-b" id="dlg-b"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+<div id="cur" aria-hidden="true"></div>
+<span class="sr" id="skl-note-live" aria-live="polite"></span>
 </body>
 </html>

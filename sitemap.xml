@@ -1,35 +1,41 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Origin final: https://dasril.my.id (domain aktif 2026-12-23). -->
+<!-- Origin final: https://dasril.my.id (domain aktif 2026-12-23). Halaman error (noindex) tidak masuk sitemap. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://dasril.my.id/</loc>
     <xhtml:link rel="alternate" hreflang="id" href="https://dasril.my.id/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dasril.my.id/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dasril.my.id/"/>
   </url>
   <url>
     <loc>https://dasril.my.id/en/</loc>
     <xhtml:link rel="alternate" hreflang="id" href="https://dasril.my.id/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dasril.my.id/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dasril.my.id/"/>
   </url>
   <url>
     <loc>https://dasril.my.id/cv/</loc>
     <xhtml:link rel="alternate" hreflang="id" href="https://dasril.my.id/cv/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dasril.my.id/en/cv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dasril.my.id/cv/"/>
   </url>
   <url>
     <loc>https://dasril.my.id/en/cv/</loc>
     <xhtml:link rel="alternate" hreflang="id" href="https://dasril.my.id/cv/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dasril.my.id/en/cv/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dasril.my.id/cv/"/>
   </url>
   <url>
     <loc>https://dasril.my.id/proyek/</loc>
     <xhtml:link rel="alternate" hreflang="id" href="https://dasril.my.id/proyek/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dasril.my.id/en/projects/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dasril.my.id/proyek/"/>
   </url>
   <url>
     <loc>https://dasril.my.id/en/projects/</loc>
     <xhtml:link rel="alternate" hreflang="id" href="https://dasril.my.id/proyek/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://dasril.my.id/en/projects/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dasril.my.id/proyek/"/>
   </url>
 </urlset>
