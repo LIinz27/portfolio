@@ -505,26 +505,6 @@ function initTilt(){
   });
 }
 
-/* ================= 10. kursor cincin ================= */
-function initCursor(){
-  if (!FINE || RM) return;
-  var c = $('#cur'); if (!c) return;
-  var x = -100, y = -100, tx = -100, ty = -100, shown = false;
-  window.addEventListener('pointermove', function(e){
-    if (e.pointerType === 'touch') return;
-    tx = e.clientX; ty = e.clientY;
-    if (!shown) { shown = true; x = tx; y = ty; c.classList.add('on'); }
-    var hot = e.target && e.target.closest && e.target.closest('a,button,input,label,[role="button"],.prj,.chip,.skl');
-    c.classList.toggle('hot', !!hot);
-  }, {passive:true});
-  document.addEventListener('pointerleave', function(){ c.classList.remove('on'); shown = false; });
-  (function loop(){
-    x += (tx - x) * 0.2; y += (ty - y) * 0.2;
-    c.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
-    requestAnimationFrame(loop);
-  })();
-}
-
 /* ================= 11. hero: split per huruf + reveal + hover ================= */
 function initHero(){
   if (!window.SplitText || !G) return;
@@ -666,7 +646,6 @@ initSkills();
 buildRails();
 initRails();
 initTerms();
-initCursor();
 initMagnet();
 initTilt();
 initHero();

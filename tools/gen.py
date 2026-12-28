@@ -613,7 +613,6 @@ def overlay(lang):
         '  </div>\n'
         '</div>\n'
         '<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>\n'
-        '<div id="cur" aria-hidden="true"></div>\n'
         '<span class="sr" id="skl-note-live" aria-live="polite"></span>'
         % (a(u["palLabel"]), a(u["palPh"]), a(u["palList"]), t(u["palFoot"][0]), t(u["palFoot"][1]), t(u["palFoot"][2]), a(u["close"]))
     )
