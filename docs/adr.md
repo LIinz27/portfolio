@@ -395,7 +395,7 @@ error_page 503 /503.html;
 location ~ ^/(403|404|410|500|502|503)\.html$ { internal; }
 ```
 
-Implementasi file: `83597c0` (`t_e761c8c2`); pemasangan nginx: kartu `t_54af6583` (bumi) — **belum diverifikasi**.
+Implementasi file: `83597c0` (`t_e761c8c2`); pemasangan nginx: kartu `t_54af6583` (bumi), commit `fcf8faa` — terpasang 2026-12-28, dicatat di `docs/DEPLOY.md`. Uji lokal: 403 9.150 B, 410 9.108 B, 500 9.204 B, 502 9.192 B, 503 9.232 B, status sesuai kode; akses langsung `/403.html` → 404. Uji edge: 403/410/500/503/404 lolos; **502 dari origin diganti halaman Cloudflare (16 B)**. Verifikasi independen: audit `t_8f0b0aec`.
 
 **Alasan.**
 - Tanpa JS; status HTTP benar (404 mengembalikan 404, bukan 200 — hindari soft-404); desain sama (token, font, header, footer, gerak).
@@ -412,3 +412,4 @@ Implementasi file: `83597c0` (`t_e761c8c2`); pemasangan nginx: kartu `t_54af6583
 - 6 file error jadi bagian dari 12 HTML yang dihasilkan `tools/gen.py`; audit `t_8f0b0aec` memeriksa ada/tidak, `noindex`, status HTTP lewat nginx, tautan pulih.
 - G-16 (baru) mengukur 6 kode + status benar; 502/503 edge Cloudflare tidak bisa diuji lewat situs sendiri — dicatat sebagai batas paket di `spec.md` §6 backlog.
 - Naik ke paket Cloudflare berbayar = satu-satunya cara menampilkan halaman sendiri untuk 502/503 edge; keputusan itu belum diambil.
+- Temuan uji 2026-12-28: lewat edge Cloudflare Free, **502 yang keluar dari origin pun** diganti halaman Cloudflare (16 B); hanya 403/410/500/503/404 yang menampilkan templat kita. Dicatat di `docs/DEPLOY.md`.

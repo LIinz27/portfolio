@@ -49,7 +49,7 @@ Perilaku yang diminta, bukan niat. L1 = wajib untuk rilis publik pertama. L2 = n
 | F-10 | L2 | Studi kasus 2 proyek | Masalah → yang dikerjakan → hasil terukur (hanya angka yang ada di CV) |
 | F-11 | L2 | Diagram jaringan homelab | Gambar SVG statis skema VM/host, sebagai bukti niche infra |
 | F-12 | L2 | Print CSS CV | Ctrl+P halaman CV menghasilkan ≤ 2 halaman A4 yang tidak terpotong |
-| F-13 | **L1 — diubah v1.4** | Halaman error HTTP — 6 kode | `403` `404` `410` `500` `502` `503` — satu templat, desain sama dengan halaman utama (token, font, header, footer), dua bahasa dalam satu file (ID default tanpa JS), `noindex`, tautan pulih, aksen traceroute 6 hop, tombol "Matikan efek"; nginx `error_page` memetakan tiap kode ke file-nya dengan status HTTP sesuai kode; 502/503 yang lahir di edge Cloudflare Free bukan halaman kita (lihat ADR-13). |
+| F-13 | **L1 — diubah v1.4** | Halaman error HTTP — 6 kode | `403` `404` `410` `500` `502` `503` — satu templat, desain sama dengan halaman utama (token, font, header, footer), dua bahasa dalam satu file (ID default tanpa JS), `noindex`, tautan pulih, aksen traceroute 6 hop, tombol "Matikan efek"; nginx `error_page` memetakan tiap kode ke file-nya dengan status HTTP sesuai kode (terpasang 28 Des, `fcf8faa`); lewat edge Cloudflare Free, 502 dari origin pun diganti halaman Cloudflare (uji 28 Des: 16 B), dan 502/503 yang lahir di edge bukan halaman kita (ADR-13). |
 | F-14 | **dicabut v1.4** | ~~Mode terang/gelap + toggle~~ | Dibatalkan keputusan K1 (2026-12-28): KONSTELASI HOP hanya mode gelap; toggle 44×44, skrip pra-paint, `localStorage` dan setelan OS dilepas. Dicatat di ADR-10; diganti F-15. |
 | F-15 | L1 — **baru v1.4** | Tema gelap KONSTELASI HOP | Satu palet P4 Charcoal Ivory (`design.md` §1.1), `color-scheme: dark`, tanpa toggle dan tanpa state tersimpan. |
 
@@ -154,7 +154,7 @@ Ringkas: ADR-01 statis tanpa framework · ADR-02 homelab VM101 + Cloudflare Tunn
 | Item | Alasan ditunda | Pemicu dikerjakan |
 |---|---|---|
 | Halaman error 502/503 dari edge Cloudflare | Paket Free tidak bisa mengganti halaman error edge (ADR-13) | Sir menaikkan paket Cloudflare, atau ada keluhan pembaca |
-| `nginx error_page` 6 kode (di luar repo) | Diurus bumi di kartu `t_54af6583`; verifikasi di audit `t_8f0b0aec` | Kartu `t_54af6583` selesai |
+| ~~`nginx error_page` 6 kode~~ | **Selesai 2026-12-28** — bumi `t_54af6583` commit `fcf8faa`; verifikasi independen lewat audit `t_8f0b0aec` | — |
 | Foto profil di situs | K1 tidak memakai foto | Sir minta; file `profil-2026-12.jpeg` ada di vault |
 | PDF CV bahasa Inggris | PDF sekarang hanya Indonesia | Ada lamaran berbahasa Inggris yang minta berkas |
 | Rename `Code-Turnitin` → nama netral, lalu tautkan | URL memuat merek pihak lain | Sir setuju rename |
@@ -207,11 +207,11 @@ Gerbang L2 (F-09..F-12) hanya diukur kalau fiturnya dikerjakan; tidak boleh menu
 
 | Hal | Status per 2026-12-28 |
 |---|---|
-| Repo `LIinz27/portfolio` | `main` di `2afd13c` (28 Des): K1 diimplementasikan (`83597c0` redesign + `2afd13c` cache-bust); sebelumnya `20360b5` (3 mockup interaktif), `ec020f6` (riset interaktif v2) |
+| Repo `LIinz27/portfolio` | `main` per 28 Des memuat: K1 (`83597c0` redesign + `2afd13c` cache-bust), `fcf8faa` (DEPLOY: nginx `error_page` 6 kode), dan dokumen v1.4 ini; sebelumnya `20360b5` (3 mockup interaktif), `ec020f6` (riset interaktif v2) |
 | `docs/` | `design.md` **v3 (KONSTELASI HOP)**; `spec.md` **v1.4**; `adr.md` **v1.4** (ADR-10..13); `desain-interaktif.md` v1; `riset-interaktif.md` v2; `DEPLOY.md`; `mockup/interaktif-{1,2,3}.html` + `-error.html` |
 | Kode situs | 6 halaman utama + 6 halaman error; tema gelap saja; library vendor lokal (`assets/vendor/`); generator `tools/gen.py`; build vendor `tools/build-vendor.sh` |
-| Audit | **Belum** — kartu `t_8f0b0aec` (sela) masih `todo`, menunggu `t_54af6583` (nginx error_page) |
-| nginx `error_page` 6 kode | Dikerjakan bumi di `t_54af6583` (status `running` saat dokumen ini ditulis) — belum terverifikasi |
+| Audit | **Sedang berjalan** — kartu `t_8f0b0aec` (sela) `running` sejak 2026-12-28 |
+| nginx `error_page` 6 kode | Terpasang 2026-12-28 (`t_54af6583` bumi, commit `fcf8faa`): `error_page` 6 kode → file `internal` + header keamanan + `X-Robots-Tag: noindex`. Uji lokal: status sesuai kode, ukuran 9.108–9.232 B; edge: 403/410/500/503/404 lolos, **502 dari origin diganti halaman Cloudflare (16 B)** — batas Free |
 | CV | Angka CV tidak diubah v1.4; PDF `assets/cv/cv-dasril-2026-12.pdf` 71.039 B (200) |
 | VM101 app-server | nginx menyajikan situs; `cloudflared` tunnel aktif untuk `dasril.my.id` (menurut deploy 2026-12-23; cek ulang di audit) |
 | Domain | `dasril.my.id` aktif |

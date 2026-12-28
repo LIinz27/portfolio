@@ -89,7 +89,7 @@ Catatan: daftar ini spesifikasi desain; yang benar-benar terpasang di `assets/js
 
 (judul EN + label akhir: `desain-interaktif.md` §6.)
 
-- **nginx `error_page`** (setiap kode ke file-nya + `location ~ ^/(403|404|410|500|502|503)\.html$ { internal; }`): dipasang bumi di kartu `t_54af6583` — **statusnya belum diverifikasi di dokumen ini**.
+- **nginx `error_page`:** terpasang 2026-12-28 oleh bumi (`t_54af6583`, commit `fcf8faa`, dicatat di `docs/DEPLOY.md`): `error_page 403/404/410/500/502/503` → file masing-masing; tiap `location = /<kode>.html { internal; include portofolio-headers; X-Robots-Tag: noindex }`; akses langsung ke `/403.html` → 404 halaman 404. Uji lokal: 403 9.150 B, 410 9.108 B, 500 9.204 B, 502 9.192 B, 503 9.232 B, 404 9.219 B — status HTTP sesuai kode. Uji lewat edge: 403/410/500/503/404 lolos; **502 dari origin diganti halaman Cloudflare (16 B)** — batas paket Free, bukan salah konfigurasi.
 - **Batas Cloudflare Free:** 502/503 yang lahir di edge Cloudflare (tunnel mati) tidak bisa memakai halaman kita di paket Free — pengunjung melihat halaman Cloudflare 1033. Yang bisa memakai templat kita: 404/403/410, 500 (uji), dan 503 yang dikeluarkan nginx sendiri. Batas paket, bukan pilihan desain (ADR-13).
 
 ## 2. Apa yang dibangun (implementasi `t_e761c8c2`, commit `83597c0` + `2afd13c`)
@@ -142,7 +142,8 @@ Rentang wajib 360–1920 px.
 |---|---|---|
 | 6 halaman utama 200 | `/` 21.862 · `/en/` 21.909 · `/proyek/` 7.336 · `/en/projects/` 7.407 · `/cv/` 11.563 · `/en/cv/` 11.590 B | handoff `t_e761c8c2` (verifikasi edge) |
 | 404 kustom untuk path asing | 9.219 B (status 404) | idem |
-| File 403/410/500/502/503 ada | 200 saat diakses langsung | idem |
+| File 403/410/500/502/503 ada | 200 saat handoff `t_e761c8c2`; setelah `error_page` terpasang (28 Des) file-nya `internal` — akses langsung → 404 | handoff `t_e761c8c2` + `t_54af6583` |
+| nginx `error_page` 6 kode | terpasang 28 Des (`fcf8faa`); lokal: 403 9.150 · 410 9.108 · 500 9.204 · 502 9.192 · 503 9.232 B status sesuai kode; edge: 403/410/500/503/404 lolos, **502 dari origin diganti halaman Cloudflare (16 B)** | handoff `t_54af6583` |
 | Terbaca tanpa JS | 5.345 char teks: nama, Kedaiin, MTCNA | idem |
 | canonical + hreflang | absolut (`https://dasril.my.id/…`), `id`/`en`/`x-default` | idem + repo |
 | Footer | hanya `© 2026 Muhammad Dasril Asdar` | idem + repo |
@@ -172,10 +173,10 @@ Catatan: proyek 1–4 belum ada di CV tertulis (sumber: daftar Sir); proyek 5–
 
 ## 7. Terbuka
 
-- **Audit `t_8f0b0aec` belum jalan** (menunggu `t_54af6583` nginx `error_page`). Semua butir "belum diukur" di §5 ditutup oleh kartu itu.
+- **Audit `t_8f0b0aec` sedang berjalan** (mulai 2026-12-28). Semua butir "belum diukur" di §5 ditutup oleh kartu itu.
 - `.lang a` `min-height:40px` — di bawah target 44 px; ukur di audit sebelum diperbaiki.
 - Beranda ≥980 px di atas target G-09 (hitungan ±267 KB, target 250 KB, batas keras 400 KB). Keputusan naik/tidak dicatat dengan angka audit.
-- Nginx `error_page` untuk 6 kode: di luar dokumen ini (kartu bumi `t_54af6583`).
+- 502 dari origin lewat edge Cloudflare diganti halaman Cloudflare (paket Free) — ADR-13; 502/503 yang lahir di edge juga.
 - Foto profil: K1 tidak memakai foto (media utamanya topologi 3D); `profil-2026-12.jpeg` tetap ada di vault bila nanti perlu.
 - Klaim di tabel 1.2 (per animasi) belum diuji satu per satu.
 
