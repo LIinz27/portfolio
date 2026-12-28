@@ -93,9 +93,9 @@ button:disabled,.btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
 .skill{border-top:1px solid var(--rule-2);padding-top:16px;min-width:0}
 .skill-no{font-family:var(--font-mono);font-size:.76rem;color:var(--teal)}
 .skill h3{font-family:var(--font-display);font-weight:700;font-size:1.18rem;line-height:1.15;letter-spacing:-.02em;margin-top:8px}
-.skill-list{margin-top:12px;display:grid;gap:8px}
-.skill-list li{display:grid;grid-template-columns:2.9rem minmax(0,1fr);gap:8px;font-size:.92rem;line-height:1.35;color:var(--fg-2)}
-.skill-list .mono{font-size:.68rem;padding-top:4px}
+.skill-list{margin-top:4px;display:grid;gap:4px}
+.skill-list li{display:grid;grid-template-columns:2.9rem minmax(0,1fr);gap:8px;align-items:center;min-height:44px;font-size:.92rem;line-height:1.35;color:var(--fg-2)}
+.skill-list .mono{font-size:.68rem}
 .jobs{display:grid;gap:32px}
 .job{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(20px,3vw,44px);border-top:1px solid var(--rule-2);padding-top:20px}
 .job h3{font-family:var(--font-display);font-weight:700;font-size:clamp(1.3rem,2.2vw,1.7rem);line-height:1.1;letter-spacing:-.02em}
@@ -246,16 +246,20 @@ html[data-lang="en"] .l-id{display:none}
 .prj:hover .prj-title{color:var(--teal-ink)}
 .prj:focus-within{background:var(--row-hover)}
 .prj.hit,.prj-full.hit{background:var(--row-hover);box-shadow:inset 3px 0 0 var(--teal)}
-/* redup saat keahlian disorot: opasitas .6 masih <4,5:1 utk --teal/--muted/--fg-2; .93 = terendah yang lolos semua (teal 4,71) */
-.prj.dim,.prj-full.dim{opacity:.93}
+/* redup saat keahlian disorot: opacity .72 (=28% pudar, terlihat) + token teks naik satu tingkat supaya hasil komposisi di atas --bg tetap >=4,5:1
+   (--teal 3,13 gagal -> --teal-ink 5,01; --muted 3,47 gagal -> --fg-2 4,73; --fg-2 4,73; --fg 7,12) */
+.prj.dim,.prj-full.dim{opacity:.72}
+.prj.dim .prj-no{color:var(--teal-ink)}
+.prj.dim .prj-role,.prj.dim .mono,.prj.dim .prj-stack{color:var(--fg-2)}
+.prj-no,.prj-role,.prj-stack,.prj .mono{transition:color var(--t-2) var(--ease)}
 .prj-full{transition:opacity var(--t-2) var(--ease),background-color var(--t-hover) var(--ease),box-shadow var(--t-hover) var(--ease)}
 .prj-open{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--rule-2);border-radius:999px;font-size:.82rem;font-weight:600;color:var(--fg-2);white-space:nowrap;transition:background-color var(--t-hover) var(--ease),color var(--t-hover) var(--ease),border-color var(--t-hover) var(--ease)}
 .prj-open:hover{background:var(--teal);border-color:var(--teal);color:var(--accent-ink)}
 .prj-meta .prj-open{align-self:flex-end}
 @media (max-width:520px){.prj-meta .prj-open{align-self:flex-start}}
 /* 7. keahlian interaktif */
-/* target sentuh 44px tanpa mengubah tata letak baris (padding+margin negatif); garis putus lewat text-decoration */
-.skl{font:inherit;color:inherit;cursor:pointer;padding:13px 6px;margin:-13px -6px;text-align:left;text-decoration:underline dashed var(--rule-2);text-underline-offset:3px;text-decoration-thickness:1px;transition:color var(--t-hover) var(--ease),text-decoration-color var(--t-hover) var(--ease)}
+/* target sentuh 44px dari baris .skill-list (min-height:44px + gap:4px = pitch 48px), tanpa padding/margin negatif; garis putus lewat text-decoration */
+.skl{display:flex;align-items:center;min-height:44px;width:100%;font:inherit;color:inherit;cursor:pointer;padding:0;margin:0;text-align:left;text-decoration:underline dashed var(--rule-2);text-underline-offset:3px;text-decoration-thickness:1px;transition:color var(--t-hover) var(--ease),text-decoration-color var(--t-hover) var(--ease)}
 .skl:hover,.skl:focus-visible,.skl.on{color:var(--teal-ink);text-decoration-color:var(--teal)}
 .skl-note{color:var(--teal-ink);margin-left:16px}
 /* 8. garis waktu pengalaman */
