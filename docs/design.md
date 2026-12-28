@@ -9,7 +9,7 @@
 | Status | **TERANG CAIR+ (r2-3+) live di dasril.my.id.** Sir memilih r2-3 dari tiga kandidat putaran 2 (2026-12-28) lalu minta interaksi maksimal → `desain-r2-plus.md`. Terang saja (satu palet gading). Menggantikan K1 (ADR-14). |
 | Mockup | `docs/mockup/r2-3-plus.html` · `docs/mockup/r2-3-plus-error.html` (sumber `docs/mockup/r23plus-src/`) |
 | Screenshot | `docs/mockup/shots/r2-3-plus-{desktop,mobile,404}.png`, `-palette`, `-dialog`, `-cert`, `-mobile-palette`, `-404-mobile` |
-| Audit | **TOLAK** — `t_550c430b` (sela), 2026-12-28: **2 bloker** (B1 target sentuh <44×44 · G-06; B2 kontras hover `.prj-link` 2,23:1) + **8 catatan** (C1–C8). Laporan `docs/audit-r2-k1.md`. Perbaikan belum dikerjakan. |
+| Audit | Awal **TOLAK** — `t_550c430b` (sela), 2026-12-28: **2 bloker** (B1 target sentuh <44×44 · G-06; B2 kontras hover `.prj-link` 2,23:1) + **8 catatan** (C1–C8); laporan `docs/audit-r2-k1.md`. Audit ulang (sela, `t_80f29b59`, 28 Des 2026, atas fix `2ced028`) → **LULUS DENGAN CATATAN — 0 bloker, 2 catatan** (U-1 `.skl` tumpang tindih, U-2 `.prj.dim` terlalu pudar) + 1 info (U-3); `docs/audit-r2-k1-ulang.md`. U-1 & U-2 ditutup `1191826` (`t_37894c78`); kursor #17 dicabut `4d857d7`. |
 
 ## 0. Brief, 8 baris (2026-12-28)
 
@@ -41,7 +41,7 @@
 | `--lt`, `--teal-on-dark`, `--amber-hi`, `--lt-soft/dim/mute` | `#F1EFE7`, `#8ADBD3`, `#F3C77E`, … | permukaan gelap khusus konsol terminal (satu-satunya bidang gelap di situs) |
 
 - `color-scheme: light` (`<meta name="color-scheme" content="light">`). Tanpa toggle, tanpa `data-theme`, tanpa `localStorage`.
-- **Amber tidak pernah jadi warna teks di atas kertas** — kontrasnya 2,23:1; ia hanya isian (titik hop gagal, teks `--fg` di atasnya 7,60:1) dan garis dekoratif. Alasan dan tabel lengkap: `desain-r2-plus.md` §6. Catatan audit 2026-12-28: aturan ini **dilanggar satu tempat** di implementasi — `.prj-link:hover{color:var(--amber)}` (B2, 2,23:1), belum diperbaiki.
+- **Amber tidak pernah jadi warna teks di atas kertas** — kontrasnya 2,23:1; ia hanya isian (titik hop gagal, teks `--fg` di atasnya 7,60:1) dan garis dekoratif. Alasan dan tabel lengkap: `desain-r2-plus.md` §6. Catatan audit 2026-12-28: aturan ini **dilanggar satu tempat** di implementasi — `.prj-link:hover{color:var(--amber)}` (B2, 2,23:1); **ditutup `2ced028`**: `.prj-link:hover` pakai `--teal-ink` = 11,22:1 (audit ulang `t_80f29b59`).
 - Token gerak: `--ease: cubic-bezier(.25,.8,.25,1)` · `--t-hover: 160ms` · `--t-view: 320ms` · `--ease-out: cubic-bezier(.22,1,.36,1)` · `--t-2: 260ms` · `--t-3: 420ms`.
 
 ### 1.2 Tipografi
@@ -78,18 +78,16 @@
 | 14 | Dialog pratinjau PDF sertifikat | klik tautan sertifikat | tanpa JS = tautan PDF biasa; tanpa animasi |
 | 15 | Command palette (25 item, `Ctrl/Cmd+K`, `/`) | tombol Cari di header, keyboard | tanpa animasi; tetap jalan lewat tombol Cari |
 | 16 | Salin email / salin tautan + toast `aria-live` | klik tombol salin | tanpa transisi |
-| 17 | Kursor cincin `#cur` | `pointermove` di `pointer:fine` | `display:none` di RM; tidak di `pointer:coarse` |
 | 18 | Underline sweep tautan `.lnk` | hover | `transition:none` |
 | 19 | Reveal saat masuk layar (kelas `.rv` dari JS) | IntersectionObserver | `.rv` tidak pernah ditambahkan → konten tampil |
 | 20 | Error: traceroute 5 hop + tombol Putar ulang | load, hover/fokus hop, klik ulang | state akhir langsung; `no-gl` di ponsel |
 
-Semua kelas gerak hanya berlaku di bawah `html.js` / kelas yang ditambahkan JS — tanpa JS tidak ada elemen yang tersembunyi (G-13). Status audit 2026-12-28: **19 dari 20 jalan penuh, 1 sebagian** — #2 (hero per huruf) lift jalan, warna hover huruf tidak berubah (C1); lihat §5.
+Semua kelas gerak hanya berlaku di bawah `html.js` / kelas yang ditambahkan JS — tanpa JS tidak ada elemen yang tersembunyi (G-13). **#17 (kursor cincin) dicabut atas perintah Sir 28 Des 2026 (commit `4d857d7`) — situs memakai kursor bawaan browser; daftar di atas 19 interaksi, nomor tidak digeser.** Status 28 Des 2026 setelah fix `2ced028` + audit ulang `t_80f29b59`: 19 interaksi yang dipakai jalan; #2 warna hover huruf sudah berubah (`rgb(14,59,56)` — C1 tertutup; lihat §5).
 
-### 1.5 Kursor kustom
+### 1.5 Kursor kustom — **tidak dipakai lagi**
 
-- Cincin `#cur` 32 px, lerp 0,2/frame lewat `translate3d`, `.hot` → `scale 1.625`. **Tidak menyembunyikan kursor native.**
-- Hanya `matchMedia('(pointer: fine) and (hover: hover)')` **dan** lebar ≥768 px **dan** tanpa RM. Layar sentuh: tidak diinisialisasi.
-- `aria-hidden="true"`, `pointer-events:none`; dimatikan total di `@media (prefers-reduced-motion: reduce)`.
+- **Dicabut atas perintah Sir 28 Des 2026 (commit `4d857d7`, kartu `t_ebcbbfa1`)**: `#cur` dibuang dari `tools/gen.py`, `initCursor()` + loop `pointermove` dari `assets/js/site.js`, rule `#cur/.on/.hot` + `#cur` di reduced-motion dari `assets/css/site.css`. Situs memakai kursor bawaan browser (`getComputedStyle(body).cursor = auto` di edge; `#cur` 0; elemen `cursor:none` 0; 18/18 halaman×viewport 200).
+- Spesifikasi asli (arsip): cincin `#cur` 32 px, lerp 0,2/frame lewat `translate3d`, `.hot` → `scale 1.625`; tidak menyembunyikan kursor native; hanya `(pointer: fine) and (hover: hover)` + lebar ≥768 px + tanpa RM; `aria-hidden="true"`, `pointer-events:none`.
 
 ### 1.6 Halaman error — satu templat, 6 kode, traceroute 5 hop
 
@@ -155,20 +153,22 @@ Sumber kebenaran: `tools/gen.py` (menulis ulang 12 HTML + `sitemap.xml` dari sat
 | Aturan | Ambang |
 |---|---|
 | Shader `#fl` | ≥768 px, tanpa reduced-motion, WebGL hidup (else `no-gl` + gradien CSS) |
-| Kursor `#cur`, magnet, tilt, hover huruf | `pointer:fine` & hover **dan** lebar ≥768 px, tanpa RM |
+| Magnet, tilt, hover huruf (dulu juga kursor `#cur` — dicabut 28 Des 2026) | `pointer:fine` & hover **dan** lebar ≥768 px, tanpa RM |
 | Navigasi utama disembunyikan | ≤1020 px |
 | Grid 2 kolom → 1 (about, job, cbox, prj-full, cv-head, err) | ≤920 px (`.err` ≤840 px); skills 4→2; certs 2→1 |
 | Statistik 4 → 2×2 | ≤680 px |
 | Traceroute 5 kolom → daftar vertikal | ≤600 px |
 | Tombol Cari: `kbd` disembunyikan | ≤560 px |
 | Skills 2→1; kartu proyek 3 kolom → 2 | ≤520 px |
-| `prefers-reduced-motion` | semua animation/transition `none`, scroll-behavior auto, `#cur` `display:none`, rail skala penuh |
+| `prefers-reduced-motion` | semua animation/transition `none`, scroll-behavior auto, rail skala penuh (dulu juga `#cur` `display:none`) |
 
 Rentang wajib 360–1920 px.
 
 ## 5. Angka terukur 2026-12-28 — audit sela `t_550c430b`
 
 **Putusan audit: TOLAK — 2 bloker, 8 catatan** (`docs/audit-r2-k1.md`, 2026-12-28). Sumber diperiksa: repo VM103 @ `47bbc11`, deploy VM101 `/srv/portofolio` (34/34 file sha256 sama), edge `dasril.my.id`; Chromium 145 headless (Playwright) + curl + ssh read-only. Perbaikan **belum** dikerjakan saat dokumen ini ditulis.
+
+**Status akhir (audit ulang `t_80f29b59`, `docs/audit-r2-k1-ulang.md`, 28 Des 2026, atas fix `2ced028`): LULUS DENGAN CATATAN — 0 bloker, 2 catatan (U-1, U-2) + 1 info.** B1: 0 elemen <44×44 di 390 & 1440; B2: hover `.prj-link` 11,22:1; C1/C2/C5/C6/C8 tertutup. U-1/U-2 ditutup `1191826` (U-1 pitch 48 px, 0 tumpang tindih; U-2 `.prj.dim` .72, kontras terendah 4,73:1). Tabel di bawah = angka audit pertama (riwayat).
 
 | Klaim | Angka / hasil | Sumber |
 |---|---|---|
@@ -213,8 +213,8 @@ Enam proyek, fakta dari CV + deskripsi repo; tanpa metrik karangan; tautan ke re
 
 ## 7. Terbuka
 
-- **Bloker audit `t_550c430b` (2026-12-28) belum ditutup:** B1 target sentuh <44×44 (G-06) — 34/49 elemen di `/` pada 390 px; B2 kontras hover `.prj-link` 2,23:1. Perbaikan menunggu kartu fix laras; dokumen ini menyusul angkanya.
-- Catatan audit yang perlu keputusan/diperbaiki: C1 hover warna huruf hero (`quickTo('color')` tidak jalan), C2 hash `#proyek-constructor` memicu `pageerror`, C5 `aria-label` h1 tanpa spasi, C4 PDF Prokerna beda dari vault (dikompres), C3 purge cache URL tanpa `?h=`, C8 `fl.js` diunduh di 390.
+- ~~Bloker audit `t_550c430b` belum ditutup~~ — **ditutup 28 Des 2026:** B1 → 0 elemen <44×44 di 390 & 1440 (audit ulang `t_80f29b59`); B2 → 11,22:1; C1 hover warna huruf hero, C2 hash proyek aman, C5 `aria-label` h1, C6 `.prj.dim`, C8 `fl.js` bersyarat tertutup di `2ced028`; U-1 `.skl` (baris 44 px + gap 4 px, pitch 48 px) & U-2 `.prj.dim` .72 ditutup `1191826` (`t_37894c78`).
+- Sisa catatan terbuka: C3 (purge cache URL tanpa `?h=`), C4 (PDF Prokerna beda dari vault, dikompres), C7 (410/500/502/503 hanya statis), U-3 info (`fl.js` loader tanpa `onerror`).
 - 502 dari origin lewat edge Cloudflare diganti halaman Cloudflare (paket Free) — ADR-13; 502/503 yang lahir di edge juga. 410/500/502/503 belum bisa dipicu live (C7).
 - Foto profil: r2-3+ tidak memakai foto (sama seperti r2-3; `profil-2026-12.jpeg` tetap ada di vault bila nanti perlu). r2-1/r2-2 memakai foto.
 - PDF di dalam iframe `#dlg` tidak merender piksel di Chromium headless; di peramban desktop biasa same-origin → normal. Belum diuji di Firefox/Safari.
@@ -228,3 +228,4 @@ Enam proyek, fakta dari CV + deskripsi repo; tanpa metrik karangan; tautan ke re
 - **v2 — 2026-12-22** (commit `2790109`, lalu `446bbcf`): 4 varian premium P1 Editorial Ivory, P2 Blueprint Charcoal, P3 Swiss Atelier, P4 Charcoal Ivory (dipilih Sir) → lalu P5 dua mode terang P1 / gelap P4 dengan toggle + `localStorage` (`mockup/premium-5.html`, `build_p5.py`). Isi lengkap + matriks 14 animasi A1–A14: `git show 446bbcf:docs/design.md`.
 - **v3 — 2026-12-28** (`t_7ec1c1a6`, implementasi `t_e761c8c2` commit `83597c0` + `2afd13c`, fix `3ee5caf`, audit `t_1aa908db` LULUS DENGAN CATATAN): **K1 KONSTELASI HOP** — mode gelap saja (P4 Charcoal Ivory), topologi 3D di kanvas Three.js + 6 node, kursor mengarahkan kamera, gulir = pin 140% + hop 1→6, GSAP + ScrollTrigger + SplitText + Lenis + Three.js, 12 animasi (1.1–1.12), halaman error traceroute 6 hop. **Digantikan v4 (r2-3+)**; K1 tetap ada di riwayat git (`git show 47bbc11:docs/design.md` = versi K1 terakhir sebelum v4).
 - **v4 — 2026-12-28** (dokumen ini, `t_8077826e`): **TERANG CAIR+ (r2-3+)** — palet gading + teal/amber, kanvas medan cair WebGL mentah (bukan Three.js), Space Grotesk + IBM Plex Mono, 20 interaksi, halaman error traceroute 5 hop, GSAP trio saja (Lenis + Three dilepas). Menggantikan K1 (ADR-14). Dasar: `desain-r2.md` §4 (r2-3) + `desain-r2-plus.md` (r2-3+).
+- **v4 — revisi pasca-audit, 2026-12-28** (`t_2016b7df`): B1/B2/C1/C2/C5/C6/C8 ditutup `2ced028` (audit ulang `t_80f29b59`: LULUS DENGAN CATATAN, 0 bloker); U-1 `.skl` baris 44 px + gap 4 px (pitch 48 px) & U-2 `.prj.dim` .72 + token naik ditutup `1191826`; interaksi **#17 kursor cincin dicabut** `4d857d7` atas perintah Sir 28 Des 2026 → 19 interaksi.

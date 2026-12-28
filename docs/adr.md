@@ -451,3 +451,4 @@ Implementasi file: `83597c0` (`t_e761c8c2`); pemasangan nginx: kartu `t_54af6583
 - Konten: kartu proyek ke-6 — Hyundai MKS diganti **Situs Portofolio** (`portfolio`); Hyundai MKS tetap di CV sebagai pengalaman kerja. Angka CV tidak berubah.
 - `design.md` naik ke **v4** (r2-3+; K1 turun ke §8 Sejarah); `spec.md` v1.5.
 - Verifikasi independent: audit sela `t_550c430b` (laporan `docs/audit-r2-k1.md`).
+- **Revisi (28 Des 2026, pasca-audit).** Interaksi **#17 kursor cincin dicabut** atas perintah Sir (commit `4d857d7`, kartu `t_ebcbbfa1`; commit menyebutnya "interaksi-12") — `#cur`/`initCursor()` dihapus, situs kembali ke kursor bawaan browser; r2-3+ live = **19 interaksi**. U-1 (`.skl` baris 44 px + gap 4 px) dan U-2 (`.prj.dim` .72 + token naik) pada `1191826`. Audit ulang `t_80f29b59` (`docs/audit-r2-k1-ulang.md`) **LULUS DENGAN CATATAN** (0 bloker, 2 catatan) atas fix `2ced028`; `spec.md` G-06 **LULUS**.
