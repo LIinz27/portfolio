@@ -1,0 +1,121 @@
+/* ---------- r2-3+ : lapisan interaksi (rupa · t_19551498) ---------- */
+:root{
+  --ease-out:cubic-bezier(.22,1,.36,1);--t-2:260ms;--t-3:420ms;
+  --teal-on-dark:#8ADBD3;--lt:#F1EFE7;
+  --amber-hi:#F3C77E;--frame:#FBFBF8;
+  --scrim:rgba(20,19,14,.42);--shadow-1:rgba(20,19,14,.28);--shadow-2:rgba(20,19,14,.18);
+  --lt-line:rgba(246,244,238,.16);--lt-edge:rgba(246,244,238,.26);--lt-dot:rgba(246,244,238,.30);
+  --lt-mute:rgba(246,244,238,.64);--lt-dim:rgba(246,244,238,.66);--lt-soft:rgba(246,244,238,.88);
+  --teal-veil:rgba(31,111,107,.10)
+}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[data-sec]{scroll-margin-top:84px}
+/* 1. progress baca */
+#rp{position:fixed;left:0;top:0;right:0;height:3px;z-index:75;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--teal),var(--amber));pointer-events:none;transition:transform 80ms linear}
+/* 2. tombol palette di header */
+.cmdk-btn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border:1px solid var(--rule-2);border-radius:999px;font-family:var(--font-mono);font-size:.74rem;color:var(--fg-2);background:var(--surface);transition:background-color var(--t-hover) var(--ease),color var(--t-hover) var(--ease),border-color var(--t-hover) var(--ease)}
+.cmdk-btn:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.cmdk-btn kbd{font:inherit;font-size:.66rem;padding:0 8px;border:1px solid currentColor;border-radius:5px;opacity:.72}
+@media (max-width:560px){.top-in{gap:8px}.cmdk-btn kbd{display:none}.cmdk-btn{padding:0 12px}}
+/* 3. overlay bersama (palette + dialog) */
+.ov{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-start;justify-content:center;padding:clamp(12px,8vh,84px) 12px 24px;background:var(--scrim)}
+.ov-panel{width:min(100%,640px);max-height:calc(100vh - 2*clamp(12px,8vh,84px));display:flex;flex-direction:column;background:var(--surface);border-radius:20px;box-shadow:0 24px 56px var(--shadow-1),0 2px 8px var(--shadow-2);overflow:hidden;animation:poup 220ms var(--ease-out)}
+@keyframes poup{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+.pal-in{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--rule)}
+.pal-in:focus-within{box-shadow:inset 0 -2px 0 var(--teal)}
+.pal-in input{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:1.04rem;color:var(--fg);outline:none;min-height:32px}
+.pal-in input::placeholder{color:var(--muted)}
+.pal-in .mono{white-space:nowrap}
+.pal-list{overflow:auto;padding:8px;margin:0;list-style:none;flex:1}
+.pal-list li{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:12px;font-size:.95rem;cursor:pointer;color:var(--fg)}
+.pal-list li .k{margin-left:auto;font-family:var(--font-mono);font-size:.66rem;color:var(--muted);white-space:nowrap}
+.pal-list li[aria-selected="true"]{background:var(--hover-tint);box-shadow:inset 3px 0 0 var(--teal)}
+.pal-empty{padding:16px;color:var(--muted);font-size:.92rem}
+.pal-foot{display:flex;flex-wrap:wrap;gap:4px 16px;padding:8px 16px;border-top:1px solid var(--rule);font-family:var(--font-mono);font-size:.66rem;color:var(--muted)}
+/* 4. dialog proyek / sertifikat */
+.ov-panel.dlg{width:min(100%,760px)}
+.ov-panel.dlg.wide{width:min(100%,880px)}
+.dlg-h{display:flex;align-items:flex-start;gap:16px;padding:20px 20px 12px}
+.dlg-h h2{font-family:var(--font-display);font-weight:800;font-size:clamp(1.35rem,3vw,2rem);line-height:1.05;letter-spacing:-.03em}
+.dlg-h .mono{display:block;margin-top:8px}
+.dlg-x{margin-left:auto;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--rule-2);font-size:1.05rem;line-height:1;color:var(--fg-2);transition:background-color var(--t-hover) var(--ease),color var(--t-hover) var(--ease)}
+.dlg-x:hover{background:var(--fg);color:var(--bg)}
+.dlg-b{overflow:auto;padding:0 20px 20px;font-size:.98rem;line-height:1.55;color:var(--fg-2)}
+.dlg-b ul{list-style:disc;padding-left:20px;display:grid;gap:8px}
+.dlg-b li{color:var(--fg-2)}
+.dlg-tags{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+.dlg-tags span{font-family:var(--font-mono);font-size:.68rem;padding:4px 8px;border:1px solid var(--rule-2);border-radius:999px;color:var(--fg-2)}
+.dlg-acts{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin-top:16px}
+.dlg-frame{width:100%;height:min(60vh,560px);border:1px solid var(--rule-2);border-radius:12px;background:var(--frame);display:block}
+.dlg-note{margin-top:12px;font-size:.8rem;color:var(--muted)}
+/* 5. chip filter proyek */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:1px solid var(--rule-2);border-radius:999px;font-size:.85rem;color:var(--fg-2);background:var(--surface);transition:background-color var(--t-hover) var(--ease),color var(--t-hover) var(--ease),border-color var(--t-hover) var(--ease)}
+.chip span{font-family:var(--font-body);font-size:.78rem;font-variant-numeric:tabular-nums;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.chip[aria-pressed="true"] span{color:var(--bg);opacity:.72}
+.chip:not([aria-pressed="true"]):hover{border-color:var(--amber);color:var(--fg)}
+/* 6. kartu proyek: lift, tilt, highlight keahlian */
+.prj{position:relative;cursor:pointer;transition:background-color var(--t-hover) var(--ease),opacity var(--t-2) var(--ease),box-shadow var(--t-hover) var(--ease)}
+.prj .prj-title{transition:color var(--t-hover) var(--ease)}
+.prj:hover .prj-title{color:var(--teal-ink)}
+.prj:focus-within{background:var(--row-hover)}
+.prj.hit,.prj-full.hit{background:var(--row-hover);box-shadow:inset 3px 0 0 var(--teal)}
+.prj.dim,.prj-full.dim{opacity:.32}
+.prj-full{transition:opacity var(--t-2) var(--ease),background-color var(--t-hover) var(--ease),box-shadow var(--t-hover) var(--ease)}
+.prj-open{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid var(--rule-2);border-radius:999px;font-size:.82rem;font-weight:600;color:var(--fg-2);white-space:nowrap;transition:background-color var(--t-hover) var(--ease),color var(--t-hover) var(--ease),border-color var(--t-hover) var(--ease)}
+.prj-open:hover{background:var(--teal);border-color:var(--teal);color:var(--accent-ink)}
+.prj-meta .prj-open{align-self:flex-end}
+@media (max-width:520px){.prj-meta .prj-open{align-self:flex-start}}
+/* 7. keahlian interaktif */
+.skl{font:inherit;color:inherit;border-bottom:1px dashed var(--rule-2);cursor:pointer;padding:0;text-align:left;transition:color var(--t-hover) var(--ease),border-color var(--t-hover) var(--ease)}
+.skl:hover,.skl:focus-visible,.skl.on{color:var(--teal-ink);border-bottom-color:var(--teal)}
+.skl-note{color:var(--teal-ink);margin-left:16px}
+/* 8. garis waktu pengalaman */
+.jobs{position:relative}
+.jobs>.tl{position:absolute;left:-18px;top:6px;bottom:6px;width:2px;background:var(--rule);border-radius:2px;overflow:hidden}
+.jobs>.tl>i{display:block;width:100%;height:100%;background:linear-gradient(var(--teal),var(--amber));transform-origin:50% 0;transform:scaleY(0)}
+@media (max-width:520px){.jobs>.tl{left:-10px}}
+/* 9. terminal */
+.term{background:var(--fg);color:var(--lt);border-radius:18px;padding:16px 20px;font-family:var(--font-mono);font-size:.8rem;line-height:1.55;box-shadow:0 18px 40px var(--shadow-2)}
+.term-top{display:flex;align-items:center;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--lt-line);color:var(--lt-mute);font-size:.66rem;letter-spacing:.02em}
+.term-top i{display:block;width:8px;height:8px;border-radius:50%;background:var(--lt-dot)}
+.term-top span{margin-left:8px}
+.term-out{max-height:236px;overflow:auto;padding:12px 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.term-out .ln{display:block;margin-bottom:4px}
+.term-out .ok{color:var(--teal-on-dark)}
+.term-out .dim{color:var(--lt-dim)}
+.term-out .hi{color:var(--amber-hi)}
+.term-in{display:flex;align-items:center;gap:8px;border-top:1px solid var(--lt-line);padding-top:8px}
+.term-in label{color:var(--teal-on-dark)}
+.term-in input{flex:1;min-width:0;background:none;border:0;color:var(--lt);font:inherit;outline:none;min-height:36px}
+.term-in input:focus-visible{outline:2px solid var(--teal-on-dark);outline-offset:2px}
+.tcmds{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tcmd{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--lt-edge);color:var(--lt-soft);font-family:var(--font-mono);font-size:.7rem;transition:background-color var(--t-hover) var(--ease),color var(--t-hover) var(--ease)}
+.tcmd:hover,.tcmd:focus-visible{background:var(--lt);color:var(--fg)}
+.term :focus-visible{outline-color:var(--teal-on-dark)}
+/* 10. toast + kursor cincin */
+.toast{position:fixed;left:50%;bottom:88px;transform:translate(-50%,10px);z-index:95;background:var(--fg);color:var(--bg);padding:12px 20px;border-radius:999px;font-size:.86rem;opacity:0;pointer-events:none;transition:opacity .2s var(--ease),transform .2s var(--ease);max-width:calc(100vw - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+#cur{position:fixed;left:0;top:0;width:32px;height:32px;margin:-16px 0 0 -16px;border:1.5px solid var(--teal);border-radius:50%;pointer-events:none;z-index:90;opacity:0;scale:1;transition:scale .18s var(--ease-out),opacity .2s var(--ease),background-color .18s var(--ease),border-color .18s var(--ease)}
+#cur.on{opacity:1}
+#cur.hot{scale:1.625;background:var(--teal-veil);border-color:var(--teal-ink)}
+/* 11. underline sweep */
+.lnk{background-image:linear-gradient(var(--teal),var(--teal));background-repeat:no-repeat;background-position:0 100%;background-size:0 2px;transition:background-size var(--t-2) var(--ease-out),color var(--t-hover) var(--ease),border-color var(--t-hover) var(--ease)}
+.lnk:hover{background-size:100% 2px}
+/* 12. reveal saat masuk layar (hanya setelah JS menambahkan html.js) */
+html.js .rv{opacity:0;transform:translateY(14px);transition:opacity .55s var(--ease-out),transform .55s var(--ease-out)}
+html.js .rv.in{opacity:1;transform:none}
+/* 13. pressed state semua tombol */
+.btn:active{translate:0 1px;scale:.985}
+.chip:active,.prj-open:active,.cmdk-btn:active{scale:.97}
+/* 14. kunci scroll saat overlay, nav aktif, sisa chip */
+html.lock,body.lock{overflow:hidden}
+.nav a[aria-current="location"]{color:var(--fg);border-bottom-color:var(--teal)}
+.chips-n{margin-left:auto;align-self:center}
+@media (prefers-reduced-motion: reduce){
+  #rp{transition:none}
+  html.js .rv{opacity:1!important;transform:none!important}
+  #cur{display:none}
+}

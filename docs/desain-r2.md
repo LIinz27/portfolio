@@ -184,6 +184,8 @@
 
 **Apa yang ditolak dari riset (r2-3):** 3D mesh / objek / partikel / node (bukan dunia 3D), teks di dalam kanvas (teks tetap DOM → terbaca AT), shader di ponsel (mati <768 px), kursor kustom, kode di kanvas, Three.js (tidak perlu untuk 1 medan), shader saat reduced-motion, `mix-blend-mode` (jadi bahan r2-1).
 
+> **Tindak lanjut — r2-3+ (kartu `t_19551498`):** Sir memilih kandidat ini dan minta interaksi sebanyak mungkin. Versi r2-3+ (20 interaksi: ripple klik, hero per huruf, magnet, filter + dialog proyek, pratinjau PDF, keahlian→proyek, rail pengalaman, command palette, kursor cincin, konsol, traceroute error yang bisa diputar ulang) ada di **`docs/desain-r2-plus.md`** + `docs/mockup/r2-3-plus.html` + `docs/mockup/r2-3-plus-error.html`. Bagian ini tidak diubah.
+
 ## 5. Halaman error — 6 kode, satu templat per kandidat
 
 `r2-<n>-error.html` memakai CSS/font/header/footer kandidat yang sama (`<style>` = CSS kandidat + aturan switch). Teks error (judul, paragraf, `en`) diambil dari halaman error situs yang berjalan (`err.json` = E dari mockup K1). Default 404; `?code=403|404|410|500|502|503`; `?lang=en`. `robots noindex`. Nav header di halaman error menunjuk path situs sungguhan (`/`, `/#keahlian`, `/cv/`, `/proyek/`), bukan mock view.
