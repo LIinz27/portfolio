@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 600" class="art" aria-hidden="true" focusable="false">
+  <!-- r3-2 TITIK — topologi ruang statis (fallback + halaman error) -->
+  <text x="20" y="30" class="ts">TITIK · TOPOLOGI DASRIL.MY.ID</text>
+  <path class="ln-thin" d="M20 42 H540"/>
+
+  <!-- garis koneksi -->
+  <path class="warm dash" d="M448 480 C 390 446 330 408 232 420"/>
+  <g data-err="502">
+    <path class="acc dash hl" d="M222 434 L308 494"/>
+  </g>
+  <path class="acc" d="M314 490 C 280 448 240 400 232 310"/>
+  <path class="acc" d="M330 490 C 332 400 340 330 336 254"/>
+  <path class="acc" d="M342 490 C 390 450 448 390 456 322"/>
+  <path class="ln" d="M78 468 L190 430"/>
+
+  <!-- paket berjalan -->
+  <circle class="warm-f" cx="118" cy="456" r="4.5"/>
+  <circle class="warm-f" cx="174" cy="438" r="4.5"/>
+  <circle class="warm-f" cx="266" cy="466" r="4.5"/>
+  <circle class="warm-f" cx="256" cy="384" r="4.5"/>
+
+  <!-- node: pengunjung -->
+  <circle class="fill" cx="60" cy="480" r="18"/>
+  <rect class="fill-3" x="53" y="470" width="14" height="20" rx="3"/>
+  <text x="86" y="476" class="t">ANDA</text>
+  <text x="86" y="494" class="ts">pengunjung</text>
+
+  <!-- node: edge -->
+  <g data-err="403">
+    <circle class="fill hl" cx="210" cy="420" r="20"/>
+    <circle class="acc-f" cx="210" cy="420" r="7"/>
+  </g>
+  <text x="210" y="386" class="t" text-anchor="middle">EDGE</text>
+  <text x="210" y="404" class="txs" text-anchor="middle">Cloudflare TLS</text>
+
+  <!-- node: VM102 -->
+  <g>
+    <rect class="fill" x="310" y="218" width="52" height="36" rx="8"/>
+    <circle class="warm-f" cx="350" cy="230" r="3"/>
+  </g>
+  <text x="336" y="188" class="t" text-anchor="middle">VM102</text>
+  <text x="336" y="206" class="txs" text-anchor="middle">Grafana · Loki</text>
+
+  <!-- node: VM101 -->
+  <g data-err="500">
+    <rect class="fill hl" x="200" y="272" width="52" height="36" rx="8"/>
+    <circle class="warm-f" cx="240" cy="284" r="3"/>
+  </g>
+  <text x="226" y="242" class="t" text-anchor="middle">VM101</text>
+  <text x="226" y="260" class="txs" text-anchor="middle">nginx</text>
+
+  <!-- node: VM100 -->
+  <g>
+    <rect class="fill" x="430" y="286" width="52" height="36" rx="8"/>
+    <circle class="warm-f" cx="470" cy="298" r="3"/>
+  </g>
+  <text x="456" y="256" class="t" text-anchor="middle">VM100</text>
+  <text x="456" y="274" class="txs" text-anchor="middle">LLM · agent</text>
+
+  <!-- node: host -->
+  <g data-err="503">
+    <rect class="fill hl" x="300" y="492" width="60" height="42" rx="8"/>
+    <circle class="warm-f" cx="346" cy="506" r="3"/>
+    <path class="ln-thin" d="M310 516 h28 M310 524 h28"/>
+  </g>
+  <text x="330" y="556" class="t" text-anchor="middle">HOST</text>
+  <text x="330" y="574" class="ts" text-anchor="middle">Proxmox · i3 / 16 GB</text>
+
+  <!-- node: lapangan -->
+  <g>
+    <rect class="fill" x="448" y="470" width="52" height="36" rx="8"/>
+    <path class="warm" d="M474 470 V452"/>
+    <circle class="warm-f" cx="474" cy="449" r="4"/>
+  </g>
+  <text x="470" y="528" class="t" text-anchor="middle">LAPANGAN</text>
+  <text x="455" y="546" class="ts" text-anchor="middle">Prima Karya · 100+</text>
+
+  <!-- node hantu: alamat tak dikenal (404) & dihapus (410) -->
+  <g data-err="404">
+    <circle class="ghost hl" cx="120" cy="190" r="17"/>
+    <text x="120" y="197" class="ts" text-anchor="middle">?</text>
+    <text x="120" y="226" class="txs" text-anchor="middle">tidak dikenal</text>
+  </g>
+  <g data-err="410">
+    <circle class="ghost hl" cx="470" cy="112" r="17"/>
+    <path class="ghost hl" d="M462 104 L478 120 M478 104 L462 120"/>
+    <text x="470" y="148" class="txs" text-anchor="middle">dihapus</text>
+  </g>
+</svg>

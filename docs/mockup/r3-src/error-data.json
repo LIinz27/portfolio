@@ -1,0 +1,94 @@
+{
+ "id": {
+  "codes": [
+   {
+    "code": "404",
+    "en": "Not Found",
+    "title": "Tidak ada rute ke alamat ini.",
+    "p": "Alamat yang kamu buka tidak ada di situs ini. Rute berhenti di hop keempat, tanpa balasan.",
+    "end": "berhenti di hop 4"
+   },
+   {
+    "code": "403",
+    "en": "Forbidden",
+    "title": "Firewall menolak permintaan ini.",
+    "p": "Alamat ini ada, tetapi akses ke sana ditutup untukmu.",
+    "end": "ditahan di gerbang"
+   },
+   {
+    "code": "410",
+    "en": "Gone",
+    "title": "Alamat ini sudah dihapus.",
+    "p": "Halaman pernah ada di sini dan sudah tidak dipakai lagi.",
+    "end": "node dimatikan"
+   },
+   {
+    "code": "500",
+    "en": "Internal Server Error",
+    "title": "Proses gagal di server.",
+    "p": "Permintaanmu sampai, tetapi server gagal menyelesaikannya.",
+    "end": "paket berbalik"
+   },
+   {
+    "code": "502",
+    "en": "Bad Gateway",
+    "title": "Gateway tidak mendapat jawaban dari hulu.",
+    "p": "Server di depan sana tidak mendapat balasan dari server di belakangnya.",
+    "end": "hulu diam"
+   },
+   {
+    "code": "503",
+    "en": "Service Unavailable",
+    "title": "Layanan sedang tidak tersedia.",
+    "p": "Situs sedang dirawat atau kelebihan beban. Coba lagi sebentar lagi.",
+    "end": "menunggu maintenance"
+   }
+  ]
+ },
+ "en": {
+  "codes": [
+   {
+    "code": "404",
+    "en": "Not Found",
+    "title": "There is no route to this address.",
+    "p": "The address you opened does not exist on this site. The route stops at hop four, with no reply.",
+    "end": "stops at hop 4"
+   },
+   {
+    "code": "403",
+    "en": "Forbidden",
+    "title": "The firewall refused this request.",
+    "p": "This address exists, but access to it is closed to you.",
+    "end": "held at the gate"
+   },
+   {
+    "code": "410",
+    "en": "Gone",
+    "title": "This address has been removed.",
+    "p": "A page once lived here and is no longer served.",
+    "end": "node decommissioned"
+   },
+   {
+    "code": "500",
+    "en": "Internal Server Error",
+    "title": "The process failed on the server.",
+    "p": "Your request arrived, but the server failed to complete it.",
+    "end": "packet returned"
+   },
+   {
+    "code": "502",
+    "en": "Bad Gateway",
+    "title": "The gateway got no answer from upstream.",
+    "p": "The server in front received no reply from the server behind it.",
+    "end": "upstream silent"
+   },
+   {
+    "code": "503",
+    "en": "Service Unavailable",
+    "title": "The service is unavailable right now.",
+    "p": "The site is under maintenance or overloaded. Try again shortly.",
+    "end": "waiting for maintenance"
+   }
+  ]
+ }
+}

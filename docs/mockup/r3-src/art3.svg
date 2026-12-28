@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 600" class="art" aria-hidden="true" focusable="false">
+  <!-- r3-3 CETAK BIRU — tumpukan homelab explodable statis (fallback + halaman error) -->
+  <text x="20" y="30" class="ts">CETAK BIRU · TUMPUKAN HOMELAB</text>
+  <path class="ln-thin" d="M20 42 H540"/>
+
+  <!-- garis bantu vertikal -->
+  <path class="ghost" d="M180 118 V450 M380 118 V450 M280 92 V410"/>
+  <g data-err="502">
+    <path class="acc dash hl" d="M280 212 V298"/>
+  </g>
+
+  <!-- 404: pelat yang tidak ada -->
+  <g data-err="404">
+    <polygon class="ghost hl" points="200,60 280,32 360,60 280,88"/>
+  </g>
+
+  <!-- L3 · edge -->
+  <g data-err="403">
+    <polygon class="fill-2 hl" points="130,150 280,102 430,150 280,198"/>
+    <polygon class="fill-3" points="130,150 280,198 280,212 130,164"/>
+    <polygon class="fill-3" points="280,198 430,150 430,164 280,212"/>
+    <path class="acc hl" d="M246 146 h68 a13 13 0 0 0 4-25 a18 18 0 0 0-35-7 a16 16 0 0 0-28 8 a12 12 0 0 0-9 24 z"/>
+    <text x="280" y="178" class="txs" text-anchor="middle">CLOUDFLARE EDGE</text>
+  </g>
+  <text x="20" y="156" class="t">L3</text>
+  <text x="20" y="176" class="ts">edge</text>
+
+  <!-- L2 · services -->
+  <g data-err="410">
+    <polygon class="fill-2 hl" points="130,250 280,202 430,250 280,298"/>
+    <polygon class="fill-3" points="130,250 280,298 280,312 130,264"/>
+    <polygon class="fill-3" points="280,298 430,250 430,264 280,312"/>
+    <text x="280" y="236" class="txs" text-anchor="middle">NGINX · GRAFANA · LLM</text>
+    <circle class="acc" cx="230" cy="272" r="11"/>
+    <circle class="acc" cx="280" cy="272" r="11"/>
+    <circle class="ghost hl" cx="330" cy="272" r="11"/>
+  </g>
+  <text x="20" y="256" class="t">L2</text>
+  <text x="20" y="276" class="ts">services</text>
+
+  <!-- L1 · tiga VM -->
+  <g data-err="500">
+    <polygon class="fill-2 hl" points="130,350 280,302 430,350 280,398"/>
+    <polygon class="fill-3" points="130,350 280,398 280,412 130,364"/>
+    <polygon class="fill-3" points="280,398 430,350 430,364 280,412"/>
+    <rect class="fill" x="188" y="338" width="46" height="22" rx="4"/>
+    <rect class="fill" x="256" y="338" width="46" height="22" rx="4"/>
+    <rect class="fill" x="324" y="338" width="46" height="22" rx="4"/>
+    <circle class="warm-f" cx="224" cy="345" r="2.6"/>
+    <circle class="warm-f" cx="292" cy="345" r="2.6"/>
+    <circle class="warm-f" cx="360" cy="345" r="2.6"/>
+  </g>
+  <text x="20" y="356" class="t">L1</text>
+  <text x="20" y="376" class="ts">3 VM</text>
+
+  <!-- L0 · host -->
+  <g data-err="503">
+    <polygon class="fill-2 hl" points="130,452 280,404 430,452 280,500"/>
+    <polygon class="fill hl" points="130,452 280,500 280,526 130,478"/>
+    <polygon class="fill hl" points="280,500 430,452 430,478 280,526"/>
+    <text x="280" y="464" class="ts" text-anchor="middle">PROXMOX · i3 · 16 GB</text>
+  </g>
+  <text x="20" y="458" class="t">L0</text>
+  <text x="20" y="478" class="ts">host</text>
+</svg>
