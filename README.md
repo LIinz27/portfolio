@@ -1,18 +1,17 @@
 # Portofolio
 
-Situs portofolio pribadi **Muhammad Dasril Asdar** ([@LIinz27](https://github.com/LIinz27)) — teknisi jaringan & infrastruktur di Makassar yang juga menulis kode. Isinya beranda, CV, dan halaman proyek terkurasi; dua bahasa (Indonesia default, Inggris di `/en/`), dua mode tampilan (terang/gelap), dan di-host di homelab sendiri.
+Situs portofolio pribadi **Muhammad Dasril Asdar** ([@LIinz27](https://github.com/LIinz27)) — teknisi jaringan & infrastruktur di Makassar yang juga menulis kode. Beranda, CV, dan halaman proyek terkurasi; dua bahasa (Indonesia default, Inggris di `/en/`), tema gelap **KONSTELASI HOP**, di-host di homelab sendiri.
 
 *Personal portfolio site of Muhammad Dasril Asdar ([@LIinz27](https://github.com/LIinz27)) — an IT support & network technician who also writes code. Bilingual Indonesian/English, Indonesian by default.*
 
 ## Stack
 
-Situs statis murni: HTML + satu file CSS + satu file JS vanilla, tanpa framework, tanpa dependensi, tanpa build step (ADR-01, ADR-07, ADR-08). Dua mode terang/gelap memakai satu set variabel warna semantik dengan dua palet dan satu tombol toggle (ADR-09); bilingual memakai dua halaman statis per bahasa (ADR-03). Nol request ke domain luar saat halaman dimuat, tanpa analytics, tanpa cookie. Keputusan lengkap ada di [`docs/adr.md`](docs/adr.md), spesifikasi di [`docs/spec.md`](docs/spec.md), keputusan visual di [`docs/design.md`](docs/design.md).
+Situs statis: HTML pra-render penuh (konten terbaca tanpa JS) + satu file CSS + satu file JS, tanpa framework. Interaksinya memakai library yang di-vendor ke `assets/vendor/` (tanpa CDN saat runtime): GSAP core + ScrollTrigger + SplitText, Lenis, dan Three.js yang di-bundle tree-shake khusus kanvas topologi hero. Nol request ke domain luar, tanpa analytics, tanpa cookie. Keputusan lama ada di [`docs/adr.md`](docs/adr.md), [`docs/spec.md`](docs/spec.md), [`docs/design.md`](docs/design.md); desain K1 di [`docs/desain-interaktif.md`](docs/desain-interaktif.md) §2.
 
 ## Prasyarat
 
-- **Nol dependensi**: tanpa Node, npm, `node_modules`, atau toolchain build.
-- Untuk membuka lokal: **Python 3** (memakai `http.server` dari pustaka standar) atau web server statis lain.
-- Untuk mengubah: editor teks biasa. Font WOFF2 beserta lisensi OFL-nya sudah ada di repo.
+- Untuk menjalankan situs: web server statis apa pun (contoh di bawah memakai **Python 3** stdlib).
+- Untuk mengubah konten/aset: **Python 3** (`tools/gen.py`); Node + npm hanya kalau membangun ulang library (`tools/build-vendor.sh`).
 
 ## Menjalankan lokal
 
@@ -22,8 +21,6 @@ Dari root repo:
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Lalu buka <http://localhost:8000/>:
-
 | Halaman | URL |
 |---|---|
 | Beranda ID | <http://localhost:8000/> |
@@ -32,15 +29,41 @@ Lalu buka <http://localhost:8000/>:
 | Beranda EN | <http://localhost:8000/en/> |
 | CV EN | <http://localhost:8000/en/cv/> |
 | Proyek EN | <http://localhost:8000/en/projects/> |
-| Halaman 404 (uji manual) | <http://localhost:8000/404.html> |
+| Halaman error | `/403.html` `/404.html` `/410.html` `/500.html` `/502.html` `/503.html` |
 
-Hentikan dengan Ctrl+C.
+Pakai server, bukan `file://`: tautan dan aset memakai path akar (`/assets/...`, `/cv/`).
 
-Pakai server, bukan `file://`: tautan antar-halaman memakai path folder (`cv/`, `en/`) dan `404.html` memakai path akar (`/assets/...`), jadi `index.html` yang dibuka langsung dari disk tidak lengkap.
+## Yang di web server
+
+`index.html`, `cv/`, `proyek/`, `en/`, `403.html` `404.html` `410.html` `500.html` `502.html` `503.html`, `assets/`, `robots.txt`, `sitemap.xml`. Folder `docs/` dan `tools/` tidak dibutuhkan saat runtime.
+
+Halaman error dilayani nginx lewat `error_page` (konfigurasi nginx diurus terpisah, lihat [`docs/DEPLOY.md`](docs/DEPLOY.md)):
+
+```nginx
+error_page 403 /403.html;
+error_page 404 /404.html;
+error_page 410 /410.html;
+error_page 500 /500.html;
+error_page 502 /502.html;
+error_page 503 /503.html;
+location ~ ^/(403|404|410|500|502|503)\.html$ { internal; }
+```
+
+## Desain — KONSTELASI HOP (K1)
+
+- Tema gelap saja (token P4 Charcoal Ivory di `assets/css/site.css`, `color-scheme: dark`). Tidak ada toggle terang/gelap.
+- Hero beranda: kanvas Three.js topologi 3D (6 node, 300 titik debu). Kursor mengarahkan kamera; gulir = pin 140% + dolly kamera + hop 1/6 → 6/6 dengan panel fakta. Judul seksi dipecah per kata (SplitText), seksi muncul saat digulir, kartu proyek tilt, marquee stack, kursor cincin, veil transisi antar halaman.
+- **Fallback**: layar <980 px, `prefers-reduced-motion: reduce`, WebGL gagal, atau JS mati → topologi SVG statis (vertikal di ponsel), semua konten tampil normal, tanpa kursor kustom. Three.js hanya diunduh kalau kanvas benar-benar dipakai.
+- Halaman error: satu templat untuk 6 kode, dua bahasa (tombol ID/EN), traceroute 6 hop yang berhenti di hop sesuai kode, satu efek dash + tombol "Matikan efek". `noindex`, tanpa JS tetap terbaca.
 
 ## Build
 
-Tidak ada langkah build dan tidak ada output build terpisah: file sumber = file yang disajikan. Yang perlu ada di web server: `index.html`, `cv/`, `proyek/`, `en/`, `404.html`, `assets/`, `robots.txt`, `sitemap.xml`. Folder `docs/` hanya catatan dan tidak dibaca saat runtime.
+Tidak wajib build untuk menjalankan situs — hasil build ikut repo. Dua skrip di [`tools/`](tools/README.md):
+
+```bash
+python3 tools/gen.py        # tulis ulang 6 halaman + 6 halaman error dari satu sumber konten
+bash tools/build-vendor.sh  # bangun ulang assets/vendor/ (butuh Node + npm)
+```
 
 Cek cepat bahwa semua halaman hidup (jalankan dev server dulu di terminal lain):
 
@@ -50,8 +73,6 @@ for p in / /cv/ /proyek/ /en/ /en/cv/ /en/projects/; do
 done
 ```
 
-Semua baris harus `200`.
-
 ## Struktur folder
 
 ```
@@ -59,13 +80,16 @@ portofolio/
 ├── index.html           # beranda ID
 ├── cv/, proyek/         # halaman CV & proyek ID (index.html masing-masing)
 ├── en/                  # beranda, cv/, projects/ — versi Inggris
-├── 404.html             # halaman 404 kustom (path akar, hanya ID)
+├── 403.html 404.html 410.html 500.html 502.html 503.html  # halaman error (path akar, dua bahasa)
 ├── assets/
-│   ├── css/site.css     # variabel warna dua mode + seluruh gaya
-│   ├── js/site.js       # mesin animasi vanilla + toggle mode
+│   ├── css/site.css     # token K1 + seluruh gaya (halaman + error)
+│   ├── js/site.js       # WebGL, pin/scroll, veil, kursor, tilt
+│   ├── vendor/          # GSAP + ScrollTrigger + SplitText, Lenis, Three (bundle) + lisensi
 │   ├── fonts/           # 3 WOFF2 + lisensi OFL
 │   ├── cv/              # PDF CV
+│   ├── sertifikat/      # PDF bukti sertifikat
 │   └── favicon.svg
+├── tools/               # gen.py, build-vendor.sh, three-entry.js, README
 ├── robots.txt
 ├── sitemap.xml
 └── docs/                # spec, ADR, desain, mockup (bukan bagian runtime)
@@ -73,16 +97,8 @@ portofolio/
 
 ## Aset CV
 
-PDF CV ada di `assets/cv/cv-dasril-2026-12.pdf` dan disajikan apa adanya — repo ini tidak membuat ulang PDF-nya. Untuk menggantinya, timpa file itu dengan nama yang sama. Kalau nama file berubah, ubah tautannya di empat file: `index.html`, `cv/index.html`, `en/index.html`, `en/cv/index.html`. Isi halaman CV HTML (`cv/index.html`, `en/cv/index.html`) harus diperbarui di commit yang sama supaya angka dan isinya tidak berbeda dari PDF (ADR-05).
+PDF CV ada di `assets/cv/cv-dasril-2026-12.pdf` dan disajikan apa adanya. Untuk menggantinya, timpa file itu dengan nama yang sama. Kalau nama file berubah, ubah `CVPDF` di `tools/gen.py` lalu jalankan `python3 tools/gen.py`. Isi halaman CV HTML harus diperbarui di commit yang sama supaya angka dan isinya tidak berbeda dari PDF (ADR-05).
 
 ## Bahasa ID / EN
 
-Bukan toggle: bahasa adalah dua halaman statis terpisah (ID di `/`, EN di `/en/`) dan pemilih bahasanya tautan biasa. Mengubah isi berarti menyunting versi ID dan EN-nya; struktur keduanya harus tetap sama (paritas section, tautan, dan kartu diukur sebagai gerbang G-01).
-
-## Mode terang / gelap
-
-Satu tombol toggle di navbar. Default ikut `prefers-color-scheme` OS; pilihan pengguna disimpan di `localStorage` (kunci `premium-theme`) dan dipasang skrip inline di `<head>` sebelum halaman dicat. Nilai variabel warna ada di `assets/css/site.css` (`:root` untuk terang, `[data-theme="dark"]` untuk gelap); komponen tidak boleh memakai hex khusus mode.
-
-## Catatan
-
-`robots.txt` dan `sitemap.xml` masih memakai origin LAN `192.168.11.101` sampai domain tetap diputuskan (ADR-06).
+Bukan toggle: bahasa adalah dua halaman statis terpisah (ID di `/`, EN di `/en/`) dan pemilih bahasanya tautan biasa. Isi kedua bahasa disimpan berdampingan di `tools/gen.py`; struktur keduanya harus tetap sama (paritas section, tautan, dan kartu diukur sebagai gerbang G-01).

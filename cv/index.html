@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-page="cv">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CV — Muhammad Dasril Asdar</title>
-<meta name="description" content="CV Muhammad Dasril Asdar: teknisi IT support & jaringan bersertifikat MTCNA, Makassar.">
-<meta name="color-scheme" content="light dark">
+<meta name="description" content="CV Muhammad Dasril Asdar: teknisi IT support &amp; jaringan bersertifikat MTCNA, Makassar.">
+<meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://dasril.my.id/cv/">
 <link rel="alternate" hreflang="id" href="https://dasril.my.id/cv/">
 <link rel="alternate" hreflang="en" href="https://dasril.my.id/en/cv/">
@@ -13,101 +13,40 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Muhammad Dasril Asdar">
 <meta property="og:title" content="CV — Muhammad Dasril Asdar">
-<meta property="og:description" content="CV Muhammad Dasril Asdar: teknisi IT support & jaringan bersertifikat MTCNA, Makassar.">
+<meta property="og:description" content="CV Muhammad Dasril Asdar: teknisi IT support &amp; jaringan bersertifikat MTCNA, Makassar.">
 <meta property="og:locale" content="id_ID">
 <meta property="og:locale:alternate" content="en_US">
-<link rel="preload" href="../assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/css/site.css">
-<script>document.documentElement.classList.add('js');/* pasang mode SEBELUM paint: localStorage > prefers-color-scheme > terang */(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('premium-theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.setAttribute('data-theme',t)})();</script>
+<link rel="preload" href="/assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/vendor/gsap.min.js" defer></script>
+<script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="/assets/vendor/SplitText.min.js" defer></script>
+<script src="/assets/vendor/lenis.min.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Lewati ke konten</a>
-<div class="prog" data-progress aria-hidden="true"><i></i></div>
-<div class="spot" data-spot aria-hidden="true"></div>
-
-<header class="top">
-  <div class="wrap top-in">
-    <a class="brand" href="../"><i>MDA</i><span>Dasril Asdar</span></a>
-    <nav class="nav" aria-label="Navigasi utama"><a href="../#keahlian">Keahlian</a><a href="../#pengalaman">Pengalaman</a><a href="./" aria-current="page">CV</a><a href="../proyek/">Proyek</a><a href="../#sertifikasi">Sertifikasi</a><a href="../#kontak">Kontak</a></nav>
-    <div class="lang" role="group" aria-label="Pilih bahasa">
-      <a href="./" hreflang="id" lang="id" aria-current="true">ID</a>
-      <a href="../en/cv/" hreflang="en" lang="en">EN</a>
-    </div>
-    <button class="theme-t" type="button" data-theme-btn aria-pressed="false" aria-label="Mode gelap" title="Mode terang / gelap">
-      <svg class="ti ti-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></svg>
-      <svg class="ti ti-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8.2 8.2 0 1 0 10.5 10.5Z"/></svg>
-    </button>
-  </div>
-</header>
-
+<div class="veil" id="veil" aria-hidden="true"></div>
+<header class="bar" id="bar"><div class="bar-in"><a class="brand" href="/"><i>MDA</i><span>Dasril Asdar</span></a><nav class="nav" aria-label="Navigasi utama"><a href="/#keahlian">Keahlian</a><a href="/#pengalaman">Pengalaman</a><a href="/cv/" aria-current="page">CV</a><a href="/proyek/">Proyek</a><a href="/#sertifikasi">Sertifikasi</a><a href="/#kontak">Kontak</a></nav><div class="lang" role="group" aria-label="Pilih bahasa"><a href="/cv/" hreflang="id" lang="id" aria-current="true">ID</a><a href="/en/cv/" hreflang="en" lang="en">EN</a></div><a class="cvbtn" href="/assets/cv/cv-dasril-2026-12.pdf" download>PDF</a></div></header>
 <main id="main">
-  <section class="hero cv-hero" data-hero aria-labelledby="cv-h">
-    <div class="wrap">
-      <p class="hero-meta"><span>CV</span><span class="sep" aria-hidden="true"></span><span>Makassar, Indonesia</span><span class="sep" aria-hidden="true"></span><span>MTCNA 2602NA6309</span></p>
-      <h1 id="cv-h" class="display"><span class="ln"><span class="w" style="--rd:.08s"><span class="wi">Muhammad</span></span></span>
-        <span class="ln ln-2"><span class="w" style="--rd:.18s"><span class="wi">Dasril</span></span> <span class="w" style="--rd:.28s"><span class="wi">Asdar</span></span></span></h1>
-      <p class="hero-role" data-reveal style="--rd:.44s">Teknisi IT Support &amp; Jaringan · Web Developer</p>
-      <div class="hero-actions" data-reveal style="--rd:.56s">
-        <a class="btn btn-primary" href="../assets/cv/cv-dasril-2026-12.pdf" download>Unduh CV (PDF)</a>
-        <a class="ul-link" href="../#kontak">Hubungi saya</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="ringkasan" aria-labelledby="s1-h">
-    <div class="wrap">
-      <div class="sec-top" data-reveal><span class="idx">01</span><h2 id="s1-h">Ringkasan profil</h2><span class="hr" data-rule aria-hidden="true"></span></div>
-      <p class="lead" data-reveal style="--rd:.05s">Teknisi IT Support &amp; Jaringan bersertifikat MTCNA; menangani lebih dari 100 titik CCTV dan 20–40 kasus perbaikan PC di puluhan klien perusahaan dan retail. Terbiasa instalasi LAN/WLAN, troubleshooting hardware &amp; software Windows, serta on-call support mandiri. Menjalankan homelab sendiri (Proxmox VE, Linux server, nginx, Cloudflare Tunnel) dan mengembangkan aplikasi web serta Android. S1 Informatika (IPK 3.61).</p>
-    </div>
-  </section>
-
-  <section class="sec sec-alt" id="keahlian" aria-labelledby="s2-h">
-    <div class="wrap">
-      <div class="sec-top" data-reveal><span class="idx">02</span><h2 id="s2-h">Keahlian inti</h2><span class="hr" data-rule aria-hidden="true"></span></div>
-      <div class="skills">
-      <div class="skill" data-reveal style="--rd:0.00s"><h3>IT Support &amp; Infrastruktur <span class="cnt">06</span></h3><ul><li><span>CCTV/NVR (100+ titik)</span><span class="k">01.01</span></li><li><span>Jaringan LAN/WLAN &amp; penarikan kabel</span><span class="k">01.02</span></li><li><span>Router MikroTik</span><span class="k">01.03</span></li><li><span>Troubleshooting hardware &amp; perakitan PC</span><span class="k">01.04</span></li><li><span>Instalasi Windows</span><span class="k">01.05</span></li><li><span>On-call support</span><span class="k">01.06</span></li></ul></div>
-      <div class="skill" data-reveal style="--rd:0.08s"><h3>Server &amp; Jaringan <span class="cnt">04</span></h3><ul><li><span>Proxmox VE (VM)</span><span class="k">02.01</span></li><li><span>Linux server (Ubuntu/Debian)</span><span class="k">02.02</span></li><li><span>Homelab (self-hosting)</span><span class="k">02.03</span></li><li><span>AI (LLM &amp; agent workflow)</span><span class="k">02.04</span></li></ul></div>
-      <div class="skill" data-reveal style="--rd:0.16s"><h3>Pemrograman &amp; Web <span class="cnt">06</span></h3><ul><li><span>JavaScript</span><span class="k">03.01</span></li><li><span>Python</span><span class="k">03.02</span></li><li><span>PHP (Laravel)</span><span class="k">03.03</span></li><li><span>Rust</span><span class="k">03.04</span></li><li><span>HTML5 &amp; CSS3 (Tailwind CSS)</span><span class="k">03.05</span></li><li><span>Alpine.js</span><span class="k">03.06</span></li></ul></div>
-      <div class="skill" data-reveal style="--rd:0.24s"><h3>Database &amp; Tools <span class="cnt">03</span></h3><ul><li><span>MySQL</span><span class="k">04.01</span></li><li><span>SQLite</span><span class="k">04.02</span></li><li><span>Git/GitHub</span><span class="k">04.03</span></li></ul></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="pengalaman" aria-labelledby="s3-h">
-    <div class="wrap">
-      <div class="sec-top" data-reveal><span class="idx">03</span><h2 id="s3-h">Pengalaman kerja</h2><span class="hr" data-rule aria-hidden="true"></span></div>
-      <div class="exp"><article class="job" data-reveal style="--rd:0.00s"><div class="job-side"><p class="job-co">Prima Karya</p><p class="job-period">sejak Desember 2025</p><p class="job-place">Makassar</p></div><div class="job-main"><h3>Teknisi IT Support &amp; Jaringan</h3><ul><li>Memasang dan mengonfigurasi lebih dari 100 titik CCTV (kamera, NVR, jalur jaringan) untuk puluhan klien perusahaan dan retail.</li><li>Menyelesaikan 20-40 kasus perbaikan PC di lokasi klien (hardware, software, konektivitas).</li><li>Membangun jaringan LAN/WLAN klien, instalasi Windows, dan pembaruan aplikasi pendukung.</li></ul></div></article><article class="job" data-reveal style="--rd:0.08s"><div class="job-side"><p class="job-co">PT Sinar Galesong Pratama</p><p class="job-period">Oktober 2024 sampai Desember 2024</p><p class="job-place">Makassar</p></div><div class="job-main"><h3>Web Developer &amp; IT Support Intern</h3><ul><li>Mengembangkan website portofolio berbasis PHP Laravel untuk operasional tim sales.</li><li>Menangani IT support harian karyawan (hardware &amp; software) serta mengelola kode dengan Git/GitHub.</li></ul></div></article></div>
-    </div>
-  </section>
-
-  <section class="sec sec-alt" id="proyek" aria-labelledby="s4-h">
-    <div class="wrap">
-      <div class="sec-top" data-reveal><span class="idx">04</span><h2 id="s4-h">Proyek</h2><span class="hr" data-rule aria-hidden="true"></span></div>
-      <div class="proj"><article class="proj-row" data-tilt data-reveal style="--rd:0.00s"><p class="proj-top"><span>01 / proyek</span><span class="y">2025-2026</span></p><h3 class="proj-title">Code-Turnitin — Detektor Kemiripan Kode</h3><p class="proj-meta">Fullstack Developer, Skripsi</p><div class="proj-desc"><span>Membangun sistem deteksi kemiripan source code (Winnowing + Jaccard Similarity): backend Python dengan rolling hash Rabin-Karp, antarmuka komparasi dua kolom (Tailwind CSS, Alpine.js).</span><span>Menguji pada 97 repositori (Java, JavaScript, Python), di bawah 10 ms per komparasi.</span></div><p class="proj-stack">Python / Tailwind CSS / Alpine.js</p></article><article class="proj-row" data-tilt data-reveal style="--rd:0.06s"><p class="proj-top"><span>02 / proyek</span><span class="y">2026</span></p><h3 class="proj-title">Kedaiin — POS F&amp;B Offline (PWA)</h3><p class="proj-meta">Fullstack Developer, Proyek Pribadi</p><div class="proj-desc"><span>Mengembangkan POS kafe/rumah makan offline-first (PWA): server lokal Node.js/Fastify + SQLite, React 19 + Vite; peran kasir/pelayan/admin, split bill, struk &amp; KOT ESC/POS, stok/HPP, laporan + CSV.</span><span>Terverifikasi 1.354 test server lulus; rilis terakhir 1.3.2.</span></div><p class="proj-stack">Node.js / Fastify / SQLite / React 19 / Vite</p></article><article class="proj-row" data-tilt data-reveal style="--rd:0.12s"><p class="proj-top"><span>03 / proyek</span><span class="y">2026</span></p><h3 class="proj-title">Sceatt — Aplikasi Keuangan Android</h3><p class="proj-meta">Android Developer, Proyek Pribadi</p><div class="proj-desc"><span>Membangun aplikasi keuangan pribadi offline-first (SQLite): dompet multi-akun, kepemilikan emas, simpanan berbunga, anggaran, dan usulan transaksi dari notifikasi mutasi bank/e-wallet.</span><span>Core Rust (JNI) + UI WebView (HTML/CSS/JS) + shell Java; 111 test Rust, 1.048 test UI lulus; APK 2,5 MB.</span></div><p class="proj-stack">Rust / WebView / Java</p></article><article class="proj-row" data-tilt data-reveal style="--rd:0.18s"><p class="proj-top"><span>04 / proyek</span><span class="y">2026</span></p><h3 class="proj-title">Situs Portofolio &amp; Hosting Homelab (dasril.my.id)</h3><p class="proj-meta">Developer &amp; Infrastruktur</p><div class="proj-desc"><span>Membangun situs statis dwibahasa ID/EN dengan mode terang/gelap, tanpa dependensi (HTML/CSS/JS), serta hosting sendiri: VM Linux (Ubuntu) + nginx + Cloudflare Tunnel, DNS apex/www di Cloudflare, unit systemd.</span></div><p class="proj-stack">HTML / CSS / JS / nginx / Cloudflare Tunnel</p></article></div>
-    </div>
-  </section>
-
-  <section class="sec" id="sertifikasi" aria-labelledby="s5-h">
-    <div class="wrap">
-      <div class="sec-top" data-reveal><span class="idx">05</span><h2 id="s5-h">Sertifikasi, pendidikan &amp; bahasa</h2><span class="hr" data-rule aria-hidden="true"></span></div>
-      <div class="certs-grid">
-        <ul class="cert-list" data-reveal><li class="cert"><span class="cert-name">MTCNA</span><span class="cert-desc">MikroTik Certified Network Associate. No. 2602NA6309 (Februari 2026 sampai Februari 2029).</span></li><li class="cert"><span class="cert-name">EF SET Certificate</span><span class="cert-desc">English C1 Advanced, skor 66/100 (2022).</span></li><li class="cert"><span class="cert-name">Oracle Academy</span><span class="cert-desc">Java Foundations (2022) dan Database Programming with SQL (2023).</span></li><li class="cert"><span class="cert-name">Digitalent VSGA</span><span class="cert-desc">Junior Web Administrator, Kominfo/BBP3SDM Makassar (2024, 24 jam pelatihan).</span></li><li class="cert"><span class="cert-name">Prokerna</span><span class="cert-desc">Pelatihan Pemrograman Python Tingkat Dasar (2023, predikat Sangat Baik).</span></li></ul>
-        <div class="edu" data-reveal style="--rd:.08s">
-          <h3>pendidikan</h3><div class="edu-item"><p class="edu-name">Universitas Muhammadiyah Makassar</p><p class="edu-line">Sarjana Teknik (S1), Teknik Informatika</p><p class="edu-note">IPK 3.61, lulus Januari 2026.</p></div><div class="edu-item"><p class="edu-name">SMK Muhammadiyah 2 Bontoala, Makassar</p><p class="edu-note">2020.</p></div>
-          <h3>bahasa</h3><div class="edu-item"><p class="edu-name">Indonesia</p><p class="edu-line">penutur asli</p></div><div class="edu-item"><p class="edu-name">Inggris</p><p class="edu-line">C1 Advanced (EF SET 66/100, sertifikat 2022)</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer class="foot">
-  <div class="wrap foot-in">
-    <span>© 2026 Muhammad Dasril Asdar</span>
-  </div>
-</footer>
-<script src="../assets/js/site.js" defer></script>
+  <div class="wrap"><header class="page-h">
+      <span class="idx">CV</span>
+      <h1>Muhammad Dasril Asdar</h1>
+      <p class="cv-role">Teknisi IT Support &amp; Jaringan · Web Developer</p>
+      <div class="cv-acts"><a class="btn" href="/assets/cv/cv-dasril-2026-12.pdf" download>Unduh CV (PDF)</a><a class="ulink" href="mailto:dasril.hasdar27@gmail.com">Hubungi saya</a></div>
+    </header>
+    <div class="cv">
+      <section class="cvsec" data-reveal><h2>Ringkasan profil</h2><p class="lead">Teknisi IT Support &amp; Jaringan bersertifikat MTCNA: 100+ titik CCTV dan 20-40 kasus perbaikan PC di puluhan klien perusahaan dan retail. Terbiasa instalasi LAN/WLAN, troubleshooting hardware &amp; software Windows, serta on-call support mandiri. Menjalankan homelab sendiri (Proxmox VE, Linux server, nginx, Cloudflare Tunnel) dan mengembangkan aplikasi web serta Android. S1 Informatika (IPK 3.61).</p></section>
+      <section class="cvsec" data-reveal><h2>Keahlian inti</h2><div class="skills"><div class="skill" data-reveal><div class="skill-h"><h3>IT Support &amp; Infrastruktur</h3><span class="cnt">06</span></div><ul><li><span>CCTV/NVR (100+ titik)</span><span class="k">01.01</span></li><li><span>Jaringan LAN/WLAN &amp; penarikan kabel</span><span class="k">01.02</span></li><li><span>Router MikroTik</span><span class="k">01.03</span></li><li><span>Troubleshooting hardware &amp; perakitan PC</span><span class="k">01.04</span></li><li><span>Instalasi Windows</span><span class="k">01.05</span></li><li><span>On-call support</span><span class="k">01.06</span></li></ul></div><div class="skill" data-reveal><div class="skill-h"><h3>Server &amp; Jaringan</h3><span class="cnt">04</span></div><ul><li><span>Proxmox VE (VM)</span><span class="k">02.01</span></li><li><span>Linux server (Ubuntu/Debian)</span><span class="k">02.02</span></li><li><span>Homelab (self-hosting)</span><span class="k">02.03</span></li><li><span>AI (LLM &amp; agent workflow)</span><span class="k">02.04</span></li></ul></div><div class="skill" data-reveal><div class="skill-h"><h3>Pemrograman &amp; Web</h3><span class="cnt">06</span></div><ul><li><span>JavaScript</span><span class="k">03.01</span></li><li><span>Python</span><span class="k">03.02</span></li><li><span>PHP (Laravel)</span><span class="k">03.03</span></li><li><span>Rust</span><span class="k">03.04</span></li><li><span>HTML5 &amp; CSS3 (Tailwind CSS)</span><span class="k">03.05</span></li><li><span>Alpine.js</span><span class="k">03.06</span></li></ul></div><div class="skill" data-reveal><div class="skill-h"><h3>Database &amp; Tools</h3><span class="cnt">03</span></div><ul><li><span>MySQL</span><span class="k">04.01</span></li><li><span>SQLite</span><span class="k">04.02</span></li><li><span>Git/GitHub</span><span class="k">04.03</span></li></ul></div></div></section>
+      <section class="cvsec" data-reveal><h2>Pengalaman kerja</h2><article class="job" data-reveal><div class="job-side"><p class="job-co">Prima Karya</p><p class="job-period">sejak Desember 2025</p><p class="job-place">Makassar</p></div><div class="job-main"><h3>Teknisi IT Support &amp; Jaringan</h3><ul><li>Memasang dan mengonfigurasi lebih dari 100 titik CCTV (kamera, NVR, jalur jaringan) untuk puluhan klien perusahaan dan retail.</li><li>Menyelesaikan 20-40 kasus perbaikan PC di lokasi klien (hardware, software, konektivitas).</li><li>Membangun jaringan LAN/WLAN klien, instalasi Windows, dan pembaruan aplikasi pendukung.</li></ul></div></article><article class="job" data-reveal><div class="job-side"><p class="job-co">PT Sinar Galesong Pratama</p><p class="job-period">Oktober 2024 sampai Desember 2024</p><p class="job-place">Makassar</p></div><div class="job-main"><h3>Web Developer &amp; IT Support Intern</h3><ul><li>Mengembangkan website portofolio berbasis PHP Laravel untuk operasional tim sales.</li><li>Menangani IT support harian karyawan (hardware &amp; software) serta mengelola kode dengan Git/GitHub.</li></ul></div></article></section>
+      <section class="cvsec" data-reveal><h2>Proyek</h2><article class="cv-proj"><p class="mono">01 / proyek</p><h3>Kedaiin: POS F&amp;B Offline (PWA)</h3><p class="prow-role">Fullstack Developer, Proyek Pribadi</p><p>Mengembangkan POS kafe/rumah makan offline-first (PWA): server lokal Node.js/Fastify + SQLite, React 19 + Vite; peran kasir/pelayan/admin, split bill, struk &amp; KOT ESC/POS, stok/HPP, laporan + CSV.</p><p>Terverifikasi 1.354 test server lulus; rilis terakhir 1.3.2.</p><p class="prow-stack" style="margin-top:6px">Node.js / Fastify / SQLite / React 19 / Vite</p></article><article class="cv-proj"><p class="mono">02 / proyek</p><h3>Sceatt: Aplikasi Keuangan Android</h3><p class="prow-role">Android Developer, Proyek Pribadi</p><p>Membangun aplikasi keuangan pribadi offline-first (SQLite): dompet multi-akun, kepemilikan emas, simpanan berbunga, anggaran, dan usulan transaksi dari notifikasi mutasi bank/e-wallet.</p><p>Core Rust (JNI) + UI WebView (HTML/CSS/JS) + shell Java; 111 test Rust, 1.048 test UI lulus; APK 2,5 MB.</p><p class="prow-stack" style="margin-top:6px">Rust / WebView / Java</p></article><article class="cv-proj"><p class="mono">03 / proyek</p><h3>Code-Turnitin: Detektor Kemiripan Kode</h3><p class="prow-role">Fullstack Developer, Skripsi</p><p>Membangun sistem deteksi kemiripan source code (Winnowing + Jaccard Similarity): backend Python dengan rolling hash Rabin-Karp, antarmuka komparasi dua kolom (Tailwind CSS, Alpine.js).</p><p>Menguji pada 97 repositori (Java, JavaScript, Python), di bawah 10 ms per komparasi.</p><p class="prow-stack" style="margin-top:6px">Python / Tailwind CSS / Alpine.js</p></article><article class="cv-proj"><p class="mono">04 / proyek</p><h3>Situs Portofolio &amp; Hosting Homelab (dasril.my.id)</h3><p class="prow-role">Developer &amp; Infrastruktur</p><p>Membangun situs statis dwibahasa ID/EN dengan mode terang/gelap, tanpa dependensi (HTML/CSS/JS), serta hosting sendiri: VM Linux (Ubuntu) + nginx + Cloudflare Tunnel, DNS apex/www di Cloudflare, unit systemd.</p><p class="prow-stack" style="margin-top:6px">HTML / CSS / JS / nginx / Cloudflare Tunnel</p></article></section>
+      <section class="cvsec" data-reveal><h2>Sertifikasi, pendidikan &amp; bahasa</h2><ul><li class="cert"><span class="cert-name">MTCNA</span><div class="cert-body"><span class="cert-desc">MikroTik Certified Network Associate. No. 2602NA6309 (Februari 2026 sampai Februari 2029).</span><div class="cert-links"><a class="cert-link" href="https://dasril.my.id/assets/sertifikat/mtcna.pdf" target="_blank" rel="noopener">Lihat sertifikat (PDF)</a></div></div></li><li class="cert"><span class="cert-name">EF SET Certificate</span><div class="cert-body"><span class="cert-desc">English C1 Advanced, skor 66/100 (2022).</span><div class="cert-links"><a class="cert-link" href="https://dasril.my.id/assets/sertifikat/ef-set-c1-advanced.pdf" target="_blank" rel="noopener">Lihat sertifikat (PDF)</a></div></div></li><li class="cert"><span class="cert-name">Oracle Academy</span><div class="cert-body"><span class="cert-desc">Java Foundations (2022) dan Database Programming with SQL (2023).</span><div class="cert-links"><a class="cert-link" href="https://dasril.my.id/assets/sertifikat/oracle-java-foundations.pdf" target="_blank" rel="noopener">Lihat · Java Foundations</a><a class="cert-link" href="https://dasril.my.id/assets/sertifikat/oracle-database-sql.pdf" target="_blank" rel="noopener">Lihat · Database SQL</a></div></div></li><li class="cert"><span class="cert-name">Digitalent VSGA</span><div class="cert-body"><span class="cert-desc">Junior Web Administrator, Kominfo/BBP3SDM Makassar (2024, 24 jam pelatihan).</span><div class="cert-links"><a class="cert-link" href="https://dasril.my.id/assets/sertifikat/vsga-junior-web-administrator.pdf" target="_blank" rel="noopener">Lihat sertifikat (PDF)</a></div></div></li><li class="cert"><span class="cert-name">Prokerna</span><div class="cert-body"><span class="cert-desc">Pelatihan Pemrograman Python Tingkat Dasar (2023, predikat Sangat Baik).</span><div class="cert-links"><a class="cert-link" href="https://dasril.my.id/assets/sertifikat/prokerna-python-dasar.pdf" target="_blank" rel="noopener">Lihat sertifikat (PDF)</a></div></div></li></ul>
+        <div class="edu" style="margin-top:22px"><div class="edu-item"><p class="edu-name">Universitas Muhammadiyah Makassar</p><p class="edu-line">Sarjana Teknik (S1), Teknik Informatika</p><p class="edu-note">IPK 3.61, lulus Januari 2026.</p></div><div class="edu-item"><p class="edu-name">SMK Muhammadiyah 2 Bontoala, Makassar</p><p class="edu-note">2020.</p></div><div class="edu-item"><p class="edu-name">Indonesia</p><p class="edu-line">penutur asli</p></div><div class="edu-item"><p class="edu-name">Inggris</p><p class="edu-line">C1 Advanced (EF SET 66/100, sertifikat 2022)</p></div></div>
+      </section>
+    </div></div></main>
+<footer class="foot"><div class="wrap foot-in"><span>© 2026 Muhammad Dasril Asdar</span></div></footer>
+<div class="ring" id="ring" aria-hidden="true"></div>
 </body>
 </html>

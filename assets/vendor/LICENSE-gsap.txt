@@ -1,0 +1,22 @@
+GSAP 3.15.1 — core, ScrollTrigger, SplitText
+https://gsap.com/standard-license  (dibaca 2026-12-28)
+
+License field paket npm `gsap@3.15.1`:
+  Standard 'no charge' license: https://gsap.com/standard-license.
+
+Ringkasan resmi (Standard "No Charge" GSAP License):
+
+  You may use the code at no charge in commercial or non-commercial apps, web
+  sites, games, components, and other software as long as end users are not
+  charged a fee of any kind to use your product or gain access to any part of
+  it. If your client pays you a one-time fee to create the site/product, that's
+  perfectly fine and qualifies under the "no charge" license. If end users are
+  charged a usage/access/license fee, please sign up for a "Business" Club GSAP
+  membership which comes with a comprehensive commercial license.
+  See https://gsap.com/pricing/ for details.
+
+  - Use at your own risk. No warranties are offered.
+  - Please respect the copyright.
+
+Situs ini memakai GSAP tanpa biaya (tidak menarik bayaran dari pengguna akhir);
+syarat lengkap ada di tautan di atas.
