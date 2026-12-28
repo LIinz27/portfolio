@@ -9,6 +9,7 @@ Jalankan dari root repo:  python3 tools/gen.py
 import hashlib
 import html
 import pathlib
+import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -609,6 +610,18 @@ def overlay(lang):
     )
 
 
+SEC_RE = re.compile(r'<section class="sec wrap" data-sec="([a-z-]+)">')
+
+
+def body_html(view, lang):
+    """Isi .page + id anchor per seksi (data-sec="x" -> id="x") supaya /#x bekerja tanpa JS."""
+    b = BODY[(view, lang)]
+    b, n = SEC_RE.subn(lambda m: '<section class="sec wrap" id="%s" data-sec="%s">' % (m.group(1), m.group(1)), b)
+    assert n == {"home": 8, "proyek": 0, "cv": 7}[view], (view, lang, n)
+    assert '<section class="sec wrap" id=' not in BODY[(view, lang)]
+    return b
+
+
 def page_doc(path, lang, view, title, desc, pair, cur_path):
     u = UI[lang]
     return "\n".join([
@@ -619,7 +632,7 @@ def page_doc(path, lang, view, title, desc, pair, cur_path):
         '<a class="skip" href="#main">%s</a>' % t(u["skip"]),
         header(lang, view),
         '<main id="main" tabindex="-1">',
-        '<div class="page" data-v="%s" data-l="%s">%s</div>' % (view, lang, BODY[(view, lang)]),
+        '<div class="page" data-v="%s" data-l="%s">%s</div>' % (view, lang, body_html(view, lang)),
         "</main>",
         '<footer class="foot"><div class="wrap foot-in"><span>%s</span></div></footer>' % t(COPYRIGHT),
         overlay(lang),
