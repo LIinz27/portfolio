@@ -377,15 +377,15 @@ CONTENT = {
     "year": "2026",
     "title": "Situs Portofolio (dasril.my.id)",
     "role": "Developer & Infrastruktur",
-    "short": "Situs statis dwibahasa ID/EN dengan mode terang/gelap, tanpa dependensi dan tanpa request eksternal; di-host sendiri lewat nginx di VM Proxmox VE + Cloudflare Tunnel.",
+    "short": "Situs statis dwibahasa ID/EN bertema gelap dengan animasi GSAP/Lenis dan topologi 3D WebGL (Three.js); library di-vendor lokal, dibundel esbuild. Di-host sendiri: nginx di VM Proxmox VE + Cloudflare Tunnel.",
     "long": [
-     "Situs statis dwibahasa ID/EN dengan mode terang/gelap: HTML, CSS, dan JS vanilla tanpa dependensi, tanpa request ke domain luar.",
+     "Situs statis dwibahasa ID/EN, tema gelap saja: GSAP, Lenis, dan Three.js (topologi 3D WebGL) di-vendor lokal di repo dan dibundel dengan esbuild (tools/build-vendor.sh).",
      "Di-host sendiri: nginx di VM Proxmox VE, diekspos lewat Cloudflare Tunnel (DNS apex/www di Cloudflare), unit systemd.",
-     "Tanpa langkah build dan tanpa port forward router: nginx menyajikan isi repo apa adanya; PDF CV disajikan sebagai aset statis."
+     "Tanpa port forward router; PDF CV dan sertifikat disajikan sebagai aset statis. Konten tetap terbaca penuh tanpa JS dan di bawah 980 px (SVG topologi statis)."
     ],
     "label": "repo portfolio",
-    "href": "https://github.com/LIinz27/portofolio",
-    "stack": "HTML / CSS / JS / nginx / Cloudflare Tunnel"
+    "href": "https://github.com/LIinz27/portfolio",
+    "stack": "HTML / CSS / JS / GSAP / Three.js / esbuild / nginx / Cloudflare Tunnel"
    }
   ],
   "projNote": "Tiap tautan mengarah ke repositori publik proyek.",
@@ -574,10 +574,10 @@ CONTENT = {
     {
      "title": "Situs Portofolio & Hosting Homelab (dasril.my.id)",
      "role": "Developer & Infrastruktur",
-     "text": "Membangun situs statis dwibahasa ID/EN dengan mode terang/gelap, tanpa dependensi (HTML/CSS/JS), serta hosting sendiri: VM Linux (Ubuntu) + nginx + Cloudflare Tunnel, DNS apex/www di Cloudflare, unit systemd.",
+     "text": "Membangun situs statis dwibahasa ID/EN bertema gelap dengan animasi GSAP/Lenis dan topologi 3D WebGL Three.js (library di-vendor lokal, build esbuild), serta hosting sendiri: VM Linux (Ubuntu) + nginx + Cloudflare Tunnel, DNS apex/www di Cloudflare, unit systemd.",
      "num": "",
-     "stack": "HTML / CSS / JS / nginx / Cloudflare Tunnel",
-     "href": "https://github.com/LIinz27/portofolio"
+     "stack": "HTML / CSS / JS / GSAP / Three.js / esbuild / nginx / Cloudflare Tunnel",
+     "href": "https://github.com/LIinz27/portfolio"
     }
    ],
    "download": "Unduh CV (PDF)",
@@ -940,15 +940,15 @@ CONTENT = {
     "year": "2026",
     "title": "Portfolio Site (dasril.my.id)",
     "role": "Developer & Infrastructure",
-    "short": "Bilingual ID/EN static site with light/dark modes, no dependencies and no external requests; self-hosted behind nginx on a Proxmox VE VM + Cloudflare Tunnel.",
+    "short": "Dark-only bilingual ID/EN static site with GSAP/Lenis animation and a 3D WebGL topology (Three.js); libraries vendored locally and bundled with esbuild. Self-hosted: nginx on a Proxmox VE VM + Cloudflare Tunnel.",
     "long": [
-     "Bilingual ID/EN static site with light/dark modes: vanilla HTML, CSS, and JS with no dependencies and no requests to external domains.",
+     "Bilingual ID/EN static site, dark theme only: GSAP, Lenis, and Three.js (3D WebGL topology) vendored locally in the repo and bundled with esbuild (tools/build-vendor.sh).",
      "Self-hosted: nginx on a Proxmox VE VM, exposed through Cloudflare Tunnel (apex/www DNS on Cloudflare), systemd units.",
-     "No build step and no router port forwarding: nginx serves the repo as-is; the CV PDF is served as a static asset."
+     "No router port forwarding; the CV PDF and certificates are served as static assets. Content stays fully readable without JS and below 980 px (static topology SVG)."
     ],
     "label": "portfolio repo",
-    "href": "https://github.com/LIinz27/portofolio",
-    "stack": "HTML / CSS / JS / nginx / Cloudflare Tunnel"
+    "href": "https://github.com/LIinz27/portfolio",
+    "stack": "HTML / CSS / JS / GSAP / Three.js / esbuild / nginx / Cloudflare Tunnel"
    }
   ],
   "projNote": "Each link points to the project’s public repository.",
@@ -1137,10 +1137,10 @@ CONTENT = {
     {
      "title": "Portfolio Site & Homelab Hosting (dasril.my.id)",
      "role": "Developer & Infrastructure",
-     "text": "Built a bilingual ID/EN static site with light/dark modes, no dependencies (HTML/CSS/JS), and self-hosted it: Linux VM (Ubuntu) + nginx + Cloudflare Tunnel, apex/www DNS on Cloudflare, systemd units.",
+     "text": "Built a dark-only bilingual ID/EN static site with GSAP/Lenis animation and a 3D WebGL topology (Three.js), libraries vendored locally with an esbuild build step, and self-hosted it: Linux VM (Ubuntu) + nginx + Cloudflare Tunnel, apex/www DNS on Cloudflare, systemd units.",
      "num": "",
-     "stack": "HTML / CSS / JS / nginx / Cloudflare Tunnel",
-     "href": "https://github.com/LIinz27/portofolio"
+     "stack": "HTML / CSS / JS / GSAP / Three.js / esbuild / nginx / Cloudflare Tunnel",
+     "href": "https://github.com/LIinz27/portfolio"
     }
    ],
    "download": "Download CV (PDF)",
@@ -1748,8 +1748,8 @@ def err_block(lang, code):
     else:
         home, cv, prj, other, other_label = "/en/", "/en/cv/", "/en/projects/", "/", ui["otherLang"]
     return """<div data-elang-body="%(lang)s"%(hidden)s>
-<a class="skip" href="#err">%(skip)s</a>
-<header class="bar" id="bar"><div class="bar-in">
+<a class="skip" href="#err-%(lang)s">%(skip)s</a>
+<header class="bar" id="bar-%(lang)s"><div class="bar-in">
     <a class="brand" href="%(home)s"><i>%(initials)s</i><span>%(brand)s</span></a>
     <nav class="nav" aria-label="%(navlabel)s">%(nav)s</nav>
     <div class="lang" role="group" aria-label="%(langlabel)s">
@@ -1757,7 +1757,7 @@ def err_block(lang, code):
       <button type="button" data-elang="en" aria-pressed="%(pen)s" lang="en">EN</button>
     </div><span class="cvbtn" aria-hidden="true">%(code)s</span>
   </div></header>
-<main id="err"><div class="wrap">
+<main id="err-%(lang)s" tabindex="-1"><div class="wrap">
     <div class="err-hero">
       <div>
         <span class="statname">%(code)s · %(en)s</span>
