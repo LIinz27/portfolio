@@ -1,0 +1,440 @@
+[
+ {
+  "url": "http://127.0.0.1:8138/docs/mockup/r5-3.html",
+  "out": "../shots/r5-3-desktop.png",
+  "w": 1280,
+  "h": 800,
+  "wait": 4600,
+  "actions": [
+   {
+    "type": "eval",
+    "key": "desktop",
+    "expr": "({sw:document.documentElement.scrollWidth,cw:document.documentElement.clientWidth,fonts:document.fonts.status,clk:document.querySelector('#clk').textContent})"
+   }
+  ]
+ },
+ {
+  "url": "http://127.0.0.1:8138/docs/mockup/r5-3.html",
+  "out": "../shots/r5-3-mobile.png",
+  "w": 390,
+  "h": 844,
+  "wait": 4600,
+  "mobile": true,
+  "actions": [
+   {
+    "type": "eval",
+    "key": "mobile",
+    "expr": "({sw:document.documentElement.scrollWidth,cw:document.documentElement.clientWidth})"
+   }
+  ]
+ },
+ {
+  "url": "http://127.0.0.1:8138/docs/mockup/r5-3-error.html",
+  "out": "../shots/r5-3-404.png",
+  "w": 1280,
+  "h": 800,
+  "wait": 3000,
+  "actions": [
+   {
+    "type": "eval",
+    "key": "e404",
+    "expr": "({code:document.querySelector('#erCode').textContent,state:document.querySelector('#erState').textContent,case:getComputedStyle(document.querySelector('#eDial .case')).stroke})"
+   }
+  ]
+ },
+ {
+  "url": "http://127.0.0.1:8138/docs/mockup/r5-3-error.html",
+  "out": "../shots/r5-3-404-mobile.png",
+  "w": 390,
+  "h": 844,
+  "wait": 3000,
+  "mobile": true,
+  "actions": [
+   {
+    "type": "eval",
+    "key": "e404m",
+    "expr": "({sw:document.documentElement.scrollWidth,cw:document.documentElement.clientWidth})"
+   }
+  ]
+ },
+ {
+  "url": "http://127.0.0.1:8138/docs/mockup/r5-3-error.html?code=500",
+  "out": "../shots/r5-3-500.png",
+  "w": 1280,
+  "h": 800,
+  "wait": 3000,
+  "actions": [
+   {
+    "type": "eval",
+    "key": "e500",
+    "expr": "({code:document.querySelector('#erCode').textContent,state:document.querySelector('#erState').textContent})"
+   }
+  ]
+ },
+ {
+  "url": "http://127.0.0.1:8138/docs/mockup/r5-3.html",
+  "out": "../shots/r5-3-subdial.png",
+  "w": 1280,
+  "h": 800,
+  "wait": 3600,
+  "actions": [
+   {
+    "type": "scrollSel",
+    "sel": "#s-subdial",
+    "off": 84,
+    "wait": 2000
+   },
+   {
+    "type": "eval",
+    "key": "sub",
+    "expr": "({cnt:[...document.querySelectorAll('#s-subdial .cnt')].map(e=>e.textContent),gauge:getComputedStyle(document.querySelector('.sub .g-ar')).strokeDashoffset})"
+   }
+  ]
+ },
+ {
+  "url": "http://127.0.0.1:8138/docs/mockup/r5-3.html",
+  "out": "../shots/r5-3-motion.png",
+  "w": 1280,
+  "h": 800,
+  "wait": 3600,
+  "actions": [
+   {
+    "type": "eval",
+    "key": "_p",
+    "expr": "(function(p){var s=document.querySelector('#mvSec');var vh=innerHeight;var H=s.getBoundingClientRect().height;var need=vh*0.6-(p*(H-vh*0.4));var top=s.getBoundingClientRect().top+scrollY-need;window.scrollTo({top:top,behavior:'instant'});return {top:top,H:H,need:need};})(0.34)"
+   },
+   {
+    "type": "wait",
+    "ms": 900
+   },
+   {
+    "type": "eval",
+    "key": "mv1",
+    "expr": "({mvA:document.querySelector('#mvA').getAttribute('transform'),mvB:document.querySelector('#mvB').getAttribute('transform'),g0:document.querySelector('.mv-g').getAttribute('transform'),xpOn:[...document.querySelectorAll('.xp.is-on .xp-t')].map(e=>e.textContent),res:document.querySelector('#resMini').textContent})"
+   }
+  ]
+ },
+ {
+  "url": "http://127.0.0.1:8138/docs/mockup/r5-3.html",
+  "out": "../shots/r5-3-movement-2.png",
+  "w": 1280,
+  "h": 800,
+  "wait": 3600,
+  "actions": [
+   {
+    "type": "eval",
+    "key": "_p",
+    "expr": "(function(p){var s=document.querySelector('#mvSec');var vh=innerHeight;var H=s.getBoundingClientRect().height;var need=vh*0.6-(p*(H-vh*0.4));var top=s.getBoundingClientRect().top+scrollY-need;window.scrollTo({top:top,behavior:'instant'});return top;})(0.86)"
+   },
+   {
+    "type": "wait",
+    "ms": 900
+   },
+   {
+    "type": "eval",
+    "key": "mv2",
+    "expr": "({mvA:document.querySelector('#mvA').getAttribute('transform'),mvB:document.querySelector('#mvB').getAttribute('transform'),xpOn:[...document.querySelectorAll('.xp.is-on .xp-t')].map(e=>e.textContent)})"
+   }
+  ]
+ },
+ {
+  "url": "http://127.0.0.1:8138/docs/mockup/r5-3.html",
+  "out": "../shots/r5-3-jewels.png",
+  "w": 1280,
+  "h": 800,
+  "wait": 3600,
+  "actions": [
+   {
+    "type": "scrollSel",
+    "sel": "#trSvg",
+    "off": 120,
+    "wait": 900
+   },
+   {
+    "type": "eval",
+    "key": "_c",
+    "expr": "document.querySelector('.chip[data-skill=\"python\"]').click()"
+   },
+   {
+    "type": "wait",
+    "ms": 600
+   },
+   {
+    "type": "eval",
+    "key": "jew",
+    "expr": "({rel:[...document.querySelectorAll('.pcard.is-rel')].map(e=>e.dataset.slug),jw:document.querySelectorAll('.jwl.is-on').length,status:document.querySelector('#skillStat').textContent})"
+   }
+  ]
+ },
+ {
+  "url": "http://127.0.0.1:8138/docs/mockup/r5-3.html",
+  "out": "../shots/r5-3-loupe.png",
+  "w": 1280,
+  "h": 800,
+  "wait": 3600,
+  "actions": [
+   {
+    "type": "scrollSel",
+    "sel": "#s-komplikasi",
+    "off": 84,
+    "wait": 1200
+   },
+   {
+    "type": "hoverSel",
+    "sel": ".pcard[data-slug=\"sceatt\"]",
+    "fx": 0.45,
+    "fy": 0.42,
+    "wait": 800
+   },
+   {
+    "type": "eval",
+    "key": "lp",
+    "expr": "({on:document.querySelector('#loupe').classList.contains('on'),txt:document.querySelector('#loupe').innerText.replace(/\\n/g,' | ')})"
+   }
+  ]
+ },
+ {
+  "url": "http://127.0.0.1:8138/docs/mockup/r5-3.html",
+  "out": "../shots/r5-3-dialog.png",
+  "w": 1280,
+  "h": 800,
+  "wait": 3600,
+  "actions": [
+   {
+    "type": "eval",
+    "key": "_o",
+    "expr": "document.querySelector('.pcard[data-slug=\"code-turnitin\"] [data-open]').click()"
+   },
+   {
+    "type": "wait",
+    "ms": 700
+   },
+   {
+    "type": "eval",
+    "key": "dlg",
+    "expr": "({open:!document.querySelector('#ovl').hidden,title:document.querySelector('#dlg-t').textContent,hash:location.hash,focus:document.activeElement.className})"
+   }
+  ]
+ },
+ {
+  "url": "http://127.0.0.1:8138/docs/mockup/r5-3.html",
+  "out": "../shots/r5-3-cert.png",
+  "w": 1280,
+  "h": 800,
+  "wait": 3600,
+  "actions": [
+   {
+    "type": "eval",
+    "key": "_c",
+    "expr": "document.querySelector('[data-cert=\"2\"][data-pdf=\"0\"]').click()"
+   },
+   {
+    "type": "wait",
+    "ms": 1600
+   },
+   {
+    "type": "eval",
+    "key": "_t",
+    "expr": "document.querySelectorAll('.d-tabs button')[1].click()"
+   },
+   {
+    "type": "wait",
+    "ms": 1400
+   },
+   {
+    "type": "eval",
+    "key": "cert",
+    "expr": "({tabs:document.querySelectorAll('.d-tabs button').length,sel:document.querySelector('.d-tabs button[aria-selected=\"true\"]').textContent,frame:document.querySelector('#certFrame').getAttribute('src'),file:document.querySelector('#certFile').textContent,dl:document.querySelector('#certDl').getAttribute('href')})"
+   }
+  ]
+ },
+ {
+  "url": "http://127.0.0.1:8138/docs/mockup/r5-3.html",
+  "out": "../shots/r5-3-palette.png",
+  "w": 1280,
+  "h": 800,
+  "wait": 3600,
+  "actions": [
+   {
+    "type": "key",
+    "key": "k",
+    "ctrl": true,
+    "wait": 500
+   },
+   {
+    "type": "text",
+    "text": "pro",
+    "wait": 400
+   },
+   {
+    "type": "eval",
+    "key": "pal",
+    "expr": "({opts:document.querySelectorAll('.pal-o').length,count:document.querySelector('#palCount').textContent,marks:document.querySelectorAll('.pal-o mark').length})"
+   }
+  ]
+ },
+ {
+  "url": "http://127.0.0.1:8138/docs/mockup/r5-3.html",
+  "out": "../shots/r5-3-palette-mobile.png",
+  "w": 390,
+  "h": 844,
+  "wait": 3600,
+  "mobile": true,
+  "actions": [
+   {
+    "type": "eval",
+    "key": "_p",
+    "expr": "document.querySelector('#palBtn').click()"
+   },
+   {
+    "type": "wait",
+    "ms": 400
+   },
+   {
+    "type": "text",
+    "text": "rubis",
+    "wait": 400
+   },
+   {
+    "type": "eval",
+    "key": "palm",
+    "expr": "({opts:document.querySelectorAll('.pal-o').length,sw:document.documentElement.scrollWidth,cw:document.documentElement.clientWidth})"
+   }
+  ]
+ },
+ {
+  "url": "http://127.0.0.1:8138/docs/mockup/r5-3.html",
+  "out": "../shots/r5-3-certs.png",
+  "w": 1280,
+  "h": 800,
+  "wait": 3600,
+  "actions": [
+   {
+    "type": "scrollSel",
+    "sel": "#s-sertifikat",
+    "off": 84,
+    "wait": 1700
+   }
+  ]
+ },
+ {
+  "url": "http://127.0.0.1:8138/docs/mockup/r5-3.html",
+  "out": "../shots/r5-3-plates.png",
+  "w": 1280,
+  "h": 800,
+  "wait": 3600,
+  "actions": [
+   {
+    "type": "scrollSel",
+    "sel": "#s-pelat",
+    "off": 84,
+    "wait": 1700
+   }
+  ]
+ },
+ {
+  "url": "http://127.0.0.1:8138/docs/mockup/r5-3.html",
+  "out": "../shots/r5-3-kontak.png",
+  "w": 1280,
+  "h": 800,
+  "wait": 3600,
+  "actions": [
+   {
+    "type": "scrollSel",
+    "sel": "#s-kontak",
+    "off": 84,
+    "wait": 1500
+   },
+   {
+    "type": "eval",
+    "key": "k",
+    "expr": "({res:document.querySelector('#resBig').textContent,y:scrollY})"
+   }
+  ]
+ },
+ {
+  "url": "http://127.0.0.1:8138/docs/mockup/r5-3.html",
+  "out": "../shots/r5-3-proyek.png",
+  "w": 1280,
+  "h": 800,
+  "wait": 3600,
+  "actions": [
+   {
+    "type": "eval",
+    "key": "_p",
+    "expr": "document.querySelector('.nav a[data-view=\"proyek\"]').click()"
+   },
+   {
+    "type": "wait",
+    "ms": 1100
+   }
+  ]
+ },
+ {
+  "url": "http://127.0.0.1:8138/docs/mockup/r5-3.html",
+  "out": "../shots/r5-3-cv.png",
+  "w": 1280,
+  "h": 800,
+  "wait": 3600,
+  "actions": [
+   {
+    "type": "eval",
+    "key": "_c",
+    "expr": "document.querySelector('.nav a[data-view=\"cv\"]').click()"
+   },
+   {
+    "type": "wait",
+    "ms": 1100
+   }
+  ]
+ },
+ {
+  "url": "http://127.0.0.1:8138/docs/mockup/r5-3.html",
+  "out": "../shots/r5-3-en.png",
+  "w": 1280,
+  "h": 800,
+  "wait": 3600,
+  "actions": [
+   {
+    "type": "eval",
+    "key": "_e",
+    "expr": "document.querySelector('.langbtn[data-lang=\"en\"]').click()"
+   },
+   {
+    "type": "wait",
+    "ms": 1100
+   },
+   {
+    "type": "eval",
+    "key": "en",
+    "expr": "({lang:document.documentElement.lang,h1:document.querySelector('#v-home .h1').innerText.replace(/\\n/g,' '),title:document.title})"
+   }
+  ]
+ },
+ {
+  "url": "http://127.0.0.1:8138/docs/mockup/r5-3.html",
+  "out": "../shots/r5-3-rm.png",
+  "w": 1280,
+  "h": 800,
+  "wait": 3000,
+  "media": [
+   {
+    "name": "prefers-reduced-motion",
+    "value": "reduce"
+   }
+  ],
+  "actions": [
+   {
+    "type": "scrollSel",
+    "sel": "#s-pengalaman",
+    "off": 84,
+    "wait": 600
+   },
+   {
+    "type": "eval",
+    "key": "rm",
+    "expr": "({mvA:document.querySelector('#mvA').getAttribute('transform'),xpOn:document.querySelectorAll('.xp.is-on').length})"
+   }
+  ]
+ }
+]
