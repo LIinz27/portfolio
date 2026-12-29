@@ -4,7 +4,7 @@
 |---|---|
 | Versi | v1 — 2026-12-29 (WITA) |
 | Penulis | rupa (kartu `t_e1b70050`) |
-| Status | **LOKAL** — branch `r4` (dibuat dari `r3-3d`), belum merge ke `main`, **belum deploy, belum live** |
+| Status | **belum live** — branch `r4` (dari `r3-3d`), sudah ada di origin (`origin/r4`), **belum merge ke `main`, belum deploy** |
 | Dasar | brief r4 · `docs/desain-r3-plus.md` (daftar komponen) · `docs/desain-r3-sanitasi.md` (gate infra) |
 | Hasil | `docs/mockup/r4.html` · `docs/mockup/r4-error.html` · sumber `docs/mockup/r4-src/` · 19 PNG `docs/mockup/shots/r4-*.png` |
 | Library | **GSAP 3.13.0** (core, di-vendor inline, 72.435 B, *GSAP Standard License* — https://gsap.com/standard-license). Tidak ada library lain. |
@@ -318,4 +318,4 @@ Cara mengulang: `cd docs/mockup/r4-src && python3 build_r4.py ..`; tangkapan: `C
 
 ## 12. Catatan
 
-**Ini r4 — belum live.** Branch `r4` dibuat dari `r3-3d`; `main` tidak disentuh, tidak ada deploy, tidak ada nginx/tunnel yang diubah. R4 adalah **satu kandidat** (bukan tiga): kalau arah "konsol shift" disetujui, langkah berikutnya adalah keputusan manusia — pindahkan token & komponen ke `assets/` situs live, atau minta satu putaran koreksi rasa (mis. intensitas warna sinyal, kepadatan telemetry, atau menukar `shift.log` dengan panel lain).
+**Ini r4 — belum live.** Branch `r4` dibuat dari `r3-3d` dan sudah di-push ke `origin` (`origin/r4`); `main` tidak disentuh, tidak ada deploy, tidak ada nginx/tunnel yang diubah. (Push dikerjakan dari mesin yang punya kredensial GitHub — di host repo sendiri tidak ada kredensial `gh`; commit sama, hash sama.) R4 adalah **satu kandidat** (bukan tiga): kalau arah "konsol shift" disetujui, langkah berikutnya adalah keputusan manusia — pindahkan token & komponen ke `assets/` situs live, atau minta satu putaran koreksi rasa (mis. intensitas warna sinyal, kepadatan telemetry, atau menukar `shift.log` dengan panel lain).
