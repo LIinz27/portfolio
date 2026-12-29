@@ -11,7 +11,7 @@
 | Tanggal akses semua situs | **2026-12-29** |
 | Lingkup | RISET saja — tidak ada kode situs diubah, tidak ada mockup, tidak deploy |
 
-**Cara baca.** **[T]** = diukur langsung 2026-12-29 dari VM100. **[K]** = klaim pihak lain (ditulis siapa). **[D]** = dugaan/penilaian saya.
+**Cara baca.** **[T]** = diukur langsung 2026-12-29 dari VM otak. **[K]** = klaim pihak lain (ditulis siapa). **[D]** = dugaan/penilaian saya.
 Situs di dokumen ini **tidak** dipakai di `riset-r2.md` / `riset-interaktif.md` (lusion.co, basement.studio, activetheory, bruno-simon, unseen.co, utsubo, monogrid, obys, minhpham, mengto, jhey, henryheffernan, locomotive — tidak diukur ulang; yang relevan disebut sebagai pembanding).
 
 ---
@@ -29,7 +29,7 @@ Situs di dokumen ini **tidak** dipakai di `riset-r2.md` / `riset-interaktif.md` 
 
 ## 1. Metode, dan yang tidak bisa dipastikan
 
-**Satu lapis ukur, 2026-12-29 dari VM100.** Chromium **Chrome for Testing 145.0.7632.6** headless (via browser-use), GPU = **SwiftShader** (rasterizer CPU, bukan GPU), cache dimatikan (`Network.setCacheDisabled` + `clearBrowserCache`), tunggu **8 dtk** setelah navigasi, tidak menggulir. Dua viewport:
+**Satu lapis ukur, 2026-12-29 dari VM otak.** Chromium **Chrome for Testing 145.0.7632.6** headless (via browser-use), GPU = **SwiftShader** (rasterizer CPU, bukan GPU), cache dimatikan (`Network.setCacheDisabled` + `clearBrowserCache`), tunggu **8 dtk** setelah navigasi, tidak menggulir. Dua viewport:
 - **desktop 780×437** (viewport bawaan browser-use — lebih kecil dari 1280×800 yang dipakai `riset-r2.md`; angka byte tidak bisa dibandingkan lintas dokumen),
 - **ponsel 390×844**, DPR 2, `mobile=true`.
 
@@ -37,7 +37,7 @@ Yang dibaca: `performance.getEntriesByType('resource')` → jumlah respons + **j
 
 **Yang tidak bisa saya pastikan**
 
-- **FPS/GPU nyata tidak terukur.** SwiftShader di VM100 memberi 1–6 fps pada semua situs 3D — angka itu hanya mencerminkan rasterizer CPU, **bukan** ponsel/laptop mana pun, jadi tidak saya laporkan sebagai bukti performa. Tidak ada uji baterai, tidak ada uji thermal.
+- **FPS/GPU nyata tidak terukur.** SwiftShader di VM otak memberi 1–6 fps pada semua situs 3D — angka itu hanya mencerminkan rasterizer CPU, **bukan** ponsel/laptop mana pun, jadi tidak saya laporkan sebagai bukti performa. Tidak ada uji baterai, tidak ada uji thermal.
 - **Byte = muat pertama 8 dtk tanpa gulir.** Konten lazy di bawah lipatan, model GLB yang diunduh setelah scroll, dan audio yang belum diputar **tidak** terhitung → angka adalah batas bawah.
 - **WebGPU tidak terbukti jalan di headless ini.** Sebagian situs WebGPU (ivress, colombel di ponsel) memberi `gl=[]` (kanvas ada, konteks WebGL tidak), dan beberapa memberi **0 `<canvas>` di light DOM** (igloo, messenger, shopify). Screen-shot igloo tetap menunjukkan igloo → kanvasnya ada di shadow DOM / dibuat setelah gerbang; `querySelectorAll` tidak melihatnya.
 - **Gerbang klik.** `brand.ivress.co.jp` ("CLICK TO START"), `emotion-agency.com` ("Enter with audio / without"), `ten.375.studio` ("click anywhere to start") diukur **sebelum** masuk; yang terukur adalah layar gerbang/loader.
@@ -119,7 +119,7 @@ Semua kolom "contoh" merujuk situs §2.1 (angka [T]) atau sumber [K]. Ongkos byt
 
 ## 4. Apa yang bisa dibangun dengan skill `threejs-scene` + Three.js 0.188
 
-**Skill.** `threejs-scene` **tidak** ada di profil `nara`; ada di `~/.hermes/profiles/laras/skills/threejs-scene/` dan `~/.hermes/profiles/rupa/skills/threejs-scene/` (saya baca dari salinan laras). Isi: `SKILL.md`, `references/{geometry,lighting,performance,shaders}.md`, `assets/starter/` = `index.html` + 4 JS total **33,3 KB** (`env.js` 9,2 · `kit.js` 5,5 · `main.js` 8,6 · `scene.js` 9,9).
+**Skill.** `threejs-scene` **tidak** ada di profil `nara`; ada di salinan profil lain (`<profil>/skills/threejs-scene/`; saya baca dari salinan `laras`). Isi: `SKILL.md`, `references/{geometry,lighting,performance,shaders}.md`, `assets/starter/` = `index.html` + 4 JS total **33,3 KB** (`env.js` 9,2 · `kit.js` 5,5 · `main.js` 8,6 · `scene.js` 9,9).
 
 | Bagian skill | Yang sudah ada di starter | Untuk arah kita |
 |---|---|---|
@@ -178,7 +178,7 @@ Diorama ruang server sebuah gedung: kamar, rak, baki kabel, pintu, koridor — s
 
 ### 6.1 GPU & baterai ponsel
 - **Byte bukan satu-satunya ongkos; loop rAF adalah ongkos yang tidak terlihat di jaringan.** Semua 17 situs menjalankan render kontinu saat terlihat; 11/16 memuat ≥90 % byte desktop di ponsel [T]. Ponsel kelas menengah dengan 1 scene + GTAO + shadow 4096 = frame time panjang → panas & baterai. Skill `threejs-scene` sudah punya jawabannya (tier, DPR ≤2, tidak render saat diam) — **wajib dipakai**, bukan opsional.
-- **Saya tidak bisa mengukur fps/baterai di sini.** SwiftShader di VM100 memberi 1–6 fps untuk semua situs [T] — itu angka CPU rasterizer, bukan bukti tentang perangkat. Klaim "60 fps di ponsel" dari siapa pun harus diuji di perangkat nyata; saya hanya bisa memberi batas atas: anggaran skill (<10 ms/frame, <300 draw call, <2 juta segitiga) [K: SKILL.md].
+- **Saya tidak bisa mengukur fps/baterai di sini.** SwiftShader di VM otak memberi 1–6 fps untuk semua situs [T] — itu angka CPU rasterizer, bukan bukti tentang perangkat. Klaim "60 fps di ponsel" dari siapa pun harus diuji di perangkat nyata; saya hanya bisa memberi batas atas: anggaran skill (<10 ms/frame, <300 draw call, <2 juta segitiga) [K: SKILL.md].
 - **Contoh mahal yang jujur:** `ten.375.studio` 25 MB di ponsel, `igloo.inc` 12 MB di ponsel tanpa pengurangan, `hubtown` 11,7 MB dengan loader >8 dtk di headless [T]; `Cartier` 64 MB di ponsel [K: dappasol].
 - **Jalan tengah yang terbukti murah:** prosedural tanpa tekstur besar (`aircord` 371 KB, `katiasmet` 568 KB [T]) — dan ini yang cocok dengan arah §5.
 

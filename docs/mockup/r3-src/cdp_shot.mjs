@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 
-const CHROME = process.env.CHROME_BIN || `${os.homedir()}/.hermes/tools/chromium-1208/chrome-linux64/chrome`;
+const CHROME = process.env.CHROME_BIN || '/usr/bin/chromium';
 const jobs = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
 const PORT = 9333 + Math.floor(Math.random() * 200);
 const udd = fs.mkdtempSync(path.join(os.tmpdir(), 'cdp-'));
