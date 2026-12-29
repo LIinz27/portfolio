@@ -239,7 +239,7 @@ Banding: r5-2 = 313.168 B → gzip 129.068 B (5 font, 0 library). r5-3 sedikit l
 
 ---
 
-## 9. Bukti ukur (2026-12-30, Chromium 1208 headless di VM103, `r5-3-src/cdp_shot.mjs`)
+## 9. Bukti ukur (2026-12-30, Chromium 1208 headless di mesin build, `r5-3-src/cdp_shot.mjs`)
 
 31 job CDP (4 smoke/gerak + 6 alur + 21 tangkapan), **semua `logs: []` → 0 error / 0 warning konsol**.
 
@@ -270,7 +270,7 @@ Banding: r5-2 = 313.168 B → gzip 129.068 B (5 font, 0 library). r5-3 sedikit l
 | RM (`prefers-reduced-motion: reduce`) | `.rv` opacity 0 = **0/19**; `.wi` transform `none`; veil/loupe/rail `display:none`; `#clk` tetap terisi & `#hSec` tetap di 174° setelah gulir; `mvA` statis terangkat; `xp.is-on` 2; gauge `0%` (terisi); `RÉS 24%` ikut gulir; `--cr 257.5deg` |
 | Mobile 390 | `sw=cw=390`; header **106 px** (2 baris: brand+tools / nav); dial 320 px; kartu 346 px (6 kartu); **0 kontrol < 44 px**; palette mobile 1 hasil `rubis`; tanpa overflow |
 | Target ≥44 px | 1280 & 390: **0 elemen < 44 px** (sweep `button, a[href], input, [tabindex]` yang terlihat) |
-| Sanitasi | `grep -rE 'VM10[0-9]\|192\.168\|Graf[a]na\|Lok[i]\|Besze[l]\|9Rout[e]r\|Jellyf[i]n\|Tailscal[e]'` → **0** di HTML, sumber, font, jobs; pola tambahan (host internal, Veriton, i3-10105, 16 GB, Prometheus, :20xxx) → **0** |
+| Sanitasi | gate `docs/desain-r3-sanitasi.md` §2 (pola terlarang, tidak ditulis ulang di sini) → **0** di HTML, sumber, font, jobs; pemeriksaan manual kategori tambahan (host perangkat, layanan internal, nomor mesin, spesifikasi) → **0** |
 | PDF & repo | 6 href `assets/sertifikat/*.pdf` unik, 6/6 berkas ada; 6 repo GitHub → `gh api` 6/6 OK |
 
 **Cek vision (21 PNG).** Desktop — dial elegan, jarum jam/menit di ~02:13 + detik di posisi nyata, aperture `0%`/`30`, caption waktu sinkron; header rapi (brand + sig + nav + Cari + ID/EN + mahkota + RÉS). Subdial — 4 gauge terisi (100/80/90,25/100) dengan angka terpusat; ticks muda (dekoratif). Movement — `01 · PRIMA KARYA` dan `02 · SINAR GALESONG` muat di kapsul jembatan (setelah font dikecilkan 17→13 px), roda berputar, entri kanan aktif ditandai garis+dot ruby. Jewels — 4 roda, 19 rubis (6/4/6/3), chip `Python` menyala + rubisnya membesar/bercincin. Komplikasi — 3×2 kartu, baris `N° · komplikasi · tahun` tidak terpotong; loupe bulat terbaca. Dialog proyek — hierarki jelas, tombol primer champagne. Piagam — PDF Oracle ter-render penuh di iframe, 2 tab, tombol Unduh muat. Palette — 4 hasil dengan `<mark>` garis bawah, baris terpilih ber-rel kiri champagne. Sertifikat — blok `SÉRIE`/`BERKAS` dan tombol `Lihat PDF` sejajar antar-kartu dalam satu baris (setelah `margin-top:auto`). Pelat — ring 3.61 terisi 90%, bar 100 & 66 tepat. Kontak — email utuh, bar réserve 99% penuh, 3 tombol. Proyek — tabel 6 kolom lurus, tanpa potongan. CV — spec kiri + ringkasan kanan, measure dipersempit 76 ch. EN — hero & status Inggris. RM — kedua jembatan terangkat statis, entri 01 tampil (entri 02 di bawah lipatan, keduanya `.is-on`). 404/500 — dial berhenti terbaca: `STOP` / `ERR nnn`, jarum detik di posisi kode, gigi macet di ring ruby putus-putus; footer nempel bawah (setelah `min-height`). Mobile — header 2 baris, dial 320, tanpa overflow.
@@ -305,13 +305,9 @@ Banding: r5-2 = 313.168 B → gzip 129.068 B (5 font, 0 library). r5-3 sedikit l
 
 ## 11. Sanitasi infra (gate `docs/desain-r3-sanitasi.md` §2)
 
-```bash
-grep -rE 'VM10[0-9]|192\.168|Graf[a]na|Lok[i]|Besze[l]|9Rout[e]r|Jellyf[i]n|Tailscal[e]' \
-  docs/mockup/r5-3.html docs/mockup/r5-3-error.html docs/mockup/r5-3-src/ docs/desain-r5-3.md | wc -l
-# → 0
-```
+Gerbang dijalankan dengan pola dari `docs/desain-r3-sanitasi.md` §2 atas `docs/mockup/r5-3.html`, `docs/mockup/r5-3-error.html`, `docs/mockup/r5-3-src/`, dan `docs/desain-r5-3.md` → **0** baris. Pola gate tidak ditulis ulang di dokumen ini; rujukannya berkas gate.
 
-Pola tambahan dicek manual: `app-serve[r]`, `mon-serve[r]`, `ai-serve[r]`, `Verito[n]`, `i3-1010[5]`, `16 G[B]`, `Prometheu[s]`, `:20[0-9]{3}` → **0**. Yang **sengaja ada** (generik, sudah di CV/situs live): `Proxmox VE`, `Linux`, `nginx`, `Cloudflare Tunnel`, `MikroTik`, `MTCNA 2602NA6309`, `github/LIinz27`, `dasril.my.id`, email. Tidak ada IP, nomor VM, nama host, layanan internal, port, atau topologi jaringan.
+Pemeriksaan manual atas kategori tambahan (nama host perangkat, nama layanan internal, nomor mesin, alamat IP privat, port layanan, nama model perangkat, spesifikasi mesin) → **0** temuan. Yang **sengaja ada** (generik, sudah di CV/situs live): `Proxmox VE`, `Linux`, `nginx`, `Cloudflare Tunnel`, `MikroTik`, `MTCNA 2602NA6309`, `github/LIinz27`, `dasril.my.id`, email. Tidak ada IP, nomor VM, nama host, layanan internal, port, atau topologi jaringan.
 
 ---
 
