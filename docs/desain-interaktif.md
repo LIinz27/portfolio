@@ -4,14 +4,14 @@
 |---|---|
 | Versi | v1 — 2026-12-28 |
 | Penulis | rupa (kartu `t_c1efbac8`), input `docs/riset-interaktif.md` (v2, `t_8b1dcb17`) + `docs/design.md` |
-| Status | **Menunggu pilihan Sir.** Belum ada yang diimplementasikan ke situs live (`index.html`, `assets/`, VM101 tidak disentuh). |
+| Status | **Menunggu pilihan Sir.** Belum ada yang diimplementasikan ke situs live (`index.html`, `assets/`, VM app tidak disentuh). |
 | Mockup | `docs/mockup/interaktif-1.html`, `-2.html`, `-3.html` + `interaktif-<n>-error.html` (6 file) |
 | Screenshot | `docs/mockup/shots/interaktif-<n>-desktop.png` (1280×800), `interaktif-<n>-mobile.png` (390×844), `interaktif-<n>-404.png` (1280×800) |
 | Alat | Chromium 145.0.7632.6 headless (`--use-angle=swiftshader --enable-unsafe-swiftshader`), puppeteer-core 26, sloplint (hallmark) |
 
 ## 0. Brief, ditulis ulang 8 baris
 
-1. Situs portofolio statis dasril.my.id (nginx VM101 + Cloudflare Tunnel); semua halaman: Home ID/EN, Proyek ID/EN, CV ID/EN, plus 404/403/410/500/502/503.
+1. Situs portofolio statis dasril.my.id (nginx di VM app + Cloudflare Tunnel); semua halaman: Home ID/EN, Proyek ID/EN, CV ID/EN, plus 404/403/410/500/502/503.
 2. Sir minta situs **lebih interaktif**; batasan lama (0 request eksternal, tanpa library, ≤100 KB, tanpa foto) sudah dicabut.
 3. Deliverable kartu ini: **3 kandidat bernama** — beda visual DAN beda interaksi — untuk dipilih Sir; implementasi menyusul di kartu lain.
 4. Syarat mutlak: mockup **benar-benar jalan** di browser (boleh CDN) dan bisa dirender jadi PNG.
@@ -221,14 +221,14 @@ location = /503.html { internal; }
 # location = /uji-503 { return 503 "maintenance"; }
 ```
 
-- `error_page 404` sudah jalan sekarang (nginx VM101); kode lain ditambah per baris di atas — file statis biasa (`/404.html`, `/403.html`, …) dirender dari templat, **tanpa JS wajib** (HTML jadi memuat kode, judul, paragraf, rute statis).
+- `error_page 404` sudah jalan sekarang (nginx di VM app); kode lain ditambah per baris di atas — file statis biasa (`/404.html`, `/403.html`, …) dirender dari templat, **tanpa JS wajib** (HTML jadi memuat kode, judul, paragraf, rute statis).
 - **Status HTTP harus benar**: 404 mengembalikan 404, bukan 200 (riset §12.1: 3 dari 12 referensi salah soft-404). Jangan menaruh halaman error di route yang di-`rewrite` ke 200.
 - **Batas Cloudflare Free** (riset §12.3): 502/503 yang lahir di edge Cloudflare (tunnel mati) tidak bisa memakai halaman kita di paket Free — pengunjung melihat halaman Cloudflare 1033. Yang bisa memakai templat kita: 404/403/410, 500 (uji), dan 503 yang dikeluarkan nginx sendiri (mis. `return 503` saat maintenance). Itu batas paket, bukan pilihan desain.
 - Header/footer halaman error memakai path absolut (`/assets/…`, `/cv/`, `/proyek/`) karena file error dilayani dari path apa pun.
 
 ## 7. Bukti angka (terukur, 2026-12-28)
 
-Alat: `tools/shot.cjs` + `tools/check.cjs` + `tools/act.cjs` (puppeteer-core 26, Chromium 145 headless, `--use-angle=swiftshader --enable-unsafe-swiftshader`), `sloplint --scope page`, di VM100.
+Alat: `tools/shot.cjs` + `tools/check.cjs` + `tools/act.cjs` (puppeteer-core 26, Chromium 145 headless, `--use-angle=swiftshader --enable-unsafe-swiftshader`), `sloplint --scope page`, di VM otak.
 
 **Berkas & screenshot**
 

@@ -301,11 +301,11 @@ li.pend .hop .hn{color:var(--muted)}
       <div class="picker" role="group" aria-label="Kode status (mockup)"><button type="button" data-code="403" aria-pressed="false">403</button><button type="button" data-code="404" aria-pressed="true">404</button><button type="button" data-code="410" aria-pressed="false">410</button><button type="button" data-code="500" aria-pressed="false">500</button><button type="button" data-code="502" aria-pressed="false">502</button><button type="button" data-code="503" aria-pressed="false">503</button></div>
       <div class="err-sheet">
         <div class="tr-head"><h2>Rute paket di jaringan</h2><button type="button" class="tr-replay" data-replay>Putar ulang</button></div>
-        <ol class="trace" data-trace aria-label="Traceroute lima hop: peramban, edge Cloudflare, tunnel cloudflared, nginx VM101, berkas statis">
+        <ol class="trace" data-trace aria-label="Traceroute lima hop: peramban, edge Cloudflare, tunnel cloudflared, nginx (VM app), berkas statis">
           <li><button type="button" class="hop" data-hop="1"><span class="dot">1</span><span class="hn">peramban</span></button></li>
           <li><button type="button" class="hop" data-hop="2"><span class="dot">2</span><span class="hn">edge Cloudflare</span></button></li>
           <li><button type="button" class="hop" data-hop="3"><span class="dot">3</span><span class="hn">tunnel cloudflared</span></button></li>
-          <li><button type="button" class="hop" data-hop="4"><span class="dot">4</span><span class="hn">nginx (VM101)</span></button></li>
+          <li><button type="button" class="hop" data-hop="4"><span class="dot">4</span><span class="hn">nginx (VM app)</span></button></li>
           <li><button type="button" class="hop" data-hop="5"><span class="dot">5</span><span class="hn">berkas statis</span></button></li>
         </ol>
         <p class="tr-tip mono" role="status" aria-live="polite">klik hop untuk label</p>
@@ -334,11 +334,11 @@ li.pend .hop .hn{color:var(--muted)}
       <div class="picker" role="group" aria-label="Kode status (mockup)"><button type="button" data-code="403" aria-pressed="false">403</button><button type="button" data-code="404" aria-pressed="true">404</button><button type="button" data-code="410" aria-pressed="false">410</button><button type="button" data-code="500" aria-pressed="false">500</button><button type="button" data-code="502" aria-pressed="false">502</button><button type="button" data-code="503" aria-pressed="false">503</button></div>
       <div class="err-sheet">
         <div class="tr-head"><h2>Packet route across the network</h2><button type="button" class="tr-replay" data-replay>Replay</button></div>
-        <ol class="trace" data-trace aria-label="Five-hop traceroute: browser, Cloudflare edge, cloudflared tunnel, nginx VM101, static file">
+        <ol class="trace" data-trace aria-label="Five-hop traceroute: browser, Cloudflare edge, cloudflared tunnel, nginx (VM app), static file">
           <li><button type="button" class="hop" data-hop="1"><span class="dot">1</span><span class="hn">browser</span></button></li>
           <li><button type="button" class="hop" data-hop="2"><span class="dot">2</span><span class="hn">Cloudflare edge</span></button></li>
           <li><button type="button" class="hop" data-hop="3"><span class="dot">3</span><span class="hn">cloudflared tunnel</span></button></li>
-          <li><button type="button" class="hop" data-hop="4"><span class="dot">4</span><span class="hn">nginx (VM101)</span></button></li>
+          <li><button type="button" class="hop" data-hop="4"><span class="dot">4</span><span class="hn">nginx (VM app)</span></button></li>
           <li><button type="button" class="hop" data-hop="5"><span class="dot">5</span><span class="hn">static file</span></button></li>
         </ol>
         <p class="tr-tip mono" role="status" aria-live="polite">click a hop for its label</p>
@@ -477,8 +477,8 @@ li.pend .hop .hn{color:var(--muted)}
 (function(){
   var root = document.documentElement;
   var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var HOPS = {id: ['peramban', 'edge Cloudflare', 'tunnel cloudflared', 'nginx (VM101)', 'berkas statis'],
-              en: ['browser', 'Cloudflare edge', 'cloudflared tunnel', 'nginx (VM101)', 'static file']};
+  var HOPS = {id: ['peramban', 'edge Cloudflare', 'tunnel cloudflared', 'nginx (VM app)', 'berkas statis'],
+              en: ['browser', 'Cloudflare edge', 'cloudflared tunnel', 'nginx (VM app)', 'static file']};
   var MS = [0, 12, 21, 24, 26];
   var STOPS = {'403': 2, '404': 4, '410': 4, '500': 5, '502': 3, '503': 5};
   var state = {code: '404', lang: 'id'};

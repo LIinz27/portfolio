@@ -22,7 +22,7 @@
 5. Hormati `prefers-reduced-motion`, `pointer:fine` untuk kursor/magnet/tilt, ponsel tanpa shader berat, fokus keyboard terlihat, `aria` untuk dialog/palette/toast, kontras ≥4,5:1.
 6. Konten = konten NYATA situs (6 proyek + repo, 5 sertifikat / 6 PDF di `assets/sertifikat/`, 2 pekerjaan, 4 statistik) — tidak ada angka atau proyek karangan.
 7. Bukti diukur dari berkas/mockup yang sama: byte, gzip-9, overflow, jumlah elemen, RM, no-JS, sloplint, kontras, hasil uji CDP.
-8. Situs live, `index.html`, `assets/`, VM101, dan berkas K1 **tidak disentuh**; implementasi ke produksi ada di kartu laras `t_5629c306`.
+8. Situs live, `index.html`, `assets/`, VM app, dan berkas K1 **tidak disentuh**; implementasi ke produksi ada di kartu laras `t_5629c306`.
 
 ## 1. Yang berubah dari r2-3
 
@@ -63,7 +63,7 @@ Kolom **Byte** = perkiraan tambahan kode (JS+CSS+markup) yang bisa diatribusikan
 | 17 | ~~**Kursor cincin**~~ — **DICABUT atas perintah Sir 28 Des 2026** (`4d857d7`; kembali ke kursor bawaan browser; lihat §12). Spesifikasi asli: `pointermove` di `pointer:fine` (≥768 px) | `#cur` 32 px, `translate3d` lerp 0.2/frame; `.hot` `scale 1.625` + cincin teal-ink lembut, 180 ms `--ease-out`; tidak menyembunyikan kursor native | `pointer:coarse`/RM: tidak diinisialisasi, `display:none` di RM | `aria-hidden`, pointer-events none; kursor asli tetap ada | ~~1,3 KB~~ — | — |
 | 18 | **Underline sweep** pada tautan `.lnk` (nav bawah, kartu, footer) | `background-size: 0 → 100% 2px` dari kiri, 260 ms `--ease-out` | RM: `transition:none` | garis bawah tetap info tautan | 0,35 KB | — |
 | 19 | **Reveal saat masuk layar**: 106 elemen (judul seksi, lead, fakta, skill, job, cert, edu, cbox, chips, term) | `.rv` `opacity 0→1`, `translateY 14px→0`, 550 ms `--ease-out`, stagger keterlambatan ≤180 ms; IO `rootMargin −8%` | RM: kelas `.rv` tidak pernah ditambahkan → konten langsung tampil | tidak menyembunyikan konten dari AT; tanpa JS `.rv` tidak ada | 1,0 KB | IntersectionObserver |
-| 20 | **Error pages — traceroute**: 6 kode, 5 hop (peramban → edge Cloudflare → tunnel cloudflared → nginx VM101 → berkas statis), tombol **Putar ulang**, hover/fokus hop = label + ms + status | hop menyala berurutan 170 ms/hop (total ≈800 ms), garis penghubung ikut teal/amber; `.fail` scale 1.14; medan beku `uP=(urutan+1)/7` + ripple klik (sama #1) | RM: state akhir langsung tanpa urutan; `no-gl` di ponsel | tiap hop `<button>` fokusable, tip `role=status aria-live`, `ol` berlabel | 7,1 KB (JS 4,1 + CSS 2,9) | — (vanilla) |
+| 20 | **Error pages — traceroute**: 6 kode, 5 hop (peramban → edge Cloudflare → tunnel cloudflared → nginx (VM app) → berkas statis), tombol **Putar ulang**, hover/fokus hop = label + ms + status | hop menyala berurutan 170 ms/hop (total ≈800 ms), garis penghubung ikut teal/amber; `.fail` scale 1.14; medan beku `uP=(urutan+1)/7` + ripple klik (sama #1) | RM: state akhir langsung tanpa urutan; `no-gl` di ponsel | tiap hop `<button>` fokusable, tip `role=status aria-live`, `ol` berlabel | 7,1 KB (JS 4,1 + CSS 2,9) | — (vanilla) |
 
 Total 20 entri; beberapa entri menggabung micro-state yang sekeluarga (pressed, focus ring, toast) supaya daftar tetap 20 dan bukan 40. **Revisi 28 Des 2026: #17 kursor cincin dicabut → situs live memakai 19 interaksi (§12).**
 
@@ -72,13 +72,13 @@ Total 20 entri; beberapa entri menggabung micro-state yang sekeluarga (pressed, 
 | Kode | Berhenti di hop | Status hop terakhir | Teks akhir (ID / EN) |
 |---|---|---|---|
 | 403 | 2 · edge Cloudflare | ditahan firewall | ditahan di gerbang / held at the gate |
-| 404 | 4 · nginx (VM101) | rute tidak ada | berhenti di hop 4 / stops at hop 4 |
-| 410 | 4 · nginx (VM101) | node dimatikan | node dimatikan / node decommissioned |
+| 404 | 4 · nginx (VM app) | rute tidak ada | berhenti di hop 4 / stops at hop 4 |
+| 410 | 4 · nginx (VM app) | node dimatikan | node dimatikan / node decommissioned |
 | 500 | 5 · berkas statis | proses gagal | paket berbalik / packet returned |
 | 502 | 3 · tunnel cloudflared | hulu diam | hulu diam / upstream silent |
 | 503 | 5 · berkas statis | maintenance | menunggu maintenance / waiting for maintenance |
 
-Hop & ms hanyalah gambaran infrastruktur nyata homelab (Cloudflare → cloudflared → nginx di VM101); angka ms adalah perkiraan ilustratif, bukan hasil pengukuran jaringan.
+Hop & ms hanyalah gambaran infrastruktur nyata homelab (Cloudflare → cloudflared → nginx di VM app); angka ms adalah perkiraan ilustratif, bukan hasil pengukuran jaringan.
 
 ## 3. Data yang dipakai
 
@@ -225,7 +225,7 @@ Alat: `docs/mockup/r23plus-src/probe.py` (state + screenshot), `probe2.py` (anim
 ## 11. Cara membuka ulang
 
 ```bash
-# dari akar repo (VM103 atau salinan lokal)
+# dari akar repo (VM dev atau salinan lokal)
 python3 -m http.server 8123 --bind 127.0.0.1 &
 # buka http://127.0.0.1:8123/docs/mockup/r2-3-plus.html  (dan r2-3-plus-error.html?code=503&lang=en)
 
@@ -237,7 +237,7 @@ python3 docs/mockup/r23plus-src/build_plus_error.py
 python3 docs/mockup/r23plus-src/probe.py     # screenshot + report.json
 python3 docs/mockup/r23plus-src/probe2.py    # animasi + klik nyata
 python3 docs/mockup/r23plus-src/nojs.py      # tanpa JS
-~/.hermes/profiles/rupa/bin/sloplint docs/mockup/r2-3-plus.html --scope page
+sloplint docs/mockup/r2-3-plus.html --scope page   # alat internal (vault: catatan operasional)
 ```
 
 ## 12. Revisi pasca-audit — 2026-12-28

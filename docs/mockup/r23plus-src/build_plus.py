@@ -133,7 +133,7 @@ def terminal(lang):
         f'<section class="sec wrap" data-sec="konsol">\n'
         f'  <div class="sec-h"><h2 class="h2">{h}</h2><span class="mono">{sub}</span></div>\n'
         f'  <div class="term" data-term>\n'
-        f'    <div class="term-top" aria-hidden="true"><i></i><i></i><i></i><span>dasril@vm101 ~</span></div>\n'
+        f'    <div class="term-top" aria-hidden="true"><i></i><i></i><i></i><span>dasril@web ~</span></div>\n'
         f'    <div class="term-out" role="log" aria-live="polite" aria-label="{outl}"><span class="ln dim">{hint}</span></div>\n'
         f'    <form class="term-in" autocomplete="off">\n'
         f'      <label for="tin-{lang}">$</label>\n'

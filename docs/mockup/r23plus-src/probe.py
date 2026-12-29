@@ -8,7 +8,7 @@ import asyncio, base64, json, os, subprocess, sys, time, pathlib, urllib.request
 
 from websockets.asyncio.client import connect
 
-CHROME = '/home/liinz/.hermes/tools/chromium-1208/chrome-linux64/chrome'
+CHROME = os.environ.get('CHROME_BIN', '/usr/bin/chromium')
 PORT = 9337
 ROOT = pathlib.Path(__file__).resolve().parents[3]   # akar repo
 SRCDIR = pathlib.Path(__file__).resolve().parent

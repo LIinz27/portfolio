@@ -6,7 +6,7 @@
 | Tanggal akses semua sumber | **2026-12-22** |
 | Subjek | situs portofolio Muhammad Dasril Asdar — teknisi jaringan & infra, juga menulis kode; bilingual ID/EN; situs statis di homelab; **tanpa foto** |
 | Status dokumen | riset & bahan keputusan. Bukan desain, bukan kode. |
-| Alat ukur | Chromium headless lewat browser tool di VM100; viewport 1440×900 (desktop), 390×844 (mobile, deviceScaleFactor 2); JS dimatikan untuk uji "tanpa JS"; `getComputedStyle`, `document.getAnimations()`, `performance.getEntriesByType('resource')`, `document.fonts` |
+| Alat ukur | Chromium headless lewat browser tool di VM otak; viewport 1440×900 (desktop), 390×844 (mobile, deviceScaleFactor 2); JS dimatikan untuk uji "tanpa JS"; `getComputedStyle`, `document.getAnimations()`, `performance.getEntriesByType('resource')`, `document.fonts` |
 
 Kode baca: **terverifikasi** = dibaca langsung dari halaman yang terbuka di browser (hasil ada di log mentah `probe.jsonl` / `deep.jsonl` di workspace kerja kartu ini); **klaim pihak lain** = ditulis pihak lain (galeri/Dokle/pemilik situs), tidak saya ukur sendiri; **dugaan** = penalaran saya.
 
@@ -284,7 +284,7 @@ Arah paling **aman untuk tanpa foto**: kertas netral, grid garis rambut, satu ko
 ## 6. Bukti pendukung & berkas
 
 - `docs/riset-desain/shots/<slug>.png` — 25 screenshot 1440×900 (semua referensi di §2 + kandidat yang sempat terukur). Yang paling mewakili untuk dikirim ke Sir: `frank-bach.png`, `hardware-operations.png`, `chris-halaska.png`, `flayks.png`, `extrafazant.png`, `petrillo.png`, `elwyn.png`, `aitor-murillo.png`, `108-supply.png`.
-- Log mentah pengukuran (`probe.jsonl`: font, resource, byte, lib, anims; `deep.jsonl`: desktop, 390 px, tanpa JS) ada di workspace kartu `t_0b8ae991` di VM100 (tidak di-commit ke repo; bisa disalin bila diminta).
+- Log mentah pengukuran (`probe.jsonl`: font, resource, byte, lib, anims; `deep.jsonl`: desktop, 390 px, tanpa JS) ada di workspace kartu `t_0b8ae991` di VM otak (tidak di-commit ke repo; bisa disalin bila diminta).
 - Catatan kejujuran: 5 screenshot tertangkap saat transisi/loader (A3, B2, C2 counter, E3, E5) dan satu (`huy-phan.png`, huyml.co) selalu hitam karena gerbang masuk Framer yang tidak saya tembus — **saya tidak menjadikan tampilan akhir mereka sebagai klaim**.
 
 ### Daftar periksa sebelum rupa mendesain (diserahkan ke kartu redesign)

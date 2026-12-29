@@ -5,8 +5,8 @@
 | Versi | v1.5 — 2026-12-28 (v1.4: 2026-12-28; v1.3: 2026-12-22; v1.2: 2026-12-22; v1.1: 2026-12-22; v1: 2026-12-22) |
 | Penulis | karta (kartu kanban `t_33571316`; amandemen v1.2 `t_20d9b960`; v1.3 `t_985415aa`; v1.4 `t_7ec1c1a6`; v1.5 `t_8077826e`; revisi pasca-audit `t_2016b7df`) |
 | Repo | `LIinz27/portfolio` (publik, GitHub) |
-| Folder kerja | `~/projects/portofolio` di VM103 (`dev-server`, 192.168.11.103) |
-| Sumber fakta | CV `/home/liinz/vault/Projects/karier/cv/cv-dasril-2026-12.md` (status draf); `gh repo list LIinz27` (2026-12-22); `docs/design.md` v4 (r2-3+ TERANG CAIR+, 2026-12-28); `docs/desain-r2-plus.md` v1 §2/§6 (spesifikasi r2-3+, 20 interaksi) + `docs/desain-r2.md` §4 (token r2-3); `docs/adr.md` v1.5 |
+| Folder kerja | `~/projects/portofolio` di VM dev |
+| Sumber fakta | CV vault privat (`Projects/karier/cv/cv-dasril-2026-12.md`, status draf); `gh repo list LIinz27` (2026-12-22); `docs/design.md` v4 (r2-3+ TERANG CAIR+, 2026-12-28); `docs/desain-r2-plus.md` v1 §2/§6 (spesifikasi r2-3+, 20 interaksi) + `docs/desain-r2.md` §4 (token r2-3); `docs/adr.md` v1.5 |
 | Revisi v1.5 | Desain diganti **r2-3+ TERANG CAIR+** (ADR-14): **tema terang saja** (satu palet gading), kanvas **medan cair WebGL mentah** + GSAP 3.15.1 core/ScrollTrigger/SplitText, **20 interaksi**, halaman error **tetap 6 kode** dengan traceroute **5 hop** + tombol Putar ulang. F-15 diganti (tema terang); aturan animasi + tema baru; library: Lenis + Three.js dilepas; foto tetap tidak dipakai di r2-3+; konten: kartu proyek ke-6 Hyundai MKS → Situs Portofolio. **Angka CV tidak berubah.** |
 | Revisi v1.5 (pasca-audit, 28 Des 2026) | **G-06 LULUS** setelah audit ulang `t_80f29b59` (`docs/audit-r2-k1-ulang.md`, putusan **LULUS DENGAN CATATAN**, 0 bloker, 2 catatan): 0 elemen <44×44 di 390 & 1440; catatan **U-1** (`.skl` tumpang tindih) & **U-2** (`.prj.dim` .72) ditutup `1191826` (`t_37894c78`); interaksi **#17 kursor cincin dicabut** atas perintah Sir (`4d857d7`, `t_ebcbbfa1`) → situs memakai 19 interaksi. B2/C1/C2/C5/C6/C8 tertutup (`2ced028`). **Angka CV tidak berubah.** |
 | Revisi v1.4 | Sir memilih **K1 KONSTELASI HOP**, mode gelap saja (toggle terang/gelap dilepas); batasan lama dicabut atas perintah Sir 24 Des 2026; halaman error 6 kode (403/404/410/500/502/503) + batas Cloudflare Free; library vendor (GSAP 3.15.1, Lenis 1.3.32, Three.js 0.188.0) + build step esbuild. **Angka CV tidak berubah.** (Mayoritas isi v1.4 — tema gelap K1 — **digantikan v1.5**.) |
@@ -154,7 +154,7 @@ Atribut HTML proyek: `data-slug` (kedaiin, pc-monitor, sceatt, race-engineer, co
 
 ## 5. ADR
 
-Ringkas: ADR-01 statis tanpa framework · ADR-02 homelab VM101 + Cloudflare Tunnel · ADR-03 dua halaman per bahasa · ADR-04 proyek dikurasi manual · ADR-05 CV HTML + PDF statis · ADR-06 alamat publik menunggu domain tetap · ADR-07 animasi tanpa library (JS vanilla — **digantikan ADR-11/12**) · ADR-08 tetap statis tanpa build step (**digantikan ADR-12**) · ADR-09 dua mode dengan token semantik + toggle (**digantikan ADR-10**) · ADR-10 K1 KONSTELASI HOP dipilih, mode gelap saja (**digantikan ADR-14**) · ADR-11 pencabutan batasan lama (24 Des 2026) · ADR-12 vendor library + build step esbuild (**sebagian dicatat ADR-14**: Lenis + Three dilepas; GSAP + build step tetap) · ADR-13 halaman error via nginx `error_page` + batas Cloudflare Free · **ADR-14 r2-3+ TERANG CAIR+ dipilih, terang saja — menggantikan ADR-10**. Uraian lengkap: [`adr.md`](adr.md).
+Ringkas: ADR-01 statis tanpa framework · ADR-02 homelab VM app + Cloudflare Tunnel · ADR-03 dua halaman per bahasa · ADR-04 proyek dikurasi manual · ADR-05 CV HTML + PDF statis · ADR-06 alamat publik menunggu domain tetap · ADR-07 animasi tanpa library (JS vanilla — **digantikan ADR-11/12**) · ADR-08 tetap statis tanpa build step (**digantikan ADR-12**) · ADR-09 dua mode dengan token semantik + toggle (**digantikan ADR-10**) · ADR-10 K1 KONSTELASI HOP dipilih, mode gelap saja (**digantikan ADR-14**) · ADR-11 pencabutan batasan lama (24 Des 2026) · ADR-12 vendor library + build step esbuild (**sebagian dicatat ADR-14**: Lenis + Three dilepas; GSAP + build step tetap) · ADR-13 halaman error via nginx `error_page` + batas Cloudflare Free · **ADR-14 r2-3+ TERANG CAIR+ dipilih, terang saja — menggantikan ADR-10**. Uraian lengkap: [`adr.md`](adr.md).
 
 ---
 
@@ -183,7 +183,7 @@ Ringkas: ADR-01 statis tanpa framework · ADR-02 homelab VM101 + Cloudflare Tunn
 
 ## 7. Gerbang angka
 
-Diukur di mesin build (VM103) atau lewat tunnel, bukan diklaim dari ingatan. Ambang harus dipenuhi semua sebelum `LULUS`.
+Diukur di mesin build (VM dev) atau lewat tunnel, bukan diklaim dari ingatan. Ambang harus dipenuhi semua sebelum `LULUS`.
 
 | # | Gerbang | Cara ukur | Ambang |
 |---|---|---|---|
@@ -225,13 +225,13 @@ Gerbang L2 (F-09..F-12) hanya diukur kalau fiturnya dikerjakan; tidak boleh menu
 | Hal | Status per 2026-12-28 |
 |---|---|
 | Repo `LIinz27/portfolio` | `main` per 28 Des memuat r2-3+ TERANG CAIR+ (`5b4b2b2` redesign + `dadb067` + `84e6ffc` + `47bbc11`), fix audit (`2ced028` + `1191826` U-1/U-2), pencabutan kursor #17 (`4d857d7`), + dokumen v1.5 ini; sebelumnya K1 (`83597c0`, `2afd13c`, `3ee5caf`) kini jadi sejarah; `fcf8faa` (nginx `error_page`), `099c353` (`tools/` + `docs/` tidak disajikan) |
-| `docs/` | `design.md` **v4 (TERANG CAIR+)**; `spec.md` **v1.5**; `adr.md` **v1.5** (ADR-14 baru); `audit-r2-k1.md` + `audit-r2-k1-ulang.md` (laporan audit; ada di `docs/` VM103, belum di-commit); `desain-r2-plus.md` v1; `desain-r2.md` v1; `riset-r2.md`; `mockup/r2-3-plus.html` + `-error.html`; dokumen K1 (`desain-interaktif.md`, `riset-interaktif.md`, audit K1) arsip sejarah |
+| `docs/` | `design.md` **v4 (TERANG CAIR+)**; `spec.md` **v1.5**; `adr.md` **v1.5** (ADR-14 baru); `audit-r2-k1.md` + `audit-r2-k1-ulang.md` (laporan audit; ada di `docs/` VM dev, belum di-commit); `desain-r2-plus.md` v1; `desain-r2.md` v1; `riset-r2.md`; `mockup/r2-3-plus.html` + `-error.html`; dokumen K1 (`desain-interaktif.md`, `riset-interaktif.md`, audit K1) arsip sejarah |
 | Kode situs | 6 halaman utama + 6 halaman error; tema terang saja; GSAP trio vendor lokal (`assets/vendor/`); shader `assets/js/fl.js` (WebGL mentah); `assets/js/err.js`; generator `tools/gen.py`; build vendor `tools/build-vendor.sh` |
 | Yang belum lulus | **Tidak ada bloker per 28 Des 2026**: audit ulang `t_80f29b59` **LULUS DENGAN CATATAN** (0 bloker); U-1/U-2 ditutup `1191826`. G-04, G-06, G-09, G-13, G-14, G-15, G-16 (statis + 404/403 live), G-17, G-18 lulus di audit/audit ulang. Sisa catatan: C3 (cache URL tanpa `?h=`), C4 (PDF Prokerna dikompres), C7 (410/500/502/503 hanya statis), U-3 info (`fl.js` loader tanpa `onerror`) |
 | Audit | **Awal: TOLAK — 2 bloker, 8 catatan** (audit sela `t_550c430b`, 2026-12-28, laporan `docs/audit-r2-k1.md`): **B1** target sentuh <44×44 (G-06), **B2** kontras hover `.prj-link` 2,23:1; catatan C1–C8. **Audit ulang: LULUS DENGAN CATATAN — 0 bloker, 2 catatan** (sela, `t_80f29b59`, 28 Des 2026, `docs/audit-r2-k1-ulang.md`, atas fix `2ced028`): B1 **0 elemen <44×44** (390 & 1440, 6 halaman + 404 + overlay), B2 **11,22:1**, C1/C2/C5/C6/C8 tertutup; catatan U-1 (`.skl` bertumpuk 18 px, area efektif 28 px) & U-2 (`.prj.dim` .93 tak terlihat) → ditutup `1191826`; U-3 info. Kursor #17 dicabut `4d857d7` atas perintah Sir 28 Des 2026 |
 | nginx `error_page` 6 kode | Terpasang 2026-12-28 (`t_54af6583` bumi, commit `fcf8faa`): `error_page` 6 kode → file `internal` + header keamanan + `X-Robots-Tag: noindex`. Uji lokal (28 Des, sebelum r2-3+): status sesuai kode; edge: 403/410/500/503/404 lolos, **502 dari origin diganti halaman Cloudflare (16 B)** — batas Free. Uji ulang di audit r2-3+ |
 | CV | Angka CV tidak diubah v1.5; PDF `assets/cv/cv-dasril-2026-12.pdf` 71.039 B (200) |
-| VM101 app-server | nginx menyajikan situs; `cloudflared` tunnel aktif untuk `dasril.my.id` |
+| VM app | nginx menyajikan situs; `cloudflared` tunnel aktif untuk `dasril.my.id` |
 | Domain | `dasril.my.id` aktif |
 | Foto | Tidak dipakai di r2-3+ (sejak r2-3); file `profil-2026-12.jpeg` ada di vault |
 | Repo privat | 8 dari 22 repo di akun; tidak ditampilkan dan tidak disebut namanya di dokumen publik ini |

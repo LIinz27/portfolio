@@ -30,11 +30,11 @@ out = rep(out, '</style>', '\n/* ===== r2-3+ error ===== */\n' + css + '\n</styl
 SHEETS = {
  'id': '''      <div class="err-sheet">
         <div class="tr-head"><h2>Rute paket di jaringan</h2><button type="button" class="tr-replay" data-replay>Putar ulang</button></div>
-        <ol class="trace" data-trace aria-label="Traceroute lima hop: peramban, edge Cloudflare, tunnel cloudflared, nginx VM101, berkas statis">
+        <ol class="trace" data-trace aria-label="Traceroute lima hop: peramban, edge Cloudflare, tunnel cloudflared, nginx (VM app), berkas statis">
           <li><button type="button" class="hop" data-hop="1"><span class="dot">1</span><span class="hn">peramban</span></button></li>
           <li><button type="button" class="hop" data-hop="2"><span class="dot">2</span><span class="hn">edge Cloudflare</span></button></li>
           <li><button type="button" class="hop" data-hop="3"><span class="dot">3</span><span class="hn">tunnel cloudflared</span></button></li>
-          <li><button type="button" class="hop" data-hop="4"><span class="dot">4</span><span class="hn">nginx (VM101)</span></button></li>
+          <li><button type="button" class="hop" data-hop="4"><span class="dot">4</span><span class="hn">nginx (VM app)</span></button></li>
           <li><button type="button" class="hop" data-hop="5"><span class="dot">5</span><span class="hn">berkas statis</span></button></li>
         </ol>
         <p class="tr-tip mono" role="status" aria-live="polite">klik hop untuk label</p>
@@ -43,11 +43,11 @@ SHEETS = {
       </div>''',
  'en': '''      <div class="err-sheet">
         <div class="tr-head"><h2>Packet route across the network</h2><button type="button" class="tr-replay" data-replay>Replay</button></div>
-        <ol class="trace" data-trace aria-label="Five-hop traceroute: browser, Cloudflare edge, cloudflared tunnel, nginx VM101, static file">
+        <ol class="trace" data-trace aria-label="Five-hop traceroute: browser, Cloudflare edge, cloudflared tunnel, nginx (VM app), static file">
           <li><button type="button" class="hop" data-hop="1"><span class="dot">1</span><span class="hn">browser</span></button></li>
           <li><button type="button" class="hop" data-hop="2"><span class="dot">2</span><span class="hn">Cloudflare edge</span></button></li>
           <li><button type="button" class="hop" data-hop="3"><span class="dot">3</span><span class="hn">cloudflared tunnel</span></button></li>
-          <li><button type="button" class="hop" data-hop="4"><span class="dot">4</span><span class="hn">nginx (VM101)</span></button></li>
+          <li><button type="button" class="hop" data-hop="4"><span class="dot">4</span><span class="hn">nginx (VM app)</span></button></li>
           <li><button type="button" class="hop" data-hop="5"><span class="dot">5</span><span class="hn">static file</span></button></li>
         </ol>
         <p class="tr-tip mono" role="status" aria-live="polite">click a hop for its label</p>

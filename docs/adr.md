@@ -44,28 +44,28 @@ Format tiap ADR: **Konteks → Opsi → Keputusan → Alasan → Alternatif yang
 
 ---
 
-## ADR-02: Hosting homelab VM101 + Cloudflare Tunnel vs port forward vs Vercel/GitHub Pages
+## ADR-02: Hosting homelab VM app + Cloudflare Tunnel vs port forward vs Vercel/GitHub Pages
 
 **Status:** Diterima.
 
-**Konteks.** VM101 `app-server` (192.168.11.101, Ubuntu 24.04.3 LTS, Docker aktif) milik Sir. Saat dicek 2026-12-22: tidak ada listener di port 80/443, `cloudflared` belum terpasang. Koneksi internet rumah memakai IP publik dinamis — terukur 2026-12-22 dari VM101 dan VM100, nilainya sengaja tidak dicatat di dokumen publik ini dan berubah antar pengukuran (dua pembacaan ±7 menit terpisah, oktet terakhir berbeda); status CGNAT tidak diverifikasi. Membuka port ke rumah adalah risiko tersendiri. Domain menyusul. Membuat situs ini hidup di homelab sekaligus **membuktikan** niche "network & infra". Catatan desain sebelumnya (2026-12-21): Tailscale Funnel + domain sendiri menghasilkan sertifikat TLS yang tidak cocok.
+**Konteks.** VM app (Ubuntu 24.04.3 LTS, Docker aktif) milik Sir. Saat dicek 2026-12-22: tidak ada listener di port 80/443, `cloudflared` belum terpasang. Koneksi internet rumah memakai IP publik dinamis — terukur 2026-12-22 dari VM app dan VM otak, nilainya sengaja tidak dicatat di dokumen publik ini dan berubah antar pengukuran (dua pembacaan ±7 menit terpisah, oktet terakhir berbeda); status CGNAT tidak diverifikasi. Membuka port ke rumah adalah risiko tersendiri. Domain menyusul. Membuat situs ini hidup di homelab sekaligus **membuktikan** niche "network & infra". Catatan desain sebelumnya (2026-12-21): Tailscale Funnel + domain sendiri menghasilkan sertifikat TLS yang tidak cocok.
 
 **Opsi.**
-1. Homelab VM101 di belakang **Cloudflare Tunnel** (`cloudflared`, outbound saja).
-2. Port forward router → VM101:80/443.
+1. Homelab VM app di belakang **Cloudflare Tunnel** (`cloudflared`, outbound saja).
+2. Port forward router → VM app:80/443.
 3. Vercel / GitHub Pages.
 4. Tailscale Funnel + domain sendiri.
 
-**Keputusan.** Opsi 1. Situs disajikan web server statis di VM101 (nginx/caddy, diputuskan di kartu deploy), diakses lewat Cloudflare Tunnel ke domain.
+**Keputusan.** Opsi 1. Situs disajikan web server statis di VM app (nginx/caddy, diputuskan di kartu deploy), diakses lewat Cloudflare Tunnel ke domain.
 
 **Alasan.**
 - Tidak ada port yang dibuka di router: `cloudflared` membuat koneksi keluar, jadi tidak ada listener publik dari rumah.
 - TLS dan cache ditangani Cloudflare; domain bisa menyusul tanpa mengubah arsitektur.
 - Situs ini jadi bukti langsung kemampuan infra (pembaca bisa melihat catatan homelab di proyek).
-- Port 80/443 masih kosong di VM101, jadi tidak bentrok dengan stack media yang sudah jalan (diverifikasi `ss -ltnp`).
+- Port 80/443 masih kosong di VM app, jadi tidak bentrok dengan stack media yang sudah jalan (diverifikasi `ss -ltnp`).
 
 **Alternatif yang ditolak.**
-- **Port forward:** mengekspos VM101 ke internet, bergantung pada IP dinamis, dan memindahkan beban TLS/keamanan ke rumah. Ditambah lagi stack media lain berbagi host yang sama.
+- **Port forward:** mengekspos VM app ke internet, bergantung pada IP dinamis, dan memindahkan beban TLS/keamanan ke rumah. Ditambah lagi stack media lain berbagi host yang sama.
 - **Vercel/GitHub Pages:** gratis dan andal, tapi tidak menunjukkan kemampuan infra dan memakai pihak ketiga untuk hal yang bisa dikerjakan sendiri. Juga bertentangan dengan niat memakai homelab. (Mirror ke Cloudflare Pages tetap di backlog sebagai jaring pengaman dengan pemicu "homelab mati > 24 jam dua kali dalam 30 hari".)
 - **Tailscale Funnel + domain sendiri:** sertifikat TLS tidak cocok untuk domain kustom (catatan 2026-12-21).
 
@@ -170,7 +170,7 @@ Format tiap ADR: **Konteks → Opsi → Keputusan → Alasan → Alternatif yang
 2. Beli/daftar domain dulu, baru deploy publik.
 3. Deploy tanpa domain via IP lokal saja (hanya untuk uji internal).
 
-**Keputusan.** Opsi 3 untuk uji internal (VM101 diakses dari LAN/Tailscale), lalu Opsi 2 untuk publik. Situs tidak dicantumkan di lamaran sebelum domain tetap aktif.
+**Keputusan.** Opsi 3 untuk uji internal (VM app diakses dari LAN/Tailscale), lalu Opsi 2 untuk publik. Situs tidak dicantumkan di lamaran sebelum domain tetap aktif.
 
 **Alasan.**
 - URL `trycloudflare` bersifat sementara dan tidak layak dicetak di CV atau lamaran.
@@ -317,7 +317,7 @@ Format tiap ADR: **Konteks → Opsi → Keputusan → Alasan → Alternatif yang
 **Konteks.** Batasan v1–v1.3: nol request ke domain luar saat muat (F-08, G-02), tanpa library/CDN (ADR-07), beranda ≤100 KB dan tanpa build step (ADR-08, G-09), tanpa foto (`spec.md` §3). Sir 24 Des 2026 meminta situs dibuat lebih interaktif dan **mencabut** batasan itu — tercatat di kartu riset `t_8b1dcb17` ("BATASAN LAMA SUDAH DILEPAS ATAS PERINTAH SIR (24 Des 2026)") dan kartu desain `t_c1efbac8`; catatan "dicabut" ditulis juga di `riset-interaktif.md` v2.
 
 **Opsi.**
-1. Cabut semua batasan lama; ongkos/berat dilaporkan sebagai informasi, bukan larangan; realitas teknis (hosting statis VM101 + Cloudflare Tunnel) tetap.
+1. Cabut semua batasan lama; ongkos/berat dilaporkan sebagai informasi, bukan larangan; realitas teknis (hosting statis VM app + Cloudflare Tunnel) tetap.
 2. Tetap memakai batasan lama (tanpa library, ≤100 KB) untuk desain baru.
 3. Cabut tanpa batas sama sekali (tanpa target berat/reduced-motion sama sekali).
 
@@ -343,7 +343,7 @@ Format tiap ADR: **Konteks → Opsi → Keputusan → Alasan → Alternatif yang
 
 **Status:** Diterima (2026-12-28) — **sebagian dicatat ADR-14**: Lenis 1.3.32 dan Three.js 0.188.0 dilepas (r2-3+ tidak memakainya); yang tetap berlaku: library di-vendor lokal + build step esbuild, kini untuk GSAP trio saja.
 
-**Konteks.** K1 butuh timeline/scroll (GSAP ScrollTrigger + SplitText), smooth scroll (Lenis), dan kanvas 3D (Three.js). Mockup memakai CDN jsDelivr: Three.js 0.188.0 di sana 420,4 KB gzip (modul penuh), tree-shake ±134,8 KB. Situs di-host statis di VM101 di belakang Cloudflare Tunnel; `desain-interaktif.md` §9.2/§10 menyarankan vendor + bundle untuk produksi. Batasan lama sudah dicabut (ADR-11).
+**Konteks.** K1 butuh timeline/scroll (GSAP ScrollTrigger + SplitText), smooth scroll (Lenis), dan kanvas 3D (Three.js). Mockup memakai CDN jsDelivr: Three.js 0.188.0 di sana 420,4 KB gzip (modul penuh), tree-shake ±134,8 KB. Situs di-host statis di VM app di belakang Cloudflare Tunnel; `desain-interaktif.md` §9.2/§10 menyarankan vendor + bundle untuk produksi. Batasan lama sudah dicabut (ADR-11).
 
 **Opsi.**
 1. CDN runtime (jsDelivr) seperti mockup — versi dipin di URL.
@@ -355,7 +355,7 @@ Format tiap ADR: **Konteks → Opsi → Keputusan → Alasan → Alternatif yang
 
 **Alasan.**
 - Tanpa CDN runtime: tidak bergantung pihak ketiga saat halaman dibuka; versi terpin di repo; bisa diaudit dengan `wc -c`.
-- Tree-shake: Three 555.610 B mentah → 138.287 B gzip (dari 420,4 KB paket penuh CDN); total `assets/vendor/` 195.358 B gzip-9 (terukur 2026-12-28, VM103).
+- Tree-shake: Three 555.610 B mentah → 138.287 B gzip (dari 420,4 KB paket penuh CDN); total `assets/vendor/` 195.358 B gzip-9 (terukur 2026-12-28, VM dev).
 - Hasil build ikut repo → deploy statis apa adanya, runtime tanpa Node; situs tetap bisa dibuka tanpa build (ADR-01).
 - Satu sumber konten → 12 file dihasilkan `tools/gen.py`; mengubah teks tidak perlu menyunting 12 HTML.
 
@@ -376,7 +376,7 @@ Format tiap ADR: **Konteks → Opsi → Keputusan → Alasan → Alternatif yang
 
 **Status:** Diterima (2026-12-28; rentang kartu 28–29 Des 2026).
 
-**Konteks.** Sir meminta lingkup semua halaman mencakup **403, 404, 410, 500, 502, 503** dengan sistem desain yang sama dengan halaman utama (bukan konsep terpisah; 1 aksen). Situs statis di nginx VM101 di belakang Cloudflare Tunnel; `error_page 404` sudah ada sejak sebelum K1. Riset `riset-interaktif.md` §12 mencatat: Cloudflare Free tidak bisa memakai halaman error sendiri untuk 502/503 yang lahir di edge (tunnel mati) — pengunjung melihat halaman Cloudflare 1033 (Error 1033), dan Error Pages Cloudflare tidak berlaku untuk 500/501/503/505. 3 dari 12 situs referensi salah soft-404 (404 mengembalikan 200).
+**Konteks.** Sir meminta lingkup semua halaman mencakup **403, 404, 410, 500, 502, 503** dengan sistem desain yang sama dengan halaman utama (bukan konsep terpisah; 1 aksen). Situs statis di nginx (VM app) di belakang Cloudflare Tunnel; `error_page 404` sudah ada sejak sebelum K1. Riset `riset-interaktif.md` §12 mencatat: Cloudflare Free tidak bisa memakai halaman error sendiri untuk 502/503 yang lahir di edge (tunnel mati) — pengunjung melihat halaman Cloudflare 1033 (Error 1033), dan Error Pages Cloudflare tidak berlaku untuk 500/501/503/505. 3 dari 12 situs referensi salah soft-404 (404 mengembalikan 200).
 
 **Opsi.**
 1. Enam file statis di path akar, satu templat; nginx `error_page` memetakan tiap kode ke file-nya, `location` file-nya `internal`.
@@ -415,7 +415,7 @@ Implementasi file: `83597c0` (`t_e761c8c2`); pemasangan nginx: kartu `t_54af6583
 - Naik ke paket Cloudflare berbayar = satu-satunya cara menampilkan halaman sendiri untuk 502/503 edge; keputusan itu belum diambil.
 - Temuan uji 2026-12-28: lewat edge Cloudflare Free, **502 yang keluar dari origin pun** diganti halaman Cloudflare (16 B); hanya 403/410/500/503/404 yang menampilkan templat kita. Dicatat di `docs/DEPLOY.md`.
 
-**Catatan (2026-12-28, ADR-14).** Sejak r2-3+ aksen traceroute di halaman error menjadi **5 hop** (peramban → edge Cloudflare → tunnel cloudflared → nginx VM101 → berkas statis) + tombol **Putar ulang**; 6 kode dan konfigurasi nginx `error_page` tidak berubah. File error 6.169–6.278 B; hop berhenti per kode: 403→2, 404/410→4, 500/503→5, 502→3.
+**Catatan (2026-12-28, ADR-14).** Sejak r2-3+ aksen traceroute di halaman error menjadi **5 hop** (peramban → edge Cloudflare → tunnel cloudflared → nginx (VM app) → berkas statis) + tombol **Putar ulang**; 6 kode dan konfigurasi nginx `error_page` tidak berubah. File error 6.169–6.278 B; hop berhenti per kode: 403→2, 404/410→4, 500/503→5, 502→3.
 
 ---
 

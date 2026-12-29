@@ -160,7 +160,7 @@ BODY[("home", "id")] = """\
 </div></section><section class="sec wrap" data-sec="konsol">
   <div class="sec-h"><h2 class="h2">Konsol</h2><span class="mono">3 perintah</span></div>
   <div class="term" data-term>
-    <div class="term-top" aria-hidden="true"><i></i><i></i><i></i><span>dasril@vm101 ~</span></div>
+    <div class="term-top" aria-hidden="true"><i></i><i></i><i></i><span>dasril@web ~</span></div>
     <div class="term-out" role="log" aria-live="polite" aria-label="Keluaran konsol"><span class="ln dim">Ketik <span class="ok">help</span> untuk daftar perintah, atau klik salah satu tombol di bawah.</span></div>
     <form class="term-in" autocomplete="off">
       <label for="tin-id">$</label>
@@ -257,7 +257,7 @@ BODY[("home", "en")] = """\
 </div></section><section class="sec wrap" data-sec="konsol">
   <div class="sec-h"><h2 class="h2">Console</h2><span class="mono">3 commands</span></div>
   <div class="term" data-term>
-    <div class="term-top" aria-hidden="true"><i></i><i></i><i></i><span>dasril@vm101 ~</span></div>
+    <div class="term-top" aria-hidden="true"><i></i><i></i><i></i><span>dasril@web ~</span></div>
     <div class="term-out" role="log" aria-live="polite" aria-label="Console output"><span class="ln dim">Type <span class="ok">help</span> for the command list, or click one of the buttons below.</span></div>
     <form class="term-in" autocomplete="off">
       <label for="tin-en">$</label>

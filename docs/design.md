@@ -4,7 +4,7 @@
 |---|---|
 | Versi | **v4 — 2026-12-28 (TERANG CAIR+ · r2-3+)**. Menggantikan v3 (K1 KONSTELASI HOP) — ringkasannya di §8. |
 | Penulis | karta (`t_8077826e`). Desain: rupa — 3 kandidat putaran 2 (`t_9d3ec482`, `desain-r2.md`) dan perluasan 20 interaksi (`t_19551498`, `desain-r2-plus.md` v1); riset: nara (`t_63f204bb`, `riset-r2.md`); implementasi: laras (`t_5629c306`, commit `5b4b2b2` + `dadb067` + `84e6ffc` + `47bbc11`). |
-| Sumber kebenaran isi | `docs/spec.md` (v1.5), `docs/adr.md` (v1.5), CV vault `/home/liinz/vault/Projects/karier/cv/cv-dasril-2026-12.md` — **angka CV tidak diubah**. |
+| Sumber kebenaran isi | `docs/spec.md` (v1.5), `docs/adr.md` (v1.5), CV vault privat (`Projects/karier/cv/cv-dasril-2026-12.md`) — **angka CV tidak diubah**. |
 | Detail penuh r2-3+ | [`desain-r2-plus.md`](desain-r2-plus.md) §2 (20 interaksi: properti, durasi, fallback, a11y, byte) · §5 byte · §6 kontras · §7 bukti mockup · §9 risiko. Token dasar r2-3: [`desain-r2.md`](desain-r2.md) §4. |
 | Status | **TERANG CAIR+ (r2-3+) live di dasril.my.id.** Sir memilih r2-3 dari tiga kandidat putaran 2 (2026-12-28) lalu minta interaksi maksimal → `desain-r2-plus.md`. Terang saja (satu palet gading). Menggantikan K1 (ADR-14). |
 | Mockup | `docs/mockup/r2-3-plus.html` · `docs/mockup/r2-3-plus-error.html` (sumber `docs/mockup/r23plus-src/`) |
@@ -92,14 +92,14 @@ Semua kelas gerak hanya berlaku di bawah `html.js` / kelas yang ditambahkan JS �
 ### 1.6 Halaman error — satu templat, 6 kode, traceroute 5 hop
 
 - 6 file statis di path akar: `403.html` `404.html` `410.html` `500.html` `502.html` `503.html` (dibuat `tools/gen.py`). Satu templat: header/nav → kode besar → `<h1>` satu kalimat → paragraf → traceroute 5 hop → tombol **Putar ulang** → footer. `meta robots noindex`. Dua bahasa dalam satu file (`html[data-lang]` + span `.l-id`/`.l-en`; ID default tanpa JS). Semua path absolut (`/assets/…`, `/cv/`, `/proyek/`).
-- **Satu aksen: traceroute 5 hop** — peramban → edge Cloudflare → tunnel cloudflared → nginx VM101 → berkas statis. Hop menyala berurutan (±170 ms/hop), setiap hop `<button>` yang bisa difokus/hover dan menampilkan label + ms + status; status gagal `scale 1.14` berwarna amber. Tombol **Putar ulang** menjalankan ulang urutan.
+- **Satu aksen: traceroute 5 hop** — peramban → edge Cloudflare → tunnel cloudflared → nginx (VM app) → berkas statis. Hop menyala berurutan (±170 ms/hop), setiap hop `<button>` yang bisa difokus/hover dan menampilkan label + ms + status; status gagal `scale 1.14` berwarna amber. Tombol **Putar ulang** menjalankan ulang urutan.
 - ms per hop **ilustratif** (gambaran infrastruktur homelab), bukan hasil `mtr` — dicatat di `desain-r2-plus.md` §2.1.
 
 | Kode | Judul ID | Berhenti di hop | Label akhir ID |
 |---|---|---|---|
 | 403 | Firewall menolak permintaan ini. | 2 · edge Cloudflare | ditahan di gerbang |
-| 404 | Tidak ada rute ke alamat ini. | 4 · nginx (VM101) | berhenti di hop 4 |
-| 410 | Alamat ini sudah dihapus. | 4 · nginx (VM101) | node dimatikan |
+| 404 | Tidak ada rute ke alamat ini. | 4 · nginx (VM app) | berhenti di hop 4 |
+| 410 | Alamat ini sudah dihapus. | 4 · nginx (VM app) | node dimatikan |
 | 500 | Proses gagal di server. | 5 · berkas statis | paket berbalik |
 | 502 | Gateway tidak mendapat jawaban dari hulu. | 3 · tunnel cloudflared | hulu diam |
 | 503 | Layanan sedang tidak tersedia. | 5 · berkas statis | menunggu maintenance |
@@ -166,7 +166,7 @@ Rentang wajib 360–1920 px.
 
 ## 5. Angka terukur 2026-12-28 — audit sela `t_550c430b`
 
-**Putusan audit: TOLAK — 2 bloker, 8 catatan** (`docs/audit-r2-k1.md`, 2026-12-28). Sumber diperiksa: repo VM103 @ `47bbc11`, deploy VM101 `/srv/portofolio` (34/34 file sha256 sama), edge `dasril.my.id`; Chromium 145 headless (Playwright) + curl + ssh read-only. Perbaikan **belum** dikerjakan saat dokumen ini ditulis.
+**Putusan audit: TOLAK — 2 bloker, 8 catatan** (`docs/audit-r2-k1.md`, 2026-12-28). Sumber diperiksa: repo VM dev @ `47bbc11`, deploy VM app `/srv/portofolio` (34/34 file sha256 sama), edge `dasril.my.id`; Chromium 145 headless (Playwright) + curl + ssh read-only. Perbaikan **belum** dikerjakan saat dokumen ini ditulis.
 
 **Status akhir (audit ulang `t_80f29b59`, `docs/audit-r2-k1-ulang.md`, 28 Des 2026, atas fix `2ced028`): LULUS DENGAN CATATAN — 0 bloker, 2 catatan (U-1, U-2) + 1 info.** B1: 0 elemen <44×44 di 390 & 1440; B2: hover `.prj-link` 11,22:1; C1/C2/C5/C6/C8 tertutup. U-1/U-2 ditutup `1191826` (U-1 pitch 48 px, 0 tumpang tindih; U-2 `.prj.dim` .72, kontras terendah 4,73:1). Tabel di bawah = angka audit pertama (riwayat).
 
@@ -189,7 +189,7 @@ Rentang wajib 360–1920 px.
 | **Target sentuh gagal (B1)** | di 390 px: `/` 34/49 · `/en/` 34/49 · `/proyek/` 19/22 · `/en/projects/` 19/22 · `/cv/` 16/29 · `/en/cv/` 16/29 · 404 3/14; 1440 beranda 39/55. Ukuran: `.brand` 137×26, `.prj-link` 171×23, `.mail` 283×27, link github CV 207×15, `.chip` 94×40, `.prj-open` 82×40, `.cmdk-btn` 118×40, `.skl` 131×42, `.tcmd` 66×36, input terminal 36, `.tr-replay` 112×40, `.pal-in input` 32, `.lnk` "CV" error 19×44 | audit §5, B1 |
 | `prefers-reduced-motion` | `no-gl=true`, `#fl display:none`, `#cur display:none`, `.rv` 0, `.lead` opacity 1, statistik final, transisi 0s, scroll-behavior auto | audit §5 |
 | Header keamanan | HSTS 86400, `nosniff`, SAMEORIGIN, referrer-policy, permissions-policy; `X-Robots-Tag: noindex` di 404/403 | audit §7 |
-| Deploy = repo | 34/34 file sha256 sama (VM101 `/srv/portofolio`) | audit §7 |
+| Deploy = repo | 34/34 file sha256 sama (VM app `/srv/portofolio`) | audit §7 |
 | Cache aset | URL ber-hash (`?h=`) benar; URL **tanpa** `?h=` masih menyajikan 2 aset K1 lama (C3) — 0 dampak pengguna | audit C3 |
 | PDF sertifikat | 5/6 sha256 = vault; `prokerna-python-dasar.pdf` dikompres 461.775 B (vault 9.360.788 B) — C4 | audit §1, C4 |
 | Catatan lain | C2 `#proyek-constructor` → pageerror (hash tak dikenal, tanpa cek pemilikan); C5 `aria-label` h1 jadi "MuhammadDasril Asdar"; C6 `.prj.dim` 1,80:1 transien (sesuai desain); C8 `fl.js` tetap diunduh di 390 walau shader mati | audit C2/C5/C6/C8 |

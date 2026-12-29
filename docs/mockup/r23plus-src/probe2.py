@@ -3,10 +3,10 @@
 kursor, magnet, tilt, hover huruf, salin email dengan klik nyata.
 Pakai: python3 tools/probe2.py
 """
-import asyncio, base64, json, subprocess, time, pathlib, urllib.request, shutil
+import asyncio, base64, json, os, subprocess, time, pathlib, urllib.request, shutil
 from websockets.asyncio.client import connect
 
-CHROME = '/home/liinz/.hermes/tools/chromium-1208/chrome-linux64/chrome'
+CHROME = os.environ.get('CHROME_BIN', '/usr/bin/chromium')
 PORT = 9338
 ROOT = pathlib.Path(__file__).resolve().parents[3]   # akar repo
 SRCDIR = pathlib.Path(__file__).resolve().parent

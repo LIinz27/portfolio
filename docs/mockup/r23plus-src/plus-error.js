@@ -2,8 +2,8 @@
 (function(){
   var root = document.documentElement;
   var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var HOPS = {id: ['peramban', 'edge Cloudflare', 'tunnel cloudflared', 'nginx (VM101)', 'berkas statis'],
-              en: ['browser', 'Cloudflare edge', 'cloudflared tunnel', 'nginx (VM101)', 'static file']};
+  var HOPS = {id: ['peramban', 'edge Cloudflare', 'tunnel cloudflared', 'nginx (VM app)', 'berkas statis'],
+              en: ['browser', 'Cloudflare edge', 'cloudflared tunnel', 'nginx (VM app)', 'static file']};
   var MS = [0, 12, 21, 24, 26];
   var STOPS = {'403': 2, '404': 4, '410': 4, '500': 5, '502': 3, '503': 5};
   var state = {code: '404', lang: 'id'};

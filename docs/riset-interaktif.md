@@ -13,7 +13,7 @@
 
 **PEMBARUAN v2 (28 Des 2026) — dua perintah Sir yang masuk setelah v1 ditulis**
 
-1. **Batasan lama dicabut (perintah Sir 24 Des).** 0 request eksternal, tanpa library/CDN, beranda ≤100 KB, tanpa foto, reduced-motion wajib — semuanya **tidak berlaku lagi** untuk desain baru. Semua pola "mahal" di §3(c) dan baris "jangan" di §7 sekarang **boleh**; lisensi, ukuran terukur, contoh, dan risiko ada di §11. Yang tetap berlaku hanya realitas hosting: statis di VM101 lewat Cloudflare Tunnel; build step boleh; CDN boleh.
+1. **Batasan lama dicabut (perintah Sir 24 Des).** 0 request eksternal, tanpa library/CDN, beranda ≤100 KB, tanpa foto, reduced-motion wajib — semuanya **tidak berlaku lagi** untuk desain baru. Semua pola "mahal" di §3(c) dan baris "jangan" di §7 sekarang **boleh**; lisensi, ukuran terukur, contoh, dan risiko ada di §11. Yang tetap berlaku hanya realitas hosting: statis di VM app lewat Cloudflare Tunnel; build step boleh; CDN boleh.
 2. **Lingkup ditambah halaman error HTTP:** 404 NotFound, 403 Forbidden, 410 Gone, 500 Internal Server Error, 502 Bad Gateway, 503 Service Unavailable → 12 referensi terukur + aturan desain di §12. **Aturan Sir (tegas):** halaman error WAJIB memakai sistem desain yang sama dengan halaman utama yang dipilih nanti (token, font, header/footer, gerak yang sama) — bukan konsep terpisah; efek khas cukup **satu aksen** di dalam sistem itu.
 3. Bagian v1 tidak dihapus; kalimat larangan di §3(c), §6, §7, §8, §10 diberi catatan "dicabut". Angka [T] v1 tetap berlaku karena diukur di hari yang sama.
 4. Tiga arah BERAT bernama + ringkasan 10 baris versi baru ada di §13 dan §14.
@@ -36,7 +36,7 @@ tanpa foto.
 
 ## 1. Metode, dan apa yang tidak bisa saya pastikan
 
-**Tiga lapis pengukuran, semua 2026-12-28 dari VM100.**
+**Tiga lapis pengukuran, semua 2026-12-28 dari VM otak.**
 
 1. **Statis** — unduh HTML + semua CSS same-origin + semua JS same-origin (`requests` 2.34, UA Chrome 131), lalu hitung: deklarasi `transition`/`animation`, nilai durasi, sebaran `cubic-bezier()`, nama `@keyframes`, pola di JS (`IntersectionObserver`, `requestAnimationFrame`, `pointermove`, `matchMedia`, `prefers-reduced-motion`, `animation-timeline`, nama library). [T]
 2. **Browser** — Chromium headless (browser-use), viewport **780×437**, tunggu 2,5 detik setelah load: jumlah & `transferSize` resource (`performance.getEntriesByType('resource')`), origin luar, animasi yang sedang berjalan (`document.getAnimations()`), jumlah elemen ber-`transition` (`getComputedStyle`), kontrol interaktif (`button`, `a[href]`, `details`, `input`, `[aria-expanded]`, `canvas`, `video`), dan aturan CSS same-origin (`document.styleSheets`). [T]
@@ -171,7 +171,7 @@ Semua ide memakai bahan yang sudah ada di situs: topologi SVG (12 node, 10 garis
 | 2 | **Cek jaringan** — tombol "Cek jaringan" menjalankan `performance.getEntriesByType('resource')` lalu menampilkan "N permintaan, 0 origin luar, ±X KB" | ~12 baris; hasil dihitung saat diklik, bukan angka karangan | a | Angka berasal dari browser pembaca sendiri; `aria-live`; sediakan fallback "tidak didukung" | ✅ (paling jujur untuk tema ini) |
 | 3 | **Filter proyek per domain** — Semua / Infra / Web / Tooling; hitungan "3/6" | `hidden` + `aria-pressed`; ~20 baris (pola ryodgie: 28→15) | a | Tanpa JS semua tampil; tombol tidak dihapus | ✅ |
 | 4 | **Salin email** dengan status "Email disalin" | `navigator.clipboard` + `aria-live`; ~12 baris (pola rauno) | a | `aria-live="polite"`; teks email bisa diseleksi manual | ✅ |
-| 5 | **Disclosure `<details>`** "Cara situs ini dikirim": Cloudflare Tunnel → nginx → VM101 (homelab) | HTML natif; 0 JS | a | `summary` ≥44 px; semua teks di DOM | ✅ |
+| 5 | **Disclosure `<details>`** "Cara situs ini dikirim": Cloudflare Tunnel → nginx → VM app (homelab) | HTML natif; 0 JS | a | `summary` ≥44 px; semua teks di DOM | ✅ |
 | 6 | **Peta lapisan (L1→L7)** — pilih lapisan → keahlian nyata di lapisan itu (fisik: crimping/CCTV; L2: MikroTik/MTCNA; L3: routing; L4–7: Linux/nginx/Laravel/Rust) | 7 tombol `aria-pressed` + 7 `<dl>`; JS show/hide; ~50 baris | b | Tanpa JS semua lapisan terbaca; panah kiri/kanan opsional | ✅ |
 | 7 | **Prompt terminal** — 4 perintah: `profil`, `sertifikasi`, `proyek`, `kontak`; output = teks nyata dari CV | Chip `<button>` + output `<pre>` yang sudah ada di DOM (`hidden`); efek ketik hanya setelah klik; ~35 baris | b | Lapisan ketik `aria-hidden`; reduced-motion = output langsung; Esc tidak diperlukan karena bukan modal | ✅ |
 | 8 | **Traceroute rail** — 5 hop (Profil → Pengalaman → Proyek → Sertifikasi → Kontak) menyala mengikuti scroll; klik = anchor | `IntersectionObserver` + 5 tautan nav; ~40 baris | b | `<nav aria-label>`; urutan DOM sama; sticky tidak menutupi judul (`scroll-margin-top`) | ✅ |
@@ -244,7 +244,7 @@ Nama ini baru; tidak memakai nama varian v1 yang ditolak (`varian-1-topologi`, `
 Light = palet P1 Editorial Ivory (`--bg #F3EFE6`, `--fg #191612`, `--accent #8E4F22`); Dark = palet P4 Charcoal Ivory (`--bg #0C0B09`, `--fg #F3EDE1`, `--accent #DCA96E`). Token, tipografi (Fraunces/Inter/IBM Plex Mono), dan 13 animasi A1–A12+A14 yang sudah ada **tidak diganti** — kelima arah menambah interaksi di atasnya.
 
 ### 6.1 **SINYAL HIDUP** — topologi jadi alat
-Struktur sekarang dipertahankan; SVG topologi di hero (12 node, 10 garis) berubah dari hiasan jadi kontrol: hover/fokus node menyorot jalurnya dan mengganti isi panel detail (MikroTik MTCNA, 100+ titik CCTV, 20–40 kasus PC, server homelab VM101/VM103), klik/tap mengunci pilihan; satu titik paket berjalan di jalur aktif 600 ms.
+Struktur sekarang dipertahankan; SVG topologi di hero (12 node, 10 garis) berubah dari hiasan jadi kontrol: hover/fokus node menyorot jalurnya dan mengganti isi panel detail (MikroTik MTCNA, 100+ titik CCTV, 20–40 kasus PC, server homelab VM app/VM dev), klik/tap mengunci pilihan; satu titik paket berjalan di jalur aktif 600 ms.
 Light: kartu ivory, garis ink, aksen `#8E4F22` pada jalur aktif. Dark: charcoal, garis `#8C8371`, jalur `#DCA96E`.
 Interaksi: node topologi (b), packet pulse (a), filter proyek (a), salin email (a), cek jaringan (a).
 **Ditolak:** kursor kustom, parallax >12 px, kinetic type, marquee cepat, preloader. Perkiraan tambahan: +1,8–2,6 KB gzip JS, +0,6 KB CSS [D].
@@ -315,7 +315,7 @@ Interaksi: pemilih lapisan (b), traceroute rail (b), reveal (sudah), filter proy
 
 > v2: target ≤100 KB **bukan syarat lagi**. Tabel ini berguna sebagai baseline; ongkos library terukur ada di §11.1 dan §11.3.
 
-Diukur dari repo di VM103, 2026-12-28 (`gzip -c`):
+Diukur dari repo di VM dev, 2026-12-28 (`gzip -c`):
 
 | Berkas | Mentah | gzip |
 |---|---|---|
@@ -411,7 +411,7 @@ Contoh lain (dari §2, sudah terukur): extrafazant 574 KB / 16 origin luar · 10
 
 ### 11.4 Yang tetap berlaku soal hosting (realitas, bukan larangan)
 
-- Situs akhir **statis** di VM101 lewat Cloudflare Tunnel (nginx). Library boleh: (a) di-vendor ke repo lewat build step (esbuild/Vite menggabung + meminify → file statis), atau (b) dimuat dari CDN saat runtime (menambah request eksternal; dulu dilarang, sekarang boleh — kalau dipakai, catat di dokumen).
+- Situs akhir **statis** di VM app lewat Cloudflare Tunnel (nginx). Library boleh: (a) di-vendor ke repo lewat build step (esbuild/Vite menggabung + meminify → file statis), atau (b) dimuat dari CDN saat runtime (menambah request eksternal; dulu dilarang, sekarang boleh — kalau dipakai, catat di dokumen).
 - Build step diperbolehkan; hasilnya tetap file statis tanpa server Node.
 - Ongkos/berat **dilaporkan**, tidak dipotong: baseline beranda 69,5 KB gzip + pilihan library (tabel 11.1) + media.
 
@@ -451,7 +451,7 @@ Sudah diukur, tidak masuk tabel: **Studio Freight 404** (404; 660 KB / 62 req, 7
 
 ### 12.3 Apa yang benar-benar bisa tampil di hosting kita (temuan penting)
 
-- **Sekarang:** nginx VM101 hanya punya `error_page 404 /404.html;` (docs/DEPLOY.md baris 86) dan `404.html` cuma 1.812 B — satu section + footer, **tanpa header/nav** dan tanpa `site.js`. Belum ada 403/410/500/502/503. [T: dibaca dari repo 2026-12-28]
+- **Sekarang:** nginx (VM app) hanya punya `error_page 404 /404.html;` (docs/DEPLOY.md baris 86) dan `404.html` cuma 1.812 B — satu section + footer, **tanpa header/nav** dan tanpa `site.js`. Belum ada 403/410/500/502/503. [T: dibaca dari repo 2026-12-28]
 - **Bisa:** nginx bisa melayani file statis untuk semua kode lewat `error_page 403 /403.html; error_page 410 /410.html;` dst. (kode yang diputuskan nginx sendiri — mis. `return 403`, `return 503` saat maintenance, `limit_req`). 403/410 bisa diuji lewat location sementara.
 - **Tidak bisa (atau terbatas):** kalau origin/tunnel mati, pengunjung melihat **halaman Cloudflare 1033** ("Cloudflare is currently unable to resolve it"), bukan halaman kita [K: developers.cloudflare.com/…/error-1033]. Custom Errors Cloudflare **hanya untuk paket berbayar — Free: No**; dan Error Pages Cloudflare tidak berlaku untuk status `500, 501, 503, 505` (Custom Error Rules bisa, juga berbayar) [K: developers.cloudflare.com/rules/custom-errors, diakses 2026-12-28].
 - **Artinya, jujur:** 404/403/410 (dan 503 maintenance dari nginx) bisa memakai desain kita. **502/503 yang lahir di edge Cloudflare saat tunnel mati tidak** — itu batas paket, bukan pilihan desain. 500 hanya relevan sebagai halaman kelengkapan/uji (situs statis tidak punya aplikasi yang crash).
@@ -518,5 +518,5 @@ Light: meja ivory, kabel ember. Dark: arsip gelap, kabel amber.
 6. Angka gerak terukur tetap dipakai: hover 120–180 ms, reveal 600–900 ms, hero ≤1,2 s, marquee 26–40 s, `--ease cubic-bezier(.16,1,.3,1)`; library tidak mengubah angka ini.
 7. Halaman error: **12 referensi terukur** — Kualo 404 (mini-game 4 canvas, 94 KB/6 req, ada pause & tombol suara), Josh W. Comeau 404 (flashlight + tombol "Disable flashlight effect", 348 KB/25 req), Dribbble 404 (jalan buntu → jelajah proyek), GitHub 404 (search + tautan status), MikroTik 404 (vendor jaringan, "this is not the place", 325 KB karena 3 font).
 8. Pelajaran teknis halaman error: Slack 404 949 KB karena 1 JPEG 922 KB; **3 dari 12 referensi mengembalikan status 200** (Discord, PlayStation, Dribbble — jangan ditiru); 404 kita harus 404 sungguhan.
-9. Desain halaman error: satu templat + satu aksen = garis traceroute dengan akhir berbeda (404 hop 4 diam, 403 ditolak firewall, 410 node dihapus, 500 paket balik error, 502 hulu diam, 503 maintenance). Catatan hosting: nginx VM101 baru punya `error_page 404`; Cloudflare Free tak bisa ganti halaman error edge (Custom Errors berbayar; Error Pages tak berlaku untuk 500/501/503/505) → 502/503 saat tunnel mati tetap halaman Cloudflare 1033.
+9. Desain halaman error: satu templat + satu aksen = garis traceroute dengan akhir berbeda (404 hop 4 diam, 403 ditolak firewall, 410 node dihapus, 500 paket balik error, 502 hulu diam, 503 maintenance). Catatan hosting: nginx (VM app) baru punya `error_page 404`; Cloudflare Free tak bisa ganti halaman error edge (Custom Errors berbayar; Error Pages tak berlaku untuk 500/501/503/505) → 502/503 saat tunnel mati tetap halaman Cloudflare 1033.
 10. Baseline beranda 69,5 KB gzip; +GSAP+ScrollTrigger → ±115 KB; +Three.js → ±205 KB (masih kecil vs bruno-simon 3.423 KB, Nintendo 404 1.567 KB, GitHub 404 1.529 KB). Saran untuk `rupa`: **KONSTELASI HOP dengan lapisan hemat SINYAL HIDUP**, lalu enam halaman error pakai templat §12.4.

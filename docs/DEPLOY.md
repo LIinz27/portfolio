@@ -1,24 +1,24 @@
-# DEPLOY — situs portofolio (VM101 + Cloudflare Tunnel)
+# DEPLOY — situs portofolio (VM app + Cloudflare Tunnel)
 
-Status per 2026-12-28: **web server nginx hidup di VM101 + tunnel `cloudflared-portofolio` enabled+active (tunnel remote-managed via token); `https://www.dasril.my.id/` 200 lewat tunnel; 404/403/410/500/502/503 dipetakan ke halaman error K1 lewat `error_page` (lihat bagian Halaman error kustom)**. Deploy satu pintu `bash tools/deploy.sh`; `tools/` dan `docs/` tidak disajikan publik (N1 audit ulang, commit `099c353`).
+Status per 2026-12-28: **web server nginx hidup di VM app + tunnel `cloudflared-portofolio` enabled+active (tunnel remote-managed via token); `https://www.dasril.my.id/` 200 lewat tunnel; 404/403/410/500/502/503 dipetakan ke halaman error K1 lewat `error_page` (lihat bagian Halaman error kustom)**. Deploy satu pintu `bash tools/deploy.sh`; `tools/` dan `docs/` tidak disajikan publik (N1 audit ulang, commit `099c353`).
 Domain `dasril.my.id` aktif di Cloudflare (NS `ali`/`toby.ns.cloudflare.com`). Tunnel diatur remote dari dashboard Cloudflare (ingress di sisi Cloudflare, **tanpa `config.yml`**; token di `/etc/cloudflared/tunnel.env`). DNS apex `@` dan `www` sama-sama CNAME proxied ke tunnel; HTTPS publik 200 untuk keduanya — uji apex lewat DoH / `curl --resolve` karena resolver lokal homelab kadang masih NODATA (lihat Troubleshooting).
 
 ## Prasyarat
 
 | Kebutuhan | Detail |
 |---|---|
-| Akses SSH ke VM101 | `ssh liinz@192.168.11.101`, user `liinz` punya sudo NOPASSWD; entri `~/.ssh/config` dengan `Host vm101` (lihat bagian 2) memudahkan rsync |
-| Mesin build | VM103 (`ssh dev`, `~/projects/portofolio`) — situs statis; build step esbuild hanya untuk bundle library vendor (ADR-12, `tools/build-vendor.sh`), hasil build ikut repo di `assets/vendor/`; yang dikirim ke VM101 = isi repo minus exclude `tools/deploy.sh` |
+| Akses SSH ke VM app | detail operasional di vault (privat) — alias Host di `~/.ssh/config` mesin deploy, lihat bagian 2 |
+| Mesin build | VM dev (`~/projects/portofolio`) — situs statis; build step esbuild hanya untuk bundle library vendor (ADR-12, `tools/build-vendor.sh`), hasil build ikut repo di `assets/vendor/`; yang dikirim ke VM app = isi repo minus exclude `tools/deploy.sh` |
 | Paket web server | `nginx-light` (apt, Ubuntu 24.04) → `/usr/sbin/nginx`, unit bawaan `nginx.service` ke `/lib/systemd/system/nginx.service`, port `:80` |
 | Binary cloudflared | paket deb resmi Cloudflare (`cloudflared-linux-amd64.deb`, versi saat ini 2026.12.2 → `/usr/bin/cloudflared`), atau binary static `cloudflared-linux-amd64` |
 | Akun Cloudflare + zone | akun Cloudflare dengan zone `dasril.my.id` aktif (nameserver sudah diarahkan ke Cloudflare); dibutuhkan hanya untuk tunnel + DNS |
-| rsync | di VM103 (`rsync` atau GNU tar/ssh sebagai cadangan), di VM101 untuk `--rsync-path="sudo rsync"` |
-| Tidak butuh | port forward router (tunnel = outbound), cert TLS di VM101 (TLS ditangani Cloudflare edge), Node/build tool di VM101 (build step esbuild cuma di VM103; hasil build ikut repo di `assets/vendor/`) |
+| rsync | di VM dev (`rsync` atau GNU tar/ssh sebagai cadangan), di VM app untuk `--rsync-path="sudo rsync"` |
+| Tidak butuh | port forward router (tunnel = outbound), cert TLS di VM app (TLS ditangani Cloudflare edge), Node/build tool di VM app (build step esbuild cuma di VM dev; hasil build ikut repo di `assets/vendor/`) |
 
 ## Arsitektur
 
 ```
-Internet ──HTTPS──> Cloudflare edge ──tunnel (outbound)──> cloudflared (VM101)
+Internet ──HTTPS──> Cloudflare edge ──tunnel (outbound)──> cloudflared (VM app)
                                                               │
                                                               ▼
                                                         nginx :80 /srv/portofolio
@@ -29,7 +29,7 @@ Internet ──HTTPS──> Cloudflare edge ──tunnel (outbound)──> cloud
 - Tidak ada port forward di router. `cloudflared` hanya membuat koneksi keluar ke Cloudflare.
 - nginx listen di `:80` pada semua interface (bisa diakses dari LAN untuk pratinjau); ingress tunnel (remote config) mengarah ke `http://localhost:80`.
 
-## VM101 — yang sudah terpasang
+## VM app — yang sudah terpasang
 
 | Komponen | Detail |
 |---|---|
@@ -38,17 +38,17 @@ Internet ──HTTPS──> Cloudflare edge ──tunnel (outbound)──> cloud
 | Web root | `/srv/portofolio` (root:root, dir 755, file 644) |
 | cloudflared | deb resmi Cloudflare 2026.12.2 → `/usr/bin/cloudflared`; `command -v cloudflared` = `/usr/local/bin/cloudflared` (symlink ke binary deb), sha256 `758796d8…da51c2` |
 | User sistem | `cloudflared` (nologin, pemilik `/etc/cloudflared`) |
-| Tunnel | `portofolio`, UUID `1d176e3e-928e-4b5a-aad1-395896ff6150` (akun Cloudflare `74947a08fb6718d9beb3b8f13b2eca1f`), remote-managed |
+| Tunnel | `portofolio`, remote-managed (UUID tunnel + ID akun Cloudflare: catatan operasional di vault, privat) |
 | Kredensial tunnel | `/etc/cloudflared/tunnel.env` (`root:root 600`) berisi `TUNNEL_TOKEN=<token>`; **jangan di-commit/di-echo**. Tanpa `cert.pem`/`<UUID>.json` |
 | Ingress (remote, di dashboard Cloudflare) | `dasril.my.id -> http://localhost:80`, `www.dasril.my.id -> http://localhost:80`, fallback `http_status:404` |
 | Config lokal | `/etc/cloudflared/config.yml.example` (template) dan `config.yml.unused` (placeholder lama, tidak dipakai unit) |
 | Unit tunnel | `/etc/systemd/system/cloudflared-portofolio.service` (root:root 644) — **enabled + active**, `EnvironmentFile=/etc/cloudflared/tunnel.env`, `ExecStart=/usr/bin/cloudflared --no-autoupdate tunnel run` (`Restart=always`, `RestartSec=5s`) |
-| Metrics cloudflared | `127.0.0.1:20241` (hanya localhost; tidak ada listener `:443` di VM101) |
+| Metrics cloudflared | `127.0.0.1:20241` (hanya localhost; tidak ada listener `:443` di VM app) |
 
 ### 1. Pasang nginx + web root (reproduksi)
 
 ```bash
-ssh liinz@192.168.11.101
+# di VM app — akses SSH dicatat di vault (privat)
 sudo apt-get update && sudo apt-get install -y nginx-light
 sudo install -d -o root -g root -m 755 /srv/portofolio
 ```
@@ -228,49 +228,37 @@ Batas yang jujur (paket Cloudflare Free):
 - 502/503 yang lahir di **edge** saat tunnel mati juga halaman Cloudflare, bukan halaman K1.
 - 403/410/500/503 dari origin diteruskan edge apa adanya (lihat tabel); 503 dari nginx (mis. maintenance `return 503`) tetap tampil di publik.
 
-### 2. Salin situs dari VM103 ke VM101
+### 2. Salin situs dari VM dev ke VM app
 
-Satu kali di VM103 (kunci khusus deploy, dibatasi `from="192.168.11.103"` di `authorized_keys` VM101):
+Satu kali di VM dev: kunci SSH khusus deploy (dibatasi ke IP VM dev) + entri `~/.ssh/config`. Langkah lengkapnya (nama kunci, path, baris kunci publik di server, nama alias Host) ada di **catatan operasional di vault (privat)** — sengaja tidak ditulis di repo publik. Skrip deploy membaca alias Host dari env `DEPLOY_HOST` (lihat di bawah).
 
-```bash
-# di VM103
-test -f ~/.ssh/id_ed25519_web_deploy || ssh-keygen -t ed25519 -N "" -C "web-deploy-vm103->vm101" -f ~/.ssh/id_ed25519_web_deploy
-cat >> ~/.ssh/config <<'EOF'
-Host vm101
-  HostName 192.168.11.101
-  User liinz
-  IdentityFile ~/.ssh/id_ed25519_web_deploy
-  IdentitiesOnly yes
-EOF
-chmod 600 ~/.ssh/config
-cat ~/.ssh/id_ed25519_web_deploy.pub   # baris ini ditambahkan ke ~/.ssh/authorized_keys liinz@192.168.11.101
-```
-
-Deploy / update (dari VM103, di folder kerja `~/projects/portofolio`) — **satu pintu: `bash tools/deploy.sh`** (isinya rsync di bawah + pagar yang gagal kalau `tools/`/`docs/` sampai ter-deploy):
+Deploy / update (dari VM dev, di folder kerja `~/projects/portofolio`) — **satu pintu: `bash tools/deploy.sh`** (isinya rsync di bawah + pagar yang gagal kalau `tools/`/`docs/` sampai ter-deploy). Alias Host tujuan dibaca dari env `DEPLOY_HOST` (nilainya di catatan operasional vault, privat):
 
 ```bash
+export DEPLOY_HOST=<alias Host di ~/.ssh/config>
 bash tools/deploy.sh
 ```
 
 Isi skripnya (`tools/deploy.sh`, daftar exclude = satu-satunya sumber kebenaran):
 
 ```bash
+HOST="${DEPLOY_HOST:-}"   # alias Host di ~/.ssh/config; wajib di-set (gagal jelas bila kosong)
 rsync -a --delete --delete-excluded --itemize-changes \
   --exclude=/.git --exclude=/docs --exclude=/tools --exclude=/.gitignore --exclude=/README.md \
   --exclude=/node_modules --exclude=/vendor --exclude=/.cache \
   --rsync-path="sudo rsync" --chown=root:root --chmod=D755,F644 \
-  ./ vm101:/srv/portofolio/
-ssh vm101 'for p in tools docs .git tools/gen.py tools/build-vendor.sh; do
+  ./ "$HOST":/srv/portofolio/
+ssh "$HOST" 'for p in tools docs .git tools/gen.py tools/build-vendor.sh; do
   [ -e "/srv/portofolio/$p" ] && { echo "GAGAL: /srv/portofolio/$p masih ada" >&2; exit 1; }; done
   echo "OK: /srv/portofolio bersih dari tools/ dan docs/"'
 ```
 
-Tanpa kunci (jalur cadangan, lewat VM100 yang punya SSH ke keduanya) — daftar exclude harus sama dengan di atas:
+Tanpa kunci (jalur cadangan, lewat VM otak yang punya SSH ke VM dev dan VM app) — daftar exclude harus sama dengan di atas:
 
 ```bash
-# di VM100
-ssh dev 'cd ~/projects/portofolio && tar czf - --exclude=.git --exclude=./docs --exclude=./tools --exclude=.gitignore --exclude=README.md --exclude=./node_modules --exclude=./.cache .' \
-  | ssh liinz@192.168.11.101 'sudo tar xzf - -C /srv/portofolio --no-same-owner && sudo rm -rf /srv/portofolio/tools /srv/portofolio/docs && sudo chown -R root:root /srv/portofolio'
+# di VM otak; <alias-vm-dev> / <alias-vm-app> = Host di ~/.ssh/config
+ssh <alias-vm-dev> 'cd ~/projects/portofolio && tar czf - --exclude=.git --exclude=./docs --exclude=./tools --exclude=.gitignore --exclude=README.md --exclude=./node_modules --exclude=./.cache .' \
+  | ssh <alias-vm-app> 'sudo tar xzf - -C /srv/portofolio --no-same-owner && sudo rm -rf /srv/portofolio/tools /srv/portofolio/docs && sudo chown -R root:root /srv/portofolio'
 ```
 
 > Jalur cadangan `tar xzf` tidak menghapus file lama; karena itu ada `sudo rm -rf /srv/portofolio/tools /srv/portofolio/docs` sesudahnya. `rsync --delete` tidak butuh itu.
@@ -289,7 +277,7 @@ Keputusan (2026-12-28): `tools/` dan `docs/` bukan bagian situs publik.
 
 Alat build tetap tinggal di repo (naik/turun versi `assets/vendor/`, generate ulang HTML) — cuma tidak ikut rsync.
 
-Titik penting: `--delete` biasa **tidak** menyentuh file yang ter-exclude, jadi `tools/` yang terlanjur ada di VM101 tetap tinggal; karena itu rsync memakai `--delete-excluded` (dry-run dulu: hanya `tools/*` + `tools/` yang terhapus, tidak ada file lain). Pola exclude diawali `/` (dikunci ke root repo) — tanpa itu `--exclude=vendor` ikut membuang `assets/vendor/` yang justru harus publik.
+Titik penting: `--delete` biasa **tidak** menyentuh file yang ter-exclude, jadi `tools/` yang terlanjur ada di VM app tetap tinggal; karena itu rsync memakai `--delete-excluded` (dry-run dulu: hanya `tools/*` + `tools/` yang terhapus, tidak ada file lain). Pola exclude diawali `/` (dikunci ke root repo) — tanpa itu `--exclude=vendor` ikut membuang `assets/vendor/` yang justru harus publik.
 
 Tidak ada perubahan nginx: `tools/` hilang dari disk → `try_files $uri $uri/ =404` → halaman 404 kustom. Tidak ada `href`/`src` ke `/tools/` atau `/docs/` di 38 file `/srv/portofolio` (`grep -rlE "href=\"/?tools|src=\"/?tools|/tools/"` kosong). Halaman `/proyek/` dan `/en/projects/` masih menyebut nama skrip `tools/build-vendor.sh` sebagai **teks biasa** di deskripsi proyek (bukan tautan); dibiarkan.
 
@@ -332,13 +320,13 @@ cloudflared --version    # 2026.12.2 (built 2026-12-17-17:19 UTC)
 hash -r && command -v cloudflared   # harus /usr/bin/cloudflared (deb) atau /usr/local/bin/cloudflared (static)
 ```
 
-Catatan: di VM101 `command -v cloudflared` sekarang menunjuk `/usr/local/bin/cloudflared`, yaitu symlink ke `/usr/bin/cloudflared` (binary dari deb) — `sha256sum /usr/local/bin/cloudflared` = `758796d8…da51c2`. Unit systemd memakai path absolut `/usr/bin/cloudflared`; kalau nanti memasang binary static sungguhan di `/usr/local/bin`, pastikan `command -v` dan isi `ExecStart` menunjuk binary yang sama.
+Catatan: di VM app `command -v cloudflared` sekarang menunjuk `/usr/local/bin/cloudflared`, yaitu symlink ke `/usr/bin/cloudflared` (binary dari deb) — `sha256sum /usr/local/bin/cloudflared` = `758796d8…da51c2`. Unit systemd memakai path absolut `/usr/bin/cloudflared`; kalau nanti memasang binary static sungguhan di `/usr/local/bin`, pastikan `command -v` dan isi `ExecStart` menunjuk binary yang sama.
 
 Paket deb tidak membawa systemd unit; unit dibuat sendiri (`cloudflared-portofolio.service`) agar path config jelas dan tidak bentrok dengan `cloudflared.service` bawaan paket bila suatu saat muncul.
 
 ### 4. Unit systemd tunnel + config cloudflared
 
-Unit nginx tidak dibuat sendiri — `nginx-light` sudah membawa `nginx.service` (enabled, `ExecStart=/usr/sbin/nginx`), cukup `sudo systemctl enable --now nginx`. Tambahan di VM101: drop-in `restart-always.conf` agar nginx selalu di-restart walau exit 0:
+Unit nginx tidak dibuat sendiri — `nginx-light` sudah membawa `nginx.service` (enabled, `ExecStart=/usr/sbin/nginx`), cukup `sudo systemctl enable --now nginx`. Tambahan di VM app: drop-in `restart-always.conf` agar nginx selalu di-restart walau exit 0:
 
 ```ini
 # /etc/systemd/system/nginx.service.d/restart-always.conf
@@ -381,7 +369,7 @@ TUNNEL_TOKEN=<token dari dashboard Cloudflare: Zero Trust → Networks → Tunne
 
 ```ini
 [Unit]
-Description=Cloudflare Tunnel untuk situs portofolio (VM101)
+Description=Cloudflare Tunnel untuk situs portofolio (VM app)
 Documentation=https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/
 After=network-online.target nginx.service
 Wants=network-online.target
@@ -404,7 +392,7 @@ ReadOnlyPaths=/
 WantedBy=multi-user.target
 ```
 
-Port yang dipakai: nginx listen `:80` (semua interface, LAN pratinjau); cloudflared tidak membuka port listen publik (hanya koneksi keluar ke Cloudflare) kecuali metrics `127.0.0.1:20241`. Tidak ada listener `:443` di VM101 — TLS ditangani edge Cloudflare.
+Port yang dipakai: nginx listen `:80` (semua interface, LAN pratinjau); cloudflared tidak membuka port listen publik (hanya koneksi keluar ke Cloudflare) kecuali metrics `127.0.0.1:20241`. Tidak ada listener `:443` di VM app — TLS ditangani edge Cloudflare.
 
 Pasang/aktifkan (konektor dengan token — bukan `cloudflared tunnel create`):
 
@@ -432,7 +420,7 @@ Baris yang diharapkan di journal (2026-12-23 17:53 WITA): 4 baris `Registered tu
 ## Verifikasi lokal (tanpa domain)
 
 ```bash
-ssh liinz@192.168.11.101 'ss -ltnp | grep ":80 "; systemctl status nginx --no-pager | head -5'
+ssh <alias-ssh> 'ss -ltnp | grep ":80 "; systemctl status nginx --no-pager | head -5'   # <alias-ssh> = Host di ~/.ssh/config
 for u in / /en/ /proyek/ /en/projects/ /cv/ /en/cv/ /assets/css/site.css \
          /assets/js/site.js /assets/cv/cv-dasril-2026-12.pdf \
          /assets/fonts/inter-400.woff2 /sitemap.xml /robots.txt /tidak-ada; do
@@ -476,7 +464,7 @@ Hasil terukur 2026-12-23 (bukan asumsi):
 
 ## Tunnel remote-managed (sudah dijalankan 2026-12-23)
 
-Tunnel `portofolio` (`1d176e3e-928e-4b5a-aad1-395896ff6150`, akun `74947a08fb6718d9beb3b8f13b2eca1f`, zone `dasril.my.id` id `00d7267a6eee18debfe6b9791721777e`) dibuat lewat dashboard Cloudflare; DNS `dasril.my.id` (`@`) dan `www.dasril.my.id` → CNAME proxied `1d176e3e-928e-4b5a-aad1-395896ff6150.cfargotunnel.com` (apex di-flatten otomatis oleh Cloudflare jadi A `172.67.175.127`/`104.21.31.84` + AAAA `2606:4700:3035::6815:1f54`). Konektor di VM101 memakai token, bukan `cloudflared login`:
+Tunnel `portofolio` (UUID `<tunnel-uuid>`, akun Cloudflare `<account-id>`, zone `dasril.my.id` id `<zone-id>` — nilai asli di catatan operasional vault, privat) dibuat lewat dashboard Cloudflare; DNS `dasril.my.id` (`@`) dan `www.dasril.my.id` → CNAME proxied `<tunnel-uuid>.cfargotunnel.com` (apex di-flatten otomatis oleh Cloudflare jadi A `172.67.175.127`/`104.21.31.84` + AAAA `2606:4700:3035::6815:1f54`). Konektor di VM app memakai token, bukan `cloudflared login`:
 
 ```bash
 # 1) token dari dashboard (Zero Trust → Networks → Tunnels → portofolio → Configure)
@@ -498,7 +486,7 @@ Alternatif lama (locally-managed: `cloudflared tunnel login` → `tunnel create`
 
 ### Origin di robots.txt & sitemap.xml (sudah: `https://dasril.my.id`)
 
-`robots.txt` dan `sitemap.xml` di VM103 sudah memakai origin final `https://dasril.my.id` (commit `3b43fdb`); tidak ada lagi `http://192.168.11.101` di keduanya. Kalau domain berubah lagi:
+`robots.txt` dan `sitemap.xml` di VM dev sudah memakai origin final `https://dasril.my.id` (commit `3b43fdb`); tidak ada lagi `http://<LAN-IP>` di keduanya. Kalau domain berubah lagi:
 
 ```bash
 cd ~/projects/portofolio
@@ -507,12 +495,12 @@ git diff --stat && git commit -am "seo: origin sitemap/robots ke domain baru"
 # lalu rsync ulang seperti langkah 2
 ```
 
-Cek tidak ada sisa alamat LAN di konten deploy: `grep -rn "192.168.11.101" --exclude-dir=.git --exclude-dir=docs .` (yang muncul hanya boleh di `docs/` dan `README.md`, yang tidak ikut di-rsync).
+Cek tidak ada sisa alamat LAN di konten deploy: `grep -rnE '192\.168\.[0-9]+\.' --exclude-dir=.git --exclude-dir=docs .` (hasil harus kosong; `docs/` dan `README.md` tidak ikut di-rsync).
 
 ## Troubleshooting
 
 ```bash
-# di VM101
+# di VM app
 systemctl status nginx --no-pager                     # web server hidup?
 ss -ltnp | grep ':80 '                                # ada yang listen di :80? (nginx)
 curl -sI http://127.0.0.1/ | head -3                   # 200 dari origin lokal?
@@ -548,8 +536,8 @@ Gejala umum:
 | Config nginx sebelum header/absolute_redirect | `sudo cp -a /etc/nginx/sites-available/portofolio.bak-2026-12-23-1818 /etc/nginx/sites-available/portofolio && sudo rm -f /etc/nginx/snippets/portofolio-headers.conf && sudo nginx -t && sudo systemctl reload nginx` (HSTS yang sudah terlanjur dikirim klien tetap aktif sampai `max-age` habis, maks 1 hari) |
 | Drop-in nginx restart | `sudo rm /etc/systemd/system/nginx.service.d/restart-always.conf && sudo systemctl daemon-reload && sudo systemctl restart nginx` |
 | nginx-light | `sudo apt-get remove --purge nginx-light nginx-common` |
-| `/srv/portofolio` | `sudo rm -rf /srv/portofolio` (isi bisa di-deploy ulang dari VM103) |
+| `/srv/portofolio` | `sudo rm -rf /srv/portofolio` (isi bisa di-deploy ulang dari VM dev) |
 | cloudflared | `sudo systemctl disable --now cloudflared-portofolio.service; sudo rm /etc/systemd/system/cloudflared-portofolio.service; sudo dpkg -r cloudflared; sudo systemctl daemon-reload` |
 | Unit tunnel (kembali ke versi sebelum token) | `sudo cp -a /etc/systemd/system/cloudflared-portofolio.service.bak-2026-12-23-1751 /etc/systemd/system/cloudflared-portofolio.service && sudo systemctl daemon-reload` (unit lama: `--config /etc/cloudflared/config.yml`, disabled) |
 | Kredensial tunnel | `sudo rm /etc/cloudflared/tunnel.env; sudo systemctl disable --now cloudflared-portofolio.service` (token juga perlu di-refresh di dashboard Cloudflare) |
-| Kunci deploy VM103→VM101 | hapus baris `web-deploy-vm103->vm101` di `~/.ssh/authorized_keys` VM101 (salinan: `authorized_keys.bak-<tanggal>`) |
+| Kunci deploy VM dev→VM app | lihat catatan operasional di vault (privat) |

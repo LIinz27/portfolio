@@ -76,11 +76,11 @@ var PROJ = {
   'portfolio':{repo:'https://github.com/LIinz27/portfolio', tags:['web','infra'], stack:'HTML / CSS / JS / GSAP / Three.js / esbuild / nginx / Cloudflare Tunnel',
     id:{title:'Situs Portofolio (dasril.my.id)', meta:'2026 · Developer & Infrastruktur', repoLabel:'repo portfolio',
         long:['Situs statis dwibahasa ID/EN: GSAP, ScrollTrigger, SplitText dan Three.js di-vendor lokal dan dibundel esbuild (tools/build-vendor.sh).',
-              'Di-host sendiri: nginx di VM Proxmox VE (VM101), diekspos lewat Cloudflare Tunnel, unit systemd.',
+              'Di-host sendiri: nginx di VM Proxmox VE (VM app), diekspos lewat Cloudflare Tunnel, unit systemd.',
               'Tanpa port forward router; PDF CV dan sertifikat disajikan sebagai aset statis.']},
     en:{title:'Portfolio Site (dasril.my.id)', meta:'2026 · Developer & Infrastructure', repoLabel:'portfolio repo',
         long:['Bilingual ID/EN static site: GSAP, ScrollTrigger, SplitText and Three.js vendored locally and bundled with esbuild (tools/build-vendor.sh).',
-              'Self-hosted: nginx on a Proxmox VE VM (VM101), exposed through Cloudflare Tunnel, systemd units.',
+              'Self-hosted: nginx on a Proxmox VE VM (VM app), exposed through Cloudflare Tunnel, systemd units.',
               'No router port forwarding; the CV PDF and certificates are served as static assets.']}}
 };
 var CERTS = [

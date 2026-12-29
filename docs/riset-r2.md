@@ -11,7 +11,7 @@
 | Tanggal akses semua situs | **2026-12-28** |
 | Lingkup | RISET saja — tidak ada kode situs diubah, tidak ada mockup dibuat |
 
-**Cara baca.** Semua angka **[T]** = diukur langsung 2026-12-28 dari VM100. **[K]** = klaim pihak lain. **[D]** = dugaan/penilaian saya.
+**Cara baca.** Semua angka **[T]** = diukur langsung 2026-12-28 dari VM otak. **[K]** = klaim pihak lain. **[D]** = dugaan/penilaian saya.
 Situs di dokumen ini **belum pernah** muncul di `riset-interaktif.md` atau `riset-desain.md` (saya cek daftar URL kedua dokumen sebelum memilih; yang sudah ada — rauno, paco, emilkowal, brittanychiang, joshwcomeau, aitormurillo, maggieappleton, hardwareoperations, extrafazant, flayks, 108.supply, petrillo, ntch, mariavasilyeva, ryodgie, linear, stripe, fly.io, vercel, tailscale, frankbach, julierichoz, kevinhipke, glebich, chrishalaska, yihui, noteworthy, elwyn, mathiasadolfsson — tidak dipakai lagi).
 
 ---
@@ -28,7 +28,7 @@ Situs di dokumen ini **belum pernah** muncul di `riset-interaktif.md` atau `rise
 
 ## 1. Metode, dan apa yang tidak bisa dipastikan
 
-**Tiga lapis pengukuran, semuanya 2026-12-28 dari VM100.**
+**Tiga lapis pengukuran, semuanya 2026-12-28 dari VM otak.**
 
 1. **Statis** — HTML + semua CSS/JS *same-origin* diunduh (`requests` 2.34, UA Chrome), lalu dihitung: ukuran, `@font-face`, nama `font-family`, `@keyframes` + namanya, sebaran `cubic-bezier()`, jumlah sebutan `prefers-reduced-motion` / `view-transition` / `animation-timeline` / `cursor: none` / `:has(` / `@starting-style`, dan penyebutan API di JS (`pointermove`, `IntersectionObserver`, `requestAnimationFrame`, `wheel`, …). [T untuk situs yang CSS-nya terbaca]
 2. **Browser** — Chromium **145.0.7632.6** headless (`--use-angle=swiftshader --enable-unsafe-swiftshader`), lewat CDP langsung (Node 26 + WebSocket), **cache dimatikan**, tunggu 4,5 dtk setelah `load`. Dua viewport: **desktop 1280×800** dan **ponsel 390×844** (DPR 2, UA ponsel, emulasi sentuh). Yang dicatat: byte = jumlah `Network.loadingFinished.encodedDataLength`; jumlah respons; origin luar; `document.getAnimations()`; jumlah elemen ber-`transition` (4000 elemen pertama); aturan CSS yang terbaca (`@media (prefers-reduced-motion)`, `view-transition`, `animation-timeline`); hitungan `mix-blend-mode` / `filter` / `backdrop-filter` / container grid / `<canvas>` / `<video>` / `autoplay` / `<audio>` / `scroll-snap`; tinggi dokumen; panjang `innerText`; `getComputedStyle(body).backgroundColor`; font + ukuran `h1`. [T]
@@ -40,7 +40,7 @@ Situs di dokumen ini **belum pernah** muncul di `riset-interaktif.md` atau `rise
 - CSS/JS lintas-origin tidak terbaca → hitungan aturan CSS hanya same-origin (situs CDN-heavy bisa ter-under-count; situs dengan CSS dari origin sendiri lengkap).
 - Video tidak diputar; `autoplay`/`loop` dibaca dari atribut. Tidak ada uji kontras warna, tidak ada uji pembaca layar, tidak ada uji LCP/CLS.
 - Uji pointer gagal membuktikan kursor kustom (lihat di atas).
-- `load_ms` yang saya catat (mis. unseen 13.000 ms) adalah waktu `load` di Chromium headless VM100 tanpa cache — indikasi berat, bukan angka pengguna.
+- `load_ms` yang saya catat (mis. unseen 13.000 ms) adalah waktu `load` di Chromium headless VM otak tanpa cache — indikasi berat, bukan angka pengguna.
 - 6 situs gagal diukur (daftar di §2.6) — tidak saya kira-kira.
 
 **Label bukti**: [T] terverifikasi · [K] klaim pihak lain · [D] dugaan.

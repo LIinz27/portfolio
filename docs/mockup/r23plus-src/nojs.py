@@ -1,6 +1,6 @@
-import asyncio, json, subprocess, urllib.request, shutil, pathlib
+import asyncio, json, os, subprocess, urllib.request, shutil, pathlib
 from websockets.asyncio.client import connect
-CHROME = '/home/liinz/.hermes/tools/chromium-1208/chrome-linux64/chrome'
+CHROME = os.environ.get('CHROME_BIN', '/usr/bin/chromium')
 URL = 'http://127.0.0.1:8123/docs/mockup/r2-3-plus.html'
 
 async def main():

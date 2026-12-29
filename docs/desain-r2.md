@@ -5,11 +5,11 @@
 | Versi | v1 — 2026-12-28 (WITA) |
 | Penulis | rupa (kartu `t_9d3ec482`) |
 | Input | `docs/riset-r2.md` (nara, `t_63f204bb`) · `docs/riset-interaktif.md` · `docs/desain-interaktif.md` (K1/K2/K3, tidak diulang) · `docs/design.md` · `docs/spec.md` |
-| Status | **Menunggu pilihan Sir.** Situs live, `index.html`, `assets/`, VM101, dan semua berkas K1 **tidak disentuh**. |
+| Status | **Menunggu pilihan Sir.** Situs live, `index.html`, `assets/`, VM app, dan semua berkas K1 **tidak disentuh**. |
 | Mockup | `docs/mockup/r2-1.html` `r2-2.html` `r2-3.html` + `r2-<n>-error.html` (6 file mandiri) |
 | Screenshot | `docs/mockup/shots/r2-<n>-desktop.png` (1280×800), `-mobile.png` (390×844), `-404.png` (1280×800) |
 | Alat | Chromium 145.0.7632.6 headless (`--use-angle=swiftshader --enable-unsafe-swiftshader`), puppeteer-core 26 (`tools/probe.mjs`, `tools/check_canvas.mjs`), sloplint (hallmark) |
-| Foto | `/home/liinz/vault/Projects/karier/foto/profil-2026-12.jpeg` (1.650.537 B, 1792×2400) → dipotong 440×519 JPEG q78 **19.559 B** (`src/r2-photo.jpg`), dipakai di r2-1 dan r2-2 (data URI di dalam file), tidak di r2-3 |
+| Foto | vault privat `Projects/karier/foto/profil-2026-12.jpeg` (1.650.537 B, 1792×2400) → dipotong 440×519 JPEG q78 **19.559 B** (`src/r2-photo.jpg`), dipakai di r2-1 dan r2-2 (data URI di dalam file), tidak di r2-3 |
 
 ## 0. Brief, ditulis ulang 8 baris
 
@@ -292,7 +292,7 @@ Dibaca dengan `vision_analyze` (preview 0,55–0,7×): 9 PNG final — r2-1 desk
 - **Risiko r2-2:** GSAP + ScrollTrigger dari CDN = dependensi eksternal kedua setelah font; saat CDN mati, situs tetap terbaca penuh (tidak ada konten yang disembunyikan CSS). Parallax scrub 0,6 memegang rAF saat scroll — ringan (1 tween).
 - **Risiko r2-3:** WebGL di GPU lemah (swiftshader di headless memperlambat View Transitions sampai >1 dtk; di Chromium ber-GPU normal 320 ms); medan tetap berjalan saat tab terlihat — rAF 1 draw call sederhana, DPR ≤1,5; teks di atas medan selalu di luar kanvas.
 - **Batas yang saya cantumkan apa adanya:** font eksternal Google Fonts (latin subset) lebih berat dari file HTML-nya sendiri (r2-2 213 KB untuk 6 file latin). Ini ongkos mockup mandiri; implementasi final sebaiknya memakai WOFF2 lokal yang sudah ada (56 KB untuk 3 family, `assets/fonts/`).
-- **Situs live tidak disentuh:** tidak ada perubahan di `index.html`, `assets/`, `/cv`, `/proyek`, halaman error lama, `tools/gen.py`, atau VM101. K1 (dokumen `design.md`, mockup `interaktif-*`, live) tetap utuh.
+- **Situs live tidak disentuh:** tidak ada perubahan di `index.html`, `assets/`, `/cv`, `/proyek`, halaman error lama, `tools/gen.py`, atau VM app. K1 (dokumen `design.md`, mockup `interaktif-*`, live) tetap utuh.
 
 ## 9. Cara membuka ulang
 
