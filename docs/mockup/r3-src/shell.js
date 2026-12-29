@@ -1,6 +1,7 @@
-// shell.js — ganti view (Home/Proyek/CV), ganti bahasa ID/EN, salin email, boot 3D + fallback.
+// shell.js — ganti view (Home/Proyek/CV), ganti bahasa ID/EN, hash, boot 3D + fallback.
 // Keadaan 3D ditulis ke body[data-gl]: boot (awal/no-JS) · on · off · lost.
 // off = prefers-reduced-motion, layar <= 760px, atau WebGL gagal; lost = webglcontextlost.
+// r3+: ganti view/bahasa memakai View Transitions bila tersedia; hash #proyek-<slug> = dialog detail.
 (function initShell() {
   const root = document.documentElement;
   const $ = (s, el = document) => el.querySelector(s);
@@ -35,6 +36,17 @@
   const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const mqSmall = window.matchMedia('(max-width: 760px)');
   let gl = false;
+
+  function canTrans() {
+    return typeof document.startViewTransition === 'function' && !mqReduced.matches;
+  }
+  function trans(fn, kind) {
+    if (!canTrans()) { fn(); return; }
+    try {
+      const t = document.startViewTransition(fn);
+      if (t && t.finished && t.finished.catch) t.finished.catch(() => {});
+    } catch (e) { fn(); }
+  }
 
   function setGl(state, key, act) {
     body.dataset.gl = state;
@@ -75,8 +87,14 @@
     if (body.dataset.gl === 'on') body.dataset.gl = 'boot';
   }
 
-  function setView(v, scroll) {
-    if (!VIEWS.includes(v)) v = 'home';
+  function parseHash() {
+    const raw = (location.hash || '').replace(/^#/, '');
+    if (raw.indexOf('proyek-') === 0) return { view: 'proyek', proj: raw.slice(7) };
+    if (VIEWS.includes(raw)) return { view: raw, proj: null };
+    return { view: null, proj: null, anchor: raw };
+  }
+
+  function paintView(v) {
     root.dataset.view = v;
     $$('.nav-a').forEach((a) => {
       if (a.dataset.v === v) a.setAttribute('aria-current', 'true');
@@ -84,14 +102,27 @@
     });
     if (v === 'home') { boot3d(); }
     else { stop3d(); }
-    if (scroll !== false) window.scrollTo(0, 0);
   }
 
-  function setLang(l) {
+  function setView(v, opts) {
+    opts = opts || {};
+    if (!VIEWS.includes(v)) v = 'home';
+    const proj = opts.proj || null;
+    if (opts.transition) trans(() => paintView(v), 'view'); else paintView(v);
+    if (opts.scroll !== false) window.scrollTo(0, 0);
+    document.dispatchEvent(new CustomEvent('r3:view', { detail: { view: v, proj: proj } }));
+  }
+
+  function setLang(l, opts) {
+    opts = opts || {};
     l = l === 'en' ? 'en' : 'id';
-    root.dataset.lang = l;
-    root.lang = l;
-    $$('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
+    const apply = () => {
+      root.dataset.lang = l;
+      root.lang = l;
+      $$('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
+    };
+    if (opts.transition) trans(apply, 'lang'); else apply();
+    if (opts.transition) document.dispatchEvent(new CustomEvent('r3:lang', { detail: { lang: l } }));
   }
 
   function toast(msg) {
@@ -105,13 +136,13 @@
 
   document.addEventListener('click', (e) => {
     const langBtn = e.target.closest('.lang button');
-    if (langBtn) { setLang(langBtn.dataset.lang); return; }
+    if (langBtn) { if (langBtn.dataset.lang !== root.dataset.lang) setLang(langBtn.dataset.lang, { transition: true }); return; }
     const nav = e.target.closest('a[data-v]');
     if (nav) {
       e.preventDefault();
       const v = nav.dataset.v;
       if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v);
-      setView(v);
+      setView(v, { transition: true });
       return;
     }
     const copy = e.target.closest('.copy[data-copy]');
@@ -123,7 +154,11 @@
     }
   });
 
-  window.addEventListener('hashchange', () => setView((location.hash || '#home').slice(1), false));
+  window.addEventListener('hashchange', () => {
+    const st = parseHash();
+    if (st.view) { if (root.dataset.view !== st.view || st.proj) setView(st.view, { proj: st.proj, transition: true, scroll: st.proj ? false : undefined }); }
+    else if (st.anchor) document.dispatchEvent(new CustomEvent('r3:hash', { detail: { anchor: st.anchor } }));
+  });
 
   const canvas = $('#gl');
   if (canvas) {
@@ -158,6 +193,13 @@
   };
   if (mqReduced.addEventListener) { mqReduced.addEventListener('change', onMq); mqSmall.addEventListener('change', onMq); }
 
+  window.__r3Shell = {
+    go: (v) => { if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v); setView(v, { transition: true }); },
+    setLang: (l) => setLang(l, { transition: true }),
+    toast,
+  };
+
   setLang(root.dataset.lang);
-  setView((location.hash || '#home').slice(1), false);
+  const st0 = parseHash();
+  setView(st0.view || 'home', { scroll: false, proj: st0.proj });
 })();

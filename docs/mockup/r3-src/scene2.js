@@ -310,6 +310,7 @@ function build(canvas, info) {
   const m4 = new THREE.Matrix4();
 
   // ---------- label HTML + orbit ----------
+  let auto = false; // putar otomatis (toggle .stage-auto)
   const orbit = new Orbit(canvas, { minPitch: -0.28, maxPitch: 0.42, sens: 0.005, yaw: 0, pitch: 0 });
   const raycaster = new THREE.Raycaster();
   const ndc = new THREE.Vector2();
@@ -444,6 +445,7 @@ function build(canvas, info) {
     if (!visible) return;
     t += dt;
     orbit.step(dt);
+    if (auto) orbit.yaw += dt * 0.42;
     readScroll();
 
     // kamera: scroll vantage → fokus node → offset orbit pengguna
@@ -549,6 +551,7 @@ function build(canvas, info) {
       live = null;
     },
     pick: (id) => pick(id),
+    setAuto: (v) => { auto = !!v; },
   };
   return live;
 }
@@ -562,10 +565,11 @@ export function bootScene() {
     build(canvas, info);
     window.__r3Stats = live.stats;
     window.__r3Pick = (id) => live && live.pick(id);
+    window.__r3Auto = (v) => live && live.setAuto(v);
     return true;
   } catch (err) {
     console.error('[r3-2] gagal inisialisasi WebGL', err);
     return false;
   }
 }
-export function disposeScene() { if (live) { live.dispose(); window.__r3Stats = null; window.__r3Pick = null; } }
+export function disposeScene() { if (live) { live.dispose(); window.__r3Stats = null; window.__r3Pick = null; window.__r3Auto = null; } }

@@ -367,6 +367,7 @@ function build(canvas, info) {
   }
 
   // ---- kontrol kamera ----
+  let auto = false; // putar otomatis (toggle .stage-auto)
   const orbit = new Orbit(canvas, { minPitch: -0.32, maxPitch: 0.5, yaw: 0, pitch: 0 });
   canvas.addEventListener('pointerdown', onDown);
   canvas.addEventListener('pointermove', onMove);
@@ -465,6 +466,7 @@ function build(canvas, info) {
     t0 = now;
     if (!visible) return;
     orbit.step(dt);
+    if (auto) orbit.yaw += dt * 0.42;
     readScroll();
 
     // kamera dasar dari scroll
@@ -536,6 +538,7 @@ function build(canvas, info) {
       live = null;
     },
     pick: (id) => pick(id),
+    setAuto: (v) => { auto = !!v; },
   };
   return live;
 }
@@ -549,6 +552,7 @@ export function bootScene() {
     build(canvas, info);
     window.__r3Stats = live.stats;
     window.__r3Pick = (id) => live && live.pick(id);
+    window.__r3Auto = (v) => live && live.setAuto(v);
     return true;
   } catch (err) {
     console.error('[r3-1] gagal inisialisasi WebGL', err);
@@ -557,5 +561,5 @@ export function bootScene() {
 }
 
 export function disposeScene() {
-  if (live) { const d = live.dispose; d(); window.__r3Stats = null; window.__r3Pick = null; }
+  if (live) { const d = live.dispose; d(); window.__r3Stats = null; window.__r3Pick = null; window.__r3Auto = null; }
 }

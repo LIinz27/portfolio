@@ -93,7 +93,8 @@ def js_bundle(scene_name):
         "  " + "\n  ".join(assigns) + "\n"
         "}\n"
     )
-    bundle = loader + core_js + '\n' + scene_js + '\n' + shell
+    ui = (SRC / 'ui.js').read_text(encoding='utf-8')
+    bundle = loader + core_js + '\n' + scene_js + '\n' + shell + '\n' + ui
     assert '</script' not in bundle.lower(), 'bundle memuat </script'
     return bundle
 
@@ -125,16 +126,34 @@ def art(name):
 
 # ------------------------------------------------------------------ konten nyata
 
-STATS = {
-    'id': '<div class="stats"><div class="stat"><b>100+</b><span>kamera CCTV</span></div>'
-          '<div class="stat"><b>20-40</b><span>kasus perbaikan PC</span></div>'
-          '<div class="stat"><b>MTCNA</b><span>sertifikasi aktif</span></div>'
-          '<div class="stat"><b>3.61</b><span>IPK S1 Informatika</span></div></div>',
-    'en': '<div class="stats"><div class="stat"><b>100+</b><span>CCTV cameras</span></div>'
-          '<div class="stat"><b>20-40</b><span>PC repair cases</span></div>'
-          '<div class="stat"><b>MTCNA</b><span>active certification</span></div>'
-          '<div class="stat"><b>3.61</b><span>Informatics GPA</span></div></div>',
-}
+STATS_DATA = [
+    dict(key='cctv', jump='s-pengalaman',
+         num='<b data-count="100" data-suf="+" data-dec="0">100+</b>',
+         lab_i='kamera CCTV', lab_e='CCTV cameras',
+         more_i='→ pengalaman kerja', more_e='→ work experience'),
+    dict(key='pc', jump='s-pengalaman',
+         num='<b><span data-count="20" data-dec="0">20</span>–<span data-count="40" data-dec="0">40</span></b>',
+         lab_i='kasus perbaikan PC', lab_e='PC repair cases',
+         more_i='→ pengalaman kerja', more_e='→ work experience'),
+    dict(key='mtcna', jump='s-sertifikasi',
+         num='<b>MTCNA</b>',
+         lab_i='sertifikasi aktif', lab_e='active certification',
+         more_i='→ sertifikat', more_e='→ certificate'),
+    dict(key='ipk', jump='s-pendidikan',
+         num='<b data-count="3.61" data-dec="2">3.61</b>',
+         lab_i='IPK S1 Informatika', lab_e='Informatics GPA',
+         more_i='→ pendidikan', more_e='→ education'),
+]
+
+
+def stats_block(lang):
+    sfx = 'i' if lang == 'id' else 'e'
+    cards = ''.join(
+        f'<a class="stat" href="#{d["jump"]}" data-jump="{d["jump"]}">{d["num"]}'
+        f'<span>{d["lab_" + sfx]}</span><span class="stat-more">{d["more_" + sfx]}</span></a>'
+        for d in STATS_DATA)
+    return f'<div class="stats">{cards}</div>'
+
 
 ABOUT = {
     'id': '<div class="sec-h"><h2 class="h2">Topologi yang saya pasang dan rawat.</h2></div>'
@@ -165,30 +184,82 @@ ABOUT = {
 
 SKILLS = {
     'id': [
-        ('IT Support &amp; Infrastruktur', ['CCTV/NVR (100+ titik)', 'Jaringan LAN/WLAN &amp; penarikan kabel', 'Router MikroTik',
-                                            'Troubleshooting hardware &amp; perakitan PC', 'Instalasi Windows', 'On-call support']),
-        ('Server &amp; Jaringan', ['Proxmox VE (VM)', 'Linux server (Ubuntu/Debian)', 'Homelab (self-hosting)', 'AI (LLM &amp; agent workflow)']),
-        ('Pemrograman &amp; Web', ['JavaScript', 'Python', 'PHP (Laravel)', 'Rust', 'HTML5 &amp; CSS3 (Tailwind CSS)', 'Alpine.js']),
-        ('Database &amp; Tools', ['MySQL', 'SQLite', 'Git/GitHub']),
+        ('IT Support &amp; Infrastruktur', [
+            ('cctv', 'CCTV/NVR (100+ titik)'), ('lan', 'Jaringan LAN/WLAN &amp; penarikan kabel'),
+            ('mikrotik', 'Router MikroTik'), ('hw', 'Troubleshooting hardware &amp; perakitan PC'),
+            ('win', 'Instalasi Windows'), ('oncall', 'On-call support')]),
+        ('Server &amp; Jaringan', [
+            ('proxmox', 'Proxmox VE (VM)'), ('linux', 'Linux server (Ubuntu/Debian)'),
+            ('homelab', 'Homelab (self-hosting)'), ('ai', 'AI (LLM &amp; agent workflow)')]),
+        ('Pemrograman &amp; Web', [
+            ('js', 'JavaScript'), ('python', 'Python'), ('php', 'PHP (Laravel)'), ('rust', 'Rust'),
+            ('html', 'HTML5 &amp; CSS3 (Tailwind CSS)'), ('alpine', 'Alpine.js')]),
+        ('Database &amp; Tools', [('mysql', 'MySQL'), ('sqlite', 'SQLite'), ('git', 'Git/GitHub')]),
     ],
     'en': [
-        ('IT support &amp; infrastructure', ['CCTV/NVR (100+ endpoints)', 'LAN/WLAN networking &amp; cabling', 'MikroTik routers',
-                                             'Hardware troubleshooting &amp; PC assembly', 'Windows installation', 'On-call support']),
-        ('Servers &amp; networking', ['Proxmox VE (VMs)', 'Linux servers (Ubuntu/Debian)', 'Homelab (self-hosting)', 'AI (LLM &amp; agent workflow)']),
-        ('Programming &amp; web', ['JavaScript', 'Python', 'PHP (Laravel)', 'Rust', 'HTML5 &amp; CSS3 (Tailwind CSS)', 'Alpine.js']),
-        ('Databases &amp; tools', ['MySQL', 'SQLite', 'Git/GitHub']),
+        ('IT support &amp; infrastructure', [
+            ('cctv', 'CCTV/NVR (100+ endpoints)'), ('lan', 'LAN/WLAN networking &amp; cabling'),
+            ('mikrotik', 'MikroTik routers'), ('hw', 'Hardware troubleshooting &amp; PC assembly'),
+            ('win', 'Windows installation'), ('oncall', 'On-call support')]),
+        ('Servers &amp; networking', [
+            ('proxmox', 'Proxmox VE (VMs)'), ('linux', 'Linux servers (Ubuntu/Debian)'),
+            ('homelab', 'Homelab (self-hosting)'), ('ai', 'AI (LLM &amp; agent workflow)')]),
+        ('Programming &amp; web', [
+            ('js', 'JavaScript'), ('python', 'Python'), ('php', 'PHP (Laravel)'), ('rust', 'Rust'),
+            ('html', 'HTML5 &amp; CSS3 (Tailwind CSS)'), ('alpine', 'Alpine.js')]),
+        ('Databases &amp; tools', [('mysql', 'MySQL'), ('sqlite', 'SQLite'), ('git', 'Git/GitHub')]),
     ],
 }
+
+# keahlian -> proyek (slug) & indeks pekerjaan di JOBS (0 = Prima Karya, 1 = Sinar Galesong)
+SKILL_MAP = {
+    'cctv': {'p': [], 'j': [0]},
+    'lan': {'p': [], 'j': [0]},
+    'mikrotik': {'p': [], 'j': [0]},
+    'hw': {'p': [], 'j': [0]},
+    'win': {'p': [], 'j': [0]},
+    'oncall': {'p': [], 'j': [0]},
+    'proxmox': {'p': ['portfolio'], 'j': []},
+    'linux': {'p': ['portfolio'], 'j': []},
+    'homelab': {'p': ['portfolio'], 'j': []},
+    'ai': {'p': [], 'j': []},
+    'js': {'p': ['portfolio', 'code-turnitin', 'sceatt'], 'j': []},
+    'python': {'p': ['race-engineer', 'code-turnitin'], 'j': []},
+    'php': {'p': [], 'j': [1]},
+    'rust': {'p': ['sceatt'], 'j': []},
+    'html': {'p': ['portfolio', 'code-turnitin', 'sceatt'], 'j': []},
+    'alpine': {'p': ['code-turnitin'], 'j': []},
+    'mysql': {'p': [], 'j': []},
+    'sqlite': {'p': ['sceatt'], 'j': []},
+    'git': {'p': ['portfolio', 'sceatt', 'code-turnitin'], 'j': []},
+}
+
+
+def skill_count(key, lang):
+    m = SKILL_MAP.get(key, {'p': [], 'j': []})
+    np_, nj_ = len(m['p']), len(m['j'])
+    if lang == 'id':
+        return f'{np_} proyek' if np_ else (f'{nj_} kerja' if nj_ else '—')
+    return f'{np_} proj' if np_ else (f'{nj_} job' if nj_ else '—')
 
 
 def skills_block(lang):
     groups = []
     for gi, (title, items) in enumerate(SKILLS[lang], 1):
-        lis = ''.join(f'<li><span class="mono">{gi}.{ii:02d}</span><span>{it}</span></li>' for ii, it in enumerate(items, 1))
-        groups.append(f'<div class="skill"><span class="skill-no">{gi:02d}</span><h3>{title}</h3><ul>{lis}</ul></div>')
-    sub = '4 grup' if lang == 'id' else '4 groups'
+        lis = []
+        for ii, (key, label) in enumerate(items, 1):
+            m = SKILL_MAP.get(key, {'p': [], 'j': []})
+            v = min(1.0, (len(m['p']) + len(m['j'])) / 3.0)
+            lis.append(
+                f'<li><button type="button" class="chip" data-skill="{key}" aria-pressed="false">'
+                f'<span class="mono">{gi}.{ii:02d}</span><span class="chip-t">{label}</span>'
+                f'<span class="chip-n">{skill_count(key, lang)}</span>'
+                f'<i class="chip-bar" aria-hidden="true"><i style="--v:{v:.2f}"></i></i></button></li>')
+        groups.append(f'<div class="skill"><span class="skill-no">{gi:02d}</span><h3>{title}</h3><ul>{"".join(lis)}</ul></div>')
+    sub = '4 grup · pilih chip untuk menyorot proyek terkait' if lang == 'id' else '4 groups · pick a chip to highlight related projects'
+    status = '<p class="skill-status mono" role="status" aria-live="polite"></p>'
     return (f'<div class="sec-h"><h2 class="h2">{"Keahlian" if lang == "id" else "Skills"}</h2>'
-            f'<span class="mono">{sub}</span></div><div class="skills">{"".join(groups)}</div>')
+            f'<span class="mono">{sub}</span></div>{status}<div class="skills">{"".join(groups)}</div>')
 
 
 JOBS = {
@@ -219,17 +290,17 @@ JOBS = {
 
 def jobs_block(lang):
     rows = []
-    for org, when, role, bullets in JOBS[lang]:
+    for ji, (org, when, role, bullets) in enumerate(JOBS[lang]):
         lis = ''.join(f'<li>{b}</li>' for b in bullets)
-        rows.append(f'<div class="job"><div><h3>{org}</h3><span class="mono">{when}</span></div>'
+        rows.append(f'<div class="job" data-job="{ji}"><div><h3>{org}</h3><span class="mono">{when}</span></div>'
                     f'<div><p class="job-role">{role}</p><ul>{lis}</ul></div></div>')
-    sub = '2 tempat' if lang == 'id' else '2 places'
+    sub = '2 tempat · garis mengikuti gulir' if lang == 'id' else '2 places · line follows scroll'
     return (f'<div class="sec-h"><h2 class="h2">{"Pengalaman kerja" if lang == "id" else "Work experience"}</h2>'
-            f'<span class="mono">{sub}</span></div><div class="jobs">{"".join(rows)}</div>')
+            f'<span class="mono">{sub}</span></div><div class="jobs"><i class="tl-fill" aria-hidden="true"></i>{"".join(rows)}</div>')
 
 
 PROJECTS = [
-    dict(no='01', slug='kedaiin', year='2026',
+    dict(no='01', slug='kedaiin', cats=['web'], year='2026',
          title_i='Kedaiin POS', title_e='Kedaiin POS',
          role_i='Pembuat produk POS', role_e='POS product maker',
          short_i='Aplikasi kasir (point of sale); repositori publik Kedaiin-release memuat feed pembaruan rilis, kode aplikasi bersifat privat.',
@@ -238,7 +309,7 @@ PROJECTS = [
          long_e='Point-of-sale app for restaurants: a waiter tablet app and a cashier/waiter PC app, plus a server on the restaurant PC. Updates through the public update.json feed (version, sha256, package URL); the restaurant keeps running fully offline. Application code is not published; the Kedaiin-release repo only carries the feed and release packages.',
          repo='https://github.com/LIinz27/Kedaiin-release', lab_i='feed rilis Kedaiin-release', lab_e='Kedaiin-release feed',
          stack='POS / Kedaiin-release'),
-    dict(no='02', slug='pc-monitor', year='2026',
+    dict(no='02', slug='pc-monitor', cats=['web','infra'], year='2026',
          title_i='PC Monitor', title_e='PC Monitor',
          role_i='Pemantau PC &amp; server', role_e='PC &amp; server monitor',
          short_i='Alat pemantauan kondisi PC dan server, ditulis dalam TypeScript.',
@@ -247,7 +318,7 @@ PROJECTS = [
          long_e='Written in TypeScript with Next.js.',
          repo='https://github.com/LIinz27/pc-monitor', lab_i='repo pc-monitor', lab_e='pc-monitor repo',
          stack='TypeScript'),
-    dict(no='03', slug='sceatt', year='2026',
+    dict(no='03', slug='sceatt', cats=['android'], year='2026',
          title_i='Sceatt', title_e='Sceatt',
          role_i='Aplikasi keuangan pribadi, Android', role_e='Personal finance app, Android',
          short_i='Aplikasi Android pencatatan keuangan pribadi: inti Rust dengan antarmuka WebView.',
@@ -256,7 +327,7 @@ PROJECTS = [
          long_e='Personal finance Android app: daily wallets, UBS gold holdings, and interest-bearing savings. Offline-first: data stays in on-device SQLite; the only outbound connection fetches gold prices. Rust core (JNI) with a WebView interface; built without Gradle.',
          repo='https://github.com/LIinz27/sceatt', lab_i='repo sceatt', lab_e='sceatt repo',
          stack='Rust / WebView'),
-    dict(no='04', slug='race-engineer', year='',
+    dict(no='04', slug='race-engineer', cats=['python'], year='',
          title_i='Race Engineer', title_e='Race Engineer',
          role_i='Tool Python', role_e='Python tool',
          short_i='Dashboard telemetri F1 real-time untuk balapan.',
@@ -265,7 +336,7 @@ PROJECTS = [
          long_e='Real-time F1 telemetry dashboard: live race data in a layout readable at a glance. Separate client/server architecture: display and data collector can run on different machines. Supports F1 2023, 2024, and 2025; based on the Pits n’ Giggles project (credited in the README).',
          repo='https://github.com/LIinz27/race-engineer', lab_i='repo race-engineer', lab_e='race-engineer repo',
          stack='Python'),
-    dict(no='05', slug='code-turnitin', year='2025-2026',
+    dict(no='05', slug='code-turnitin', cats=['web','python'], year='2025-2026',
          title_i='Code-Turnitin', title_e='Code-Turnitin',
          role_i='Fullstack Developer, skripsi', role_e='Fullstack Developer, thesis',
          short_i='Sistem deteksi kemiripan source code (Winnowing + Jaccard Similarity): backend Python/Flask dengan rolling hash Rabin-Karp, antarmuka komparasi dua kolom (Tailwind CSS, Alpine.js).',
@@ -274,7 +345,7 @@ PROJECTS = [
          long_e='Source-code similarity detection system using Winnowing and Jaccard similarity. Python/Flask backend with Rabin-Karp rolling hash; two-column comparison interface (Tailwind CSS, Alpine.js). Tested on 97 repositories (Java, JavaScript, Python), under 10 ms per comparison.',
          repo='https://github.com/LIinz27/Code-Turnitin', lab_i='repo Code-Turnitin', lab_e='Code-Turnitin repo',
          stack='Python / Flask / Tailwind CSS / Alpine.js'),
-    dict(no='06', slug='portfolio', year='2026',
+    dict(no='06', slug='portfolio', cats=['web','infra'], year='2026',
          title_i='Situs Portofolio (dasril.my.id)', title_e='Portfolio Site (dasril.my.id)',
          role_i='Developer &amp; Infrastruktur', role_e='Developer &amp; Infrastructure',
          short_i='Situs statis dwibahasa ID/EN bertema gelap dengan animasi GSAP/Lenis dan topologi 3D WebGL (Three.js); library di-vendor lokal, dibundel esbuild. Di-host sendiri: nginx di VM Proxmox VE + Cloudflare Tunnel.',
@@ -292,14 +363,34 @@ def project_rows(lang, kind):
     for p in PROJECTS:
         desc = p[f'long_{s}'] if kind == 'full' else p[f'short_{s}']
         year = f'<span class="tag">{p["year"]}</span>' if p['year'] else ''
+        cats = ' '.join(p.get('cats', []))
         out.append(
-            f'<article class="prj"><span class="prj-no">{p["no"]}</span><div>'
-            f'<h3>{p[f"title_{s}"]}</h3><p class="prj-role">{p[f"role_{s}"]}</p>'
+            f'<article class="prj" data-slug="{p["slug"]}" data-cats="{cats}"><span class="prj-no">{p["no"]}</span><div>'
+            f'<h3><button type="button" class="prj-open" data-slug="{p["slug"]}" aria-haspopup="dialog">{p[f"title_{s}"]}</button></h3>'
+            f'<p class="prj-role">{p[f"role_{s}"]}</p>'
             f'<p class="desc">{desc}</p>'
             f'<div class="prj-meta">{year}<span class="tag">{p["stack"]}</span>'
             f'<a class="prj-link" href="{p["repo"]}" rel="noopener">{p[f"lab_{s}"]}</a></div>'
             f'</div></article>')
     return ''.join(out)
+
+
+FILTERS = [('all', 'Semua', 'All'), ('web', 'Web', 'Web'), ('python', 'Python', 'Python'),
+           ('android', 'Android', 'Android'), ('infra', 'Infrastruktur', 'Infrastructure')]
+
+
+def filters_block(lang):
+    sfx = 1 if lang == 'id' else 2
+    btns = []
+    for key, li, le in FILTERS:
+        n = len(PROJECTS) if key == 'all' else sum(1 for p in PROJECTS if key in p.get('cats', []))
+        btns.append(f'<button type="button" class="fchip" data-filter="{key}" aria-pressed="{str(key == "all").lower()}">'
+                    f'{li if lang == "id" else le} <b>{n}</b></button>')
+    aria = 'Filter proyek / Filter projects'
+    total = len(PROJECTS)
+    st = f'{total} proyek ditampilkan' if lang == 'id' else f'{total} projects shown'
+    return (f'<div class="filters" role="group" aria-label="{aria}">{"".join(btns)}</div>'
+            f'<p class="filter-status mono" role="status" aria-live="polite">{st}</p>')
 
 
 def projects_block(lang, kind):
@@ -312,7 +403,7 @@ def projects_block(lang, kind):
         sub = '6 projects · each link goes to the public repository' if kind == 'home' else 'Six projects from the CV and LIinz27’s public repositories. Each link points to the project’s public repository; every number mentioned comes from the CV.'
         more = '' if kind == 'full' else '<a class="lnk" href="#proyek" data-v="proyek">Full Projects page</a>'
     head = '' if kind == 'full' else f'<div class="sec-h"><h2 class="h2">{t}</h2><span class="mono">{sub}</span></div>'
-    return f'{head}<div class="prjs">{project_rows(lang, kind)}</div>{more}'
+    return f'{head}{filters_block(lang)}<div class="prjs">{project_rows(lang, kind)}</div>{more}'
 
 
 CERTS = [
@@ -345,18 +436,34 @@ def certs_block(lang):
 
 
 EDU = {
-    'id': ('<div><div class="sec-h"><h2 class="h2">pendidikan</h2></div>'
-           '<div class="edu-row"><h3>Universitas Muhammadiyah Makassar</h3><p>Sarjana Teknik (S1), Teknik Informatika IPK 3.61, lulus Januari 2026.</p></div>'
+    'id': ('<div><div class="sec-h"><h2 class="h2">pendidikan</h2><span class="mono">IPK 3.61 / 4.00</span></div>'
+           '<div class="edu-row"><h3>Universitas Muhammadiyah Makassar</h3>'
+           '<p>Sarjana Teknik (S1), Teknik Informatika, lulus Januari 2026.</p>'
+           '<div class="ipk" style="--v:.9025"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">'
+           '<circle class="ipk-bg" cx="32" cy="32" r="27"/><circle class="ipk-fg" cx="32" cy="32" r="27"/>'
+           '</svg><div class="ipk-t"><b data-count="3.61" data-dec="2">3.61</b><span>IPK · skala 4.00</span></div></div></div>'
            '<div class="edu-row"><h3>SMK Muhammadiyah 2 Bontoala, Makassar</h3><p>2020.</p></div></div>'
-           '<div><div class="sec-h"><h2 class="h2">bahasa</h2></div>'
-           '<div class="edu-row"><h3>Indonesia</h3><p>penutur asli</p></div>'
-           '<div class="edu-row"><h3>Inggris</h3><p>C1 Advanced (EF SET 66/100, sertifikat 2022)</p></div></div>'),
-    'en': ('<div><div class="sec-h"><h2 class="h2">education</h2></div>'
-           '<div class="edu-row"><h3>Universitas Muhammadiyah Makassar</h3><p>Bachelor of Engineering (S1), Informatics GPA 3.61, graduated January 2026.</p></div>'
+           '<div><div class="sec-h"><h2 class="h2">bahasa</h2><span class="mono">2 bahasa</span></div>'
+           '<div class="edu-row"><h3>Indonesia</h3><p>penutur asli</p>'
+           '<div class="bar" role="progressbar" aria-label="Indonesia" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i style="--v:1"></i></div>'
+           '<div class="bar-lab"><span>penutur asli</span><span>100</span></div></div>'
+           '<div class="edu-row"><h3>Inggris</h3><p>C1 Advanced (EF SET 66/100, sertifikat 2022)</p>'
+           '<div class="bar" role="progressbar" aria-label="Inggris — EF SET" aria-valuemin="0" aria-valuemax="100" aria-valuenow="66"><i style="--v:.66"></i></div>'
+           '<div class="bar-lab"><span>EF SET C1</span><span>66 / 100</span></div></div></div>'),
+    'en': ('<div><div class="sec-h"><h2 class="h2">education</h2><span class="mono">GPA 3.61 / 4.00</span></div>'
+           '<div class="edu-row"><h3>Universitas Muhammadiyah Makassar</h3>'
+           '<p>Bachelor of Engineering (S1), Informatics, graduated January 2026.</p>'
+           '<div class="ipk" style="--v:.9025"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">'
+           '<circle class="ipk-bg" cx="32" cy="32" r="27"/><circle class="ipk-fg" cx="32" cy="32" r="27"/>'
+           '</svg><div class="ipk-t"><b data-count="3.61" data-dec="2">3.61</b><span>GPA · 4.00 scale</span></div></div></div>'
            '<div class="edu-row"><h3>SMK Muhammadiyah 2 Bontoala, Makassar</h3><p>2020.</p></div></div>'
-           '<div><div class="sec-h"><h2 class="h2">languages</h2></div>'
-           '<div class="edu-row"><h3>Indonesian</h3><p>native speaker</p></div>'
-           '<div class="edu-row"><h3>English</h3><p>C1 Advanced (EF SET 66/100, certificate 2022)</p></div></div>'),
+           '<div><div class="sec-h"><h2 class="h2">languages</h2><span class="mono">2 languages</span></div>'
+           '<div class="edu-row"><h3>Indonesian</h3><p>native speaker</p>'
+           '<div class="bar" role="progressbar" aria-label="Indonesian" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i style="--v:1"></i></div>'
+           '<div class="bar-lab"><span>native</span><span>100</span></div></div>'
+           '<div class="edu-row"><h3>English</h3><p>C1 Advanced (EF SET 66/100, certificate 2022)</p>'
+           '<div class="bar" role="progressbar" aria-label="English — EF SET" aria-valuemin="0" aria-valuemax="100" aria-valuenow="66"><i style="--v:.66"></i></div>'
+           '<div class="bar-lab"><span>EF SET C1</span><span>66 / 100</span></div></div></div>'),
 }
 
 
@@ -371,14 +478,14 @@ def contact_block(lang):
                 f'<div class="cbox-acts">'
                 f'<button type="button" class="btn btn-ghost copy" data-copy="{MAIL}" data-msg="Email disalin: {MAIL}">Salin email</button>'
                 f'<a class="btn" href="{CV_PDF}">Unduh CV (PDF)</a>'
-                f'<a class="lnk" href="https://github.com/LIinz27" rel="noopener">github · LIinz27</a>'
+                f'<a class="lnk" href="https://github.com/LIinz27" rel="noopener">github · LIinz27<span class="ar" aria-hidden="true">→</span></a>'
                 f'</div></div>')
     return (f'<div class="cbox"><div><h2 class="h2">Let’s talk.</h2>'
             f'<a class="mail" href="mailto:{MAIL}">{MAIL}</a></div>'
             f'<div class="cbox-acts">'
             f'<button type="button" class="btn btn-ghost copy" data-copy="{MAIL}" data-msg="Email copied: {MAIL}">Copy email</button>'
             f'<a class="btn" href="{CV_PDF}">Download CV (PDF)</a>'
-            f'<a class="lnk" href="https://github.com/LIinz27" rel="noopener">github · LIinz27</a>'
+            f'<a class="lnk" href="https://github.com/LIinz27" rel="noopener">github · LIinz27<span class="ar" aria-hidden="true">→</span></a>'
             f'</div></div>')
 
 
@@ -442,7 +549,7 @@ def idx_section(items, title_i, title_e, sub_i, sub_e, aria):
             f'<span class="mono">{it["k"]}</span>'
             f'<b data-l="id">{esc(it["t"])}</b><b data-l="en">{esc(it["t_en"])}</b>'
             f'<i><span data-l="id">{esc(it["m"])}</span><span data-l="en">{esc(it["m_en"])}</span></i></button>')
-    return (f'<section class="sec" data-sec="objek">'
+    return (f'<section class="sec" data-sec="objek" id="s-objek">'
             f'<div class="sec-h"><h2 class="h2"><span data-l="id">{title_i}</span><span data-l="en">{title_e}</span></h2>'
             f'<span class="mono"><span data-l="id">{sub_i}</span><span data-l="en">{sub_e}</span></span></div>'
             f'<div class="idx" role="group" aria-label="{aria}">{"".join(rows)}</div></section>')
@@ -469,6 +576,7 @@ CANDS = [
         idx_sub_i='6 unit · klik untuk menyorot di 3D', idx_sub_e='6 units · click to highlight in 3D',
         idx_aria='Daftar perangkat di rak / Rack devices',
         art='art1',
+        hops=[(446,86,'Anda','You'),(372,162,'Router','Router'),(372,273,'Switch','Switch'),(372,352,'Proxmox VE','Proxmox VE'),(372,426,'NVR','NVR'),(372,493,'PDU','PDU')],
     ),
     dict(
         n=2, cls='c2', scene='scene2', slug='TITIK', dark=True,
@@ -488,6 +596,7 @@ CANDS = [
         idx_sub_i='7 titik · klik untuk menyorot', idx_sub_e='7 nodes · click to highlight',
         idx_aria='Daftar titik topologi / Topology nodes',
         art='art2',
+        hops=[(60,480,'Anda','You'),(210,420,'Edge Cloudflare','Edge Cloudflare'),(232,292,'VM 1 · nginx','VM 1 · nginx'),(336,236,'VM 2 · layanan internal','VM 2 · internal service'),(330,512,'Host Proxmox VE','Host Proxmox VE'),(474,488,'Lapangan Prima Karya','Prima Karya field')],
     ),
     dict(
         n=3, cls='c3', scene='scene3', slug='CETAK BIRU', dark=False,
@@ -507,6 +616,7 @@ CANDS = [
         idx_sub_i='4 lapisan · klik untuk mengisolasi', idx_sub_e='4 layers · click to isolate',
         idx_aria='Daftar lapisan tumpukan / Stack layers',
         art='art3',
+        hops=[(478,84,'Anda','You'),(280,150,'L3 edge','L3 edge'),(280,250,'L2 layanan','L2 services'),(280,350,'L1 3 VM','L1 3 VMs'),(280,452,'L0 host','L0 host')],
     ),
 ]
 
@@ -545,7 +655,20 @@ def head(c, lang_title):
 </head>'''
 
 
-def topbar(home_href, projek_href, cv_href):
+SEARCH_SVG = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" '
+              'stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/>'
+              '<path d="M16 16l4.5 4.5"/></svg>')
+
+SPIN_SVG = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" '
+            'stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12a8 8 0 1 1-2.4-5.7"/>'
+            '<path d="M20 4v4.6h-4.6"/></svg>')
+
+
+def topbar(home_href, projek_href, cv_href, with_cari=True):
+    cari = (f'<button type="button" class="cari-btn" aria-haspopup="dialog" aria-controls="palette" '
+            f'aria-keyshortcuts="Control+K Meta+K">{SEARCH_SVG}<span class="cari-t">'
+            f'<span data-l="id">Cari</span><span data-l="en">Search</span></span><kbd>Ctrl K</kbd></button>'
+            ) if with_cari else ''
     return f'''<header class="top">
   <div class="top-in">
     <a class="brand" href="{home_href}" data-v="home"><b>MDA</b><span>Dasril Asdar</span></a>
@@ -554,11 +677,15 @@ def topbar(home_href, projek_href, cv_href):
       <a class="nav-a" href="{projek_href}" data-v="proyek"><span data-l="id">Proyek</span><span data-l="en">Projects</span></a>
       <a class="nav-a" href="{cv_href}" data-v="cv"><span data-l="id">CV</span><span data-l="en">CV</span></a>
     </nav>
-    <div class="lang" role="group" aria-label="Bahasa / Language">
-      <button type="button" data-lang="id" aria-pressed="true" lang="id">ID</button>
-      <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+    <div class="top-tools">
+      {cari}
+      <div class="lang" role="group" aria-label="Bahasa / Language">
+        <button type="button" data-lang="id" aria-pressed="true" lang="id">ID</button>
+        <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+      </div>
     </div>
   </div>
+  <div class="top-prog" aria-hidden="true"><i></i></div>
 </header>'''
 
 
@@ -575,14 +702,37 @@ def stage(c, items):
       <div data-l="en"><p class="mono info-k">{c['info_k']}</p><h3 class="info-t">{c['info_t_e']}</h3><p class="info-b">{c['info_b_e']}</p><p class="mono info-m">{c['info_m']}</p></div>
     </div>
     <p class="stage-hint"><span data-l="id">{c['hint_i']}</span><span data-l="en">{c['hint_e']}</span></p>
+    <button type="button" class="stage-auto" aria-pressed="false">{SPIN_SVG}<span data-l="id">Putar otomatis</span><span data-l="en">Auto-rotate</span></button>
     <div class="stage-flag" hidden><span class="flag-msg" role="status"></span><button type="button">Coba 3D</button></div>
   </div>
 </div>'''
 
 
+RAIL = [
+    ('s-ringkas', 'Ringkas', 'Summary'),
+    ('s-tentang', 'Tentang', 'About'),
+    ('s-objek', 'Objek 3D', '3D object'),
+    ('s-keahlian', 'Keahlian', 'Skills'),
+    ('s-pengalaman', 'Pengalaman', 'Experience'),
+    ('s-proyek', 'Proyek', 'Projects'),
+    ('s-sertifikasi', 'Sertifikasi', 'Certs'),
+    ('s-pendidikan', 'Pendidikan', 'Education'),
+    ('s-kontak', 'Kontak', 'Contact'),
+]
+
+
+def rail_nav():
+    btns = ''.join(
+        f'<button type="button" data-jump="{sid}" aria-label="Bagian {i:02d}: {li} / Section {i:02d}: {le}">{i:02d}'
+        f'<span class="rail-txt"><span data-l="id">{li}</span><span data-l="en">{le}</span></span></button>'
+        for i, (sid, li, le) in enumerate(RAIL, 1))
+    return (f'<nav class="rail" aria-label="Bagian halaman / Page sections">{btns}'
+            f'<span class="rail-lab" aria-hidden="true"></span></nav>')
+
+
 def home_page(c, items):
     def sec(name, inner):
-        return f'<section class="sec" data-sec="{name}">{inner}</section>'
+        return f'<section class="sec" data-sec="{name}" id="s-{name}">{inner}</section>'
 
     head_html = bi(
         f'<p class="kicker">{c["kicker_i"]}</p>'
@@ -593,7 +743,7 @@ def home_page(c, items):
         f'<p class="role">{ROLE["en"]}</p>{HERO_ACTS["en"]}',
     )
     rest = ''.join([
-        sec('ringkas', bi(STATS['id'], STATS['en'])),
+        sec('ringkas', bi(stats_block('id'), stats_block('en'))),
         sec('tentang', bi(ABOUT['id'], ABOUT['en'])),
         idx_section(items, c['idx_title_i'], c['idx_title_e'], c['idx_sub_i'], c['idx_sub_e'], c['idx_aria']),
         sec('keahlian', bi(skills_block('id'), skills_block('en'))),
@@ -608,6 +758,7 @@ def home_page(c, items):
 <div class="home-grid">
   <div class="copy">
     <div class="hero-head">{head_html}</div>
+    {rail_nav()}
     <div class="hero-rest">{rest}</div>
   </div>
   {stage(c, items)}
@@ -666,6 +817,20 @@ def footer(c):
 </footer>'''
 
 
+def data_scripts():
+    proj = []
+    for p in PROJECTS:
+        proj.append(dict(slug=p['slug'], no=p['no'], year=p['year'], stack=p['stack'], repo=p['repo'],
+                         cats=p.get('cats', []), title_id=p['title_i'], title_en=p['title_e'],
+                         role_id=p['role_i'], role_en=p['role_e'],
+                         long_id=p['long_i'], long_en=p['long_e'],
+                         lab_id=p['lab_i'], lab_en=p['lab_e']))
+    def js(o):
+        return json.dumps(o, ensure_ascii=False).replace('</', '<\\/')
+    return ('<script type="application/json" id="r3-projects">' + js(proj) + '</script>\n'
+            '<script type="application/json" id="r3-skillmap">' + js(SKILL_MAP) + '</script>')
+
+
 def build_candidate(c):
     items = parse_dev(c['scene'])
     js = js_bundle(c['scene'])
@@ -679,6 +844,7 @@ def build_candidate(c):
         + cv_pages()
         + footer(c) + '\n'
         + '<div class="toast" role="status" aria-live="polite"></div>\n'
+        + data_scripts() + '\n'
         + '<script type="module">\n' + js + '\n</script>\n'
         + '</body>\n</html>\n'
     )
@@ -718,14 +884,116 @@ def err_copy_block(lang, c):
     </div>'''
 
 
+def trace_box(c):
+    btns = ''.join(
+        f'<li><button type="button" class="tr-hopbtn" data-hop="{i}"><span class="mono">{i + 1:02d}</span>'
+        f'<span data-l="id">{esc(li)}</span><span data-l="en">{esc(le)}</span></button></li>'
+        for i, (x, y, li, le) in enumerate(c['hops']))
+    return f'''<div class="trace-box">
+    <div class="trace-head">
+      <span class="mono"><span data-l="id">Rute permintaan</span><span data-l="en">Request route</span></span>
+      <span class="mono tr-stat" role="status" aria-live="polite"></span>
+      <button type="button" class="tr-replay">▶ <span data-l="id">Putar ulang</span><span data-l="en">Replay</span></button>
+    </div>
+    <ol class="trace-hops" aria-label="Hop rute / Route hops">{btns}</ol>
+  </div>'''
+
+
 def build_error(c):
     js = ('''
 (function(){
   var DATA = __DATA__;
+  var HOPSC = __HOPSC__;
   var code = '404';
   var root = document.documentElement;
   var svg = document.querySelector('.err-art svg');
+  var stat = document.querySelector('.tr-stat');
+  var NS = 'http://www.w3.org/2000/svg';
+  var tr = { g: null, dash: null, dot: null, hops: [], raf: 0, last: 0 };
+  function cur(){ return root.dataset.lang === 'en' ? 'en' : 'id'; }
+  function T(a, b){ return cur() === 'en' ? b : a; }
   function find(lang, cd){ var a = DATA[lang].codes; for (var i = 0; i < a.length; i++) { if (a[i].code === cd) return a[i]; } return a[0]; }
+  function stopFor(cd){
+    var n = HOPSC.length;
+    if (cd === '403') return 2;
+    if (cd === '404') return 4;
+    if (cd === '410') return Math.min(5, n);
+    if (cd === '500') return n;
+    if (cd === '502') return Math.max(2, n - 1);
+    return n;
+  }
+  function buildTrace(){
+    if (!svg || tr.g) return;
+    var g = document.createElementNS(NS, 'g');
+    g.setAttribute('class', 'trace-layer'); g.setAttribute('aria-hidden', 'true');
+    var dash = document.createElementNS(NS, 'path'); dash.setAttribute('class', 'tr-dash'); g.appendChild(dash);
+    HOPSC.forEach(function(p, i){
+      var c = document.createElementNS(NS, 'circle');
+      c.setAttribute('class', 'tr-hop'); c.setAttribute('cx', p[0]); c.setAttribute('cy', p[1]); c.setAttribute('r', '10');
+      var t = document.createElementNS(NS, 'text');
+      t.setAttribute('class', 'tr-num'); t.setAttribute('x', p[0]); t.setAttribute('y', p[1]); t.textContent = String(i + 1);
+      g.appendChild(c); g.appendChild(t);
+      tr.hops.push({ c: c, t: t });
+    });
+    var dot = document.createElementNS(NS, 'circle');
+    dot.setAttribute('class', 'tr-dot'); dot.setAttribute('r', '14'); dot.setAttribute('cx', HOPSC[0][0]); dot.setAttribute('cy', HOPSC[0][1]);
+    g.appendChild(dot);
+    svg.appendChild(g);
+    tr.g = g; tr.dash = dash; tr.dot = dot;
+  }
+  function hopLabel(i){
+    var b = document.querySelectorAll('.tr-hopbtn')[i];
+    if (!b) return '';
+    var l = b.querySelector('[data-l="' + cur() + '"]');
+    return l ? l.textContent : b.textContent;
+  }
+  function setStat(i){
+    if (!stat) return;
+    stat.textContent = T('hop ', 'hop ') + (i + 1) + '/' + HOPSC.length + ' · ' + hopLabel(i);
+  }
+  function markHop(i){
+    tr.hops.forEach(function(h, q){ h.c.classList.toggle('is-on', q === i); });
+    document.querySelectorAll('.tr-hopbtn').forEach(function(b, q){ b.classList.toggle('is-on', q === i); });
+  }
+  function runTrace(){
+    buildTrace();
+    if (!tr.dash) return;
+    cancelAnimationFrame(tr.raf);
+    var stop = stopFor(code), seq = [], i, j;
+    for (i = 0; i < stop; i++) seq.push(i);
+    if (code === '500') { for (j = stop - 2; j >= 0; j--) seq.push(j); }
+    var d = seq.map(function(k, q){ return (q ? 'L' : 'M') + HOPSC[k][0] + ' ' + HOPSC[k][1]; }).join(' ');
+    tr.dash.setAttribute('d', d);
+    var L = tr.dash.getTotalLength();
+    tr.dash.style.strokeDasharray = L + ' ' + L;
+    document.querySelectorAll('.tr-hopbtn').forEach(function(b, q){
+      b.classList.toggle('is-done', seq.indexOf(q) >= 0);
+      b.classList.remove('is-on');
+    });
+    tr.hops.forEach(function(h){ h.c.classList.remove('is-on'); });
+    tr.dot.classList.toggle('is-wait', code === '503');
+    var last = seq[seq.length - 1];
+    tr.last = last;
+    markHop(-1);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      tr.dash.style.strokeDashoffset = '0';
+      var e0 = tr.dash.getPointAtLength(L);
+      tr.dot.setAttribute('cx', e0.x); tr.dot.setAttribute('cy', e0.y);
+      setStat(last);
+      return;
+    }
+    var dur = (seq.length - 1) * 360 + 300, t0 = performance.now();
+    function step(t){
+      var p = Math.min(1, (t - t0) / dur);
+      var l = L * p;
+      tr.dash.style.strokeDashoffset = String(L - l);
+      var pt = tr.dash.getPointAtLength(l);
+      tr.dot.setAttribute('cx', pt.x); tr.dot.setAttribute('cy', pt.y);
+      if (p < 1) tr.raf = requestAnimationFrame(step); else setStat(last);
+    }
+    tr.dash.style.strokeDashoffset = String(L);
+    tr.raf = requestAnimationFrame(step);
+  }
   function apply(){
     document.querySelectorAll('.err-copy').forEach(function(block){
       var lang = block.dataset.l === 'en' ? 'en' : 'id';
@@ -741,19 +1009,39 @@ def build_error(c):
         g.classList.toggle('is-err', (' ' + g.dataset.err + ' ').indexOf(' ' + code + ' ') >= 0);
       });
     }
-    var cur = root.dataset.lang === 'en' ? 'en' : 'id';
-    document.title = code + ' · ' + find(cur, code).en + ' · Muhammad Dasril Asdar · r3-__N__';
-    document.querySelectorAll('.lang button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.lang === cur)); });
+    var cur2 = root.dataset.lang === 'en' ? 'en' : 'id';
+    document.title = code + ' · ' + find(cur2, code).en + ' · Muhammad Dasril Asdar · r3-__N__';
+    document.querySelectorAll('.lang button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.lang === cur2)); });
+    runTrace();
   }
   document.addEventListener('click', function(e){
     var b = e.target.closest('.err-pick button');
     if (b) { code = b.dataset.code; apply(); return; }
     var lb = e.target.closest('.lang button');
-    if (lb) { root.dataset.lang = lb.dataset.lang === 'en' ? 'en' : 'id'; document.querySelectorAll('.lang button').forEach(function(x){ x.setAttribute('aria-pressed', String(x.dataset.lang === root.dataset.lang)); }); apply(); }
+    if (lb) { root.dataset.lang = lb.dataset.lang === 'en' ? 'en' : 'id'; document.querySelectorAll('.lang button').forEach(function(x){ x.setAttribute('aria-pressed', String(x.dataset.lang === root.dataset.lang)); }); apply(); return; }
+    if (e.target.closest && e.target.closest('.tr-replay')) { runTrace(); }
   });
+  function over(e){
+    var hb = e.target.closest && e.target.closest('.tr-hopbtn');
+    if (!hb) return;
+    var i = +hb.dataset.hop;
+    if (tr.g) markHop(i);
+    if (tr.g) document.querySelectorAll('.tr-hopbtn').forEach(function(b, q){ b.classList.toggle('is-on', q === i); });
+    setStat(i);
+  }
+  function out(e){
+    if (e.target.closest && !e.target.closest('.tr-hopbtn')) return;
+    if (tr.g) markHop(-1);
+    setStat(tr.last);
+  }
+  document.addEventListener('pointerover', over);
+  document.addEventListener('pointerout', out);
+  document.addEventListener('focusin', over);
+  document.addEventListener('focusout', out);
   apply();
 })();''')
     js = js.replace('__DATA__', json.dumps(ERRDATA, ensure_ascii=False)).replace('__N__', str(c['n']))
+    js = js.replace('__HOPSC__', json.dumps([[h[0], h[1]] for h in c['hops']]))
     assert '</script' not in js.lower()
     title = f'404 · Not Found · Muhammad Dasril Asdar · r3-{c["n"]} {c["slug"]} error (mockup lokal)'
     desc = f'Halaman error kandidat r3-{c["n"]} {c["slug"]}: satu templat untuk 403, 404, 410, 500, 502, 503 dengan ilustrasi SVG statis yang menyorot bagian objek sesuai kode.'
@@ -774,7 +1062,7 @@ def build_error(c):
 </head>
 <body class="{c['cls']}" data-gl="boot">
 <a class="skip" href="#main">Lewati ke konten / Skip to content</a>
-{topbar(f'r3-{c["n"]}.html#home', f'r3-{c["n"]}.html#proyek', f'r3-{c["n"]}.html#cv')}
+{topbar(f'r3-{c["n"]}.html#home', f'r3-{c["n"]}.html#proyek', f'r3-{c["n"]}.html#cv', with_cari=False)}
 <main id="main">
   <section class="err">
     <div>
@@ -784,6 +1072,7 @@ def build_error(c):
     <div class="err-art" role="img" aria-label="{c['fb_label']}">
       {art(c['art'])}
     </div>
+    {trace_box(c)}
   </section>
 </main>
 <footer class="err-foot">
