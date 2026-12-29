@@ -11,7 +11,7 @@
 <link rel="preload" href="/assets/fonts/ibm-plex-mono-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/css/site.css?h=21689735">
-<script src="/assets/js/err.js?h=207d62ed" defer></script>
+<script src="/assets/js/err.js?h=1fbcb874" defer></script>
 </head>
 <body>
 <canvas id="fl" aria-hidden="true"></canvas>
@@ -44,8 +44,8 @@
     <div>
       <div class="err-sheet l-id">
         <div class="tr-head"><h2>Rute paket di jaringan</h2><button type="button" class="tr-replay" data-replay>Putar ulang</button></div>
-        <ol class="trace" aria-label="Traceroute lima hop: peramban, edge Cloudflare, tunnel cloudflared, nginx VM101, berkas statis">
-          <li><button type="button" class="hop" data-hop="1"><span class="dot">1</span><span class="hn">peramban</span></button></li><li><button type="button" class="hop" data-hop="2"><span class="dot">2</span><span class="hn">edge Cloudflare</span></button></li><li><button type="button" class="hop" data-hop="3"><span class="dot">3</span><span class="hn">tunnel cloudflared</span></button></li><li><button type="button" class="hop" data-hop="4"><span class="dot">4</span><span class="hn">nginx (VM101)</span></button></li><li><button type="button" class="hop" data-hop="5"><span class="dot">5</span><span class="hn">berkas statis</span></button></li>
+        <ol class="trace" aria-label="Traceroute lima hop: peramban, edge Cloudflare, tunnel, web server, berkas statis">
+          <li><button type="button" class="hop" data-hop="1"><span class="dot">1</span><span class="hn">peramban</span></button></li><li><button type="button" class="hop" data-hop="2"><span class="dot">2</span><span class="hn">edge Cloudflare</span></button></li><li><button type="button" class="hop" data-hop="3"><span class="dot">3</span><span class="hn">tunnel</span></button></li><li><button type="button" class="hop" data-hop="4"><span class="dot">4</span><span class="hn">web server</span></button></li><li><button type="button" class="hop" data-hop="5"><span class="dot">5</span><span class="hn">berkas statis</span></button></li>
         </ol>
         <p class="tr-tip mono" role="status" aria-live="polite">klik hop untuk label</p>
         <p class="end">paket berbalik</p>
@@ -53,8 +53,8 @@
       </div>
       <div class="err-sheet l-en">
         <div class="tr-head"><h2>Packet route across the network</h2><button type="button" class="tr-replay" data-replay>Replay</button></div>
-        <ol class="trace" aria-label="Five-hop traceroute: browser, Cloudflare edge, cloudflared tunnel, nginx VM101, static file">
-          <li><button type="button" class="hop" data-hop="1"><span class="dot">1</span><span class="hn">browser</span></button></li><li><button type="button" class="hop" data-hop="2"><span class="dot">2</span><span class="hn">Cloudflare edge</span></button></li><li><button type="button" class="hop" data-hop="3"><span class="dot">3</span><span class="hn">cloudflared tunnel</span></button></li><li><button type="button" class="hop" data-hop="4"><span class="dot">4</span><span class="hn">nginx (VM101)</span></button></li><li><button type="button" class="hop" data-hop="5"><span class="dot">5</span><span class="hn">static file</span></button></li>
+        <ol class="trace" aria-label="Five-hop traceroute: browser, Cloudflare edge, tunnel, web server, static file">
+          <li><button type="button" class="hop" data-hop="1"><span class="dot">1</span><span class="hn">browser</span></button></li><li><button type="button" class="hop" data-hop="2"><span class="dot">2</span><span class="hn">Cloudflare edge</span></button></li><li><button type="button" class="hop" data-hop="3"><span class="dot">3</span><span class="hn">tunnel</span></button></li><li><button type="button" class="hop" data-hop="4"><span class="dot">4</span><span class="hn">web server</span></button></li><li><button type="button" class="hop" data-hop="5"><span class="dot">5</span><span class="hn">static file</span></button></li>
         </ol>
         <p class="tr-tip mono" role="status" aria-live="polite">click a hop for its label</p>
         <p class="end">packet returned</p>
