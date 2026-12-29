@@ -1,0 +1,88 @@
+[
+ {"url":"http://127.0.0.1:8137/docs/mockup/r5-2.html","out":"../shots/r5-2-desktop.png","w":1280,"h":800,"wait":4600,
+  "actions":[{"type":"eval","expr":"({sw:document.documentElement.scrollWidth,cw:document.documentElement.clientWidth,fonts:document.fonts.status})","key":"desktop"}]},
+ {"url":"http://127.0.0.1:8137/docs/mockup/r5-2.html","out":"../shots/r5-2-mobile.png","w":390,"h":844,"wait":4600,"mobile":true,
+  "actions":[{"type":"eval","expr":"({sw:document.documentElement.scrollWidth,cw:document.documentElement.clientWidth})","key":"mobile"}]},
+ {"url":"http://127.0.0.1:8137/docs/mockup/r5-2-error.html","out":"../shots/r5-2-404.png","w":1280,"h":800,"wait":3200,
+  "actions":[{"type":"eval","expr":"({sw:document.documentElement.scrollWidth,cw:document.documentElement.clientWidth,code:document.getElementById('erCode').textContent,read:document.getElementById('erRead').innerText.replace(/\\s+/g,' ')})","key":"e404"}]},
+ {"url":"http://127.0.0.1:8137/docs/mockup/r5-2-error.html","out":"../shots/r5-2-404-mobile.png","w":390,"h":844,"wait":3200,"mobile":true,
+  "actions":[{"type":"eval","expr":"({sw:document.documentElement.scrollWidth,cw:document.documentElement.clientWidth})","key":"e404m"}]},
+ {"url":"http://127.0.0.1:8137/docs/mockup/r5-2-error.html?code=500","out":"../shots/r5-2-500.png","w":1280,"h":800,"wait":3200,
+  "actions":[{"type":"eval","expr":"({code:document.getElementById('erCode').textContent,read:document.getElementById('erRead').innerText.replace(/\\s+/g,' '),on:document.querySelectorAll('.xr-node.is-on').length})","key":"e500"}]},
+ {"url":"http://127.0.0.1:8137/docs/mockup/r5-2.html","out":"../shots/r5-2-palette.png","w":1280,"h":800,"wait":4200,
+  "actions":[
+   {"type":"eval","expr":"document.getElementById('palBtn').click(); 1"},
+   {"type":"wait","ms":320},
+   {"type":"eval","expr":"(()=>{const i=document.getElementById('palIn'); i.value='proyek'; i.dispatchEvent(new Event('input',{bubbles:true})); i.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowDown',bubbles:true})); return {n:document.querySelectorAll('.pal-o').length, marks:document.querySelectorAll('.pal-o mark').length};})()","key":"pal"}]},
+ {"url":"http://127.0.0.1:8137/docs/mockup/r5-2.html","out":"../shots/r5-2-palette-mobile.png","w":390,"h":844,"wait":4200,"mobile":true,
+  "actions":[
+   {"type":"eval","expr":"document.getElementById('palBtn').click(); 1"},
+   {"type":"wait","ms":320},
+   {"type":"eval","expr":"(()=>{const i=document.getElementById('palIn'); i.value='cctv'; i.dispatchEvent(new Event('input',{bubbles:true})); return {n:document.querySelectorAll('.pal-o').length};})()","key":"palm"}]},
+ {"url":"http://127.0.0.1:8137/docs/mockup/r5-2.html","out":"../shots/r5-2-dialog.png","w":1280,"h":800,"wait":4200,
+  "actions":[
+   {"type":"eval","expr":"document.querySelectorAll('.pcard-t')[2].click(); 1"},
+   {"type":"wait","ms":700},
+   {"type":"eval","expr":"({title:document.getElementById('dlg-t').textContent,hash:location.hash,inert:document.querySelector('.page').inert})","key":"dialog"}]},
+ {"url":"http://127.0.0.1:8137/docs/mockup/r5-2.html","out":"../shots/r5-2-cert.png","w":1280,"h":800,"wait":4200,
+  "actions":[
+   {"type":"eval","expr":"document.querySelector('[data-cert=\"2\"]').click(); 1"},
+   {"type":"wait","ms":1400},
+   {"type":"eval","expr":"({tabs:document.querySelectorAll('.d-tabs button').length,src:document.getElementById('certFrame').getAttribute('src')})","key":"cert"}]},
+ {"url":"http://127.0.0.1:8137/docs/mockup/r5-2.html","out":"../shots/r5-2-chip.png","w":1280,"h":800,"wait":4200,
+  "actions":[
+   {"type":"eval","expr":"window.scrollTo(0, document.querySelector('#s-lapisan').offsetTop - 86); 1"},
+   {"type":"wait","ms":700},
+   {"type":"eval","expr":"document.querySelector('.chip[data-skill=\"js\"]').click(); 1"},
+   {"type":"wait","ms":600},
+   {"type":"eval","expr":"({rel:document.querySelectorAll('#v-home .pcard.is-rel').length,status:document.getElementById('layStatus').innerText.replace(/\\s+/g,' ')})","key":"chip"}]},
+ {"url":"http://127.0.0.1:8137/docs/mockup/r5-2.html","out":"../shots/r5-2-filter.png","w":1280,"h":800,"wait":4200,
+  "actions":[
+   {"type":"eval","expr":"window.scrollTo(0, document.querySelector('#s-pelabuhan').offsetTop - 96); 1"},
+   {"type":"wait","ms":700},
+   {"type":"eval","expr":"document.querySelector('.fchip[data-cat=\"python\"]').click(); 1"},
+   {"type":"wait","ms":600},
+   {"type":"eval","expr":"({home:document.querySelectorAll('#v-home .pcard:not([hidden])').length,status:document.querySelector('#v-home .flt-status').textContent})","key":"filter"}]},
+ {"url":"http://127.0.0.1:8137/docs/mockup/r5-2.html","out":"../shots/r5-2-zoom.png","w":1280,"h":800,"wait":4400,
+  "actions":[
+   {"type":"eval","expr":"document.getElementById('zin').click(); document.getElementById('zin').click(); 1"},
+   {"type":"wait","ms":500},
+   {"type":"eval","expr":"({z:document.getElementById('zpct').textContent,lod:document.getElementById('chart').classList.contains('lod'),tf:document.getElementById('world').getAttribute('transform')})","key":"zoom"}]},
+ {"url":"http://127.0.0.1:8137/docs/mockup/r5-2.html","out":"../shots/r5-2-peek.png","w":1280,"h":800,"wait":4400,
+  "actions":[
+   {"type":"eval","expr":"window.scrollTo(0, 240); 1"},
+   {"type":"wait","ms":500},
+   {"type":"move","x":444,"y":314,"wait":700},
+   {"type":"eval","expr":"({peek:document.getElementById('peek').classList.contains('on'),brg:document.getElementById('brgv').textContent,leg:document.getElementById('brgl').textContent})","key":"peek"}]},
+ {"url":"http://127.0.0.1:8137/docs/mockup/r5-2.html","out":"../shots/r5-2-night.png","w":1280,"h":800,"wait":4400,
+  "actions":[
+   {"type":"eval","expr":"document.querySelector('.palctl button[data-pal=\"night\"]').click(); 1"},
+   {"type":"wait","ms":700},
+   {"type":"eval","expr":"({pal:document.documentElement.getAttribute('data-pal'),bg:getComputedStyle(document.body).backgroundColor})","key":"night"}]},
+ {"url":"http://127.0.0.1:8137/docs/mockup/r5-2.html","out":"../shots/r5-2-dusk.png","w":1280,"h":800,"wait":4400,
+  "actions":[
+   {"type":"eval","expr":"document.querySelector('.palctl button[data-pal=\"dusk\"]').click(); 1"},
+   {"type":"wait","ms":700},
+   {"type":"eval","expr":"({pal:document.documentElement.getAttribute('data-pal'),bg:getComputedStyle(document.body).backgroundColor})","key":"dusk"}]},
+ {"url":"http://127.0.0.1:8137/docs/mockup/r5-2.html","out":"../shots/r5-2-log.png","w":1280,"h":800,"wait":4400,
+  "actions":[
+   {"type":"eval","expr":"window.scrollTo(0, document.querySelector('#s-log').offsetTop + 240); 1"},
+   {"type":"wait","ms":1200},
+   {"type":"eval","expr":"({off:document.getElementById('logPath').style.strokeDashoffset,on:document.querySelectorAll('.lg-node.is-on').length,cur:document.querySelectorAll('.lg-node.is-cur').length})","key":"log"}]},
+ {"url":"http://127.0.0.1:8137/docs/mockup/r5-2.html","out":"../shots/r5-2-sounding.png","w":1280,"h":800,"wait":4400,
+  "actions":[
+   {"type":"eval","expr":"window.scrollTo(0, 720); 1"},
+   {"type":"wait","ms":1300},
+   {"type":"eval","expr":"({nums:[...document.querySelectorAll('.snd-n')].map(e=>e.textContent)})","key":"snd"}]},
+ {"url":"http://127.0.0.1:8137/docs/mockup/r5-2.html#proyek","out":"../shots/r5-2-proyek.png","w":1280,"h":800,"wait":4400,
+  "actions":[{"type":"eval","expr":"({view:document.querySelector('.view:not([hidden])').dataset.view})","key":"proyek"}]},
+ {"url":"http://127.0.0.1:8137/docs/mockup/r5-2.html#cv","out":"../shots/r5-2-cv.png","w":1280,"h":800,"wait":4400,
+  "actions":[{"type":"eval","expr":"({view:document.querySelector('.view:not([hidden])').dataset.view,rows:document.querySelectorAll('#v-cv .cv-row').length})","key":"cv"}]},
+ {"url":"http://127.0.0.1:8137/docs/mockup/r5-2.html","out":"../shots/r5-2-en.png","w":1280,"h":800,"wait":4400,
+  "actions":[
+   {"type":"eval","expr":"document.querySelector('.langbtn[data-lang=\"en\"]').click(); 1"},
+   {"type":"wait","ms":900},
+   {"type":"eval","expr":"({lang:document.documentElement.lang,h1:document.querySelector('.h1').innerText,title:document.title})","key":"en"}]},
+ {"url":"http://127.0.0.1:8137/docs/mockup/r5-2.html","out":"../shots/r5-2-rm.png","w":1280,"h":800,"wait":4400,"media":[{"name":"prefers-reduced-motion","value":"reduce"}],
+  "actions":[{"type":"eval","expr":"({hiddenRv:[...document.querySelectorAll('.rv')].filter(e=>getComputedStyle(e).opacity==='0').length,wi:[...document.querySelectorAll('.wi')].filter(e=>getComputedStyle(e).transform!=='none').length,veil:getComputedStyle(document.getElementById('veil')).display,peek:getComputedStyle(document.getElementById('peek')).display,routeOff:document.getElementById('route').style.strokeDashoffset})","key":"rm"}]}
+]
