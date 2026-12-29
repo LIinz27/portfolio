@@ -103,7 +103,7 @@ Tidak ada keputusan KURANGI: semua yang lolos uji boleh tetap pada intensitas pe
 | `scrollWidth − clientWidth` desktop 1280 | 0 | 0 | 0 |
 | `scrollWidth − clientWidth` ponsel 390 | 0 | 0 | 0 |
 | Ponsel 390×844 | `off` (SVG + flag), 0 resource three | `off` | `off` |
-| Aksi aktif: drag + hover raycast + klik | hit (729,464) → 03/06 MikroTik Router, `.idx-item.is-on = 1` | hit (896,390) → VM101 app-server, `is-on = 1` | hit (840,390) → `L2 · Layanan`, `is-on = 1`, lapisan lain redup (piksel gelap A→B: [31,5;88,7;81,7] → [89,8;122,4;115,6]) |
+| Aksi aktif: drag + hover raycast + klik | hit (729,464) → 03/06 MikroTik Router, `.idx-item.is-on = 1` | hit (896,390) → `VM 1 · app (nginx)`, `is-on = 1` | hit (840,390) → `L2 · Layanan`, `is-on = 1`, lapisan lain redup (piksel gelap A→B: [31,5;88,7;81,7] → [89,8;122,4;115,6]) |
 | Log konsol | 0 error (2 warning PMREM `sigmaRadians` bawaan `RoomEnvironment`) | 0 error (warning sama) | 0 error |
 | Halaman error | byte-identik dengan `7ce9d4a` (sha256 sama, tidak dirender ulang) | idem | idem |
 

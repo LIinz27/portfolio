@@ -9,26 +9,26 @@ const TOTAL = 4;
 const DEV = {
   host: {
     id: 'host', k: '01',
-    t: { id: 'L0 · Proxmox VE · DasrilServer', en: 'L0 · Proxmox VE · DasrilServer' },
-    b: { id: 'Host fisik: satu mesin (Acer Veriton N4680G, i3-10105, 16 GB RAM). Semua lapisan di atasnya berdiri di sini.', en: 'Physical host: one machine (Acer Veriton N4680G, i3-10105, 16 GB RAM). Every layer above stands on this.' },
+    t: { id: 'L0 · Proxmox VE · host homelab', en: 'L0 · Proxmox VE · homelab host' },
+    b: { id: 'Host fisik: satu mesin yang menjalankan semua lapisan di atasnya.', en: 'Physical host: one machine running every layer above it.' },
     m: { id: '1 host · Linux', en: '1 host · Linux' },
   },
   vms: {
     id: 'vms', k: '02',
     t: { id: 'L1 · Tiga VM', en: 'L1 · Three VMs' },
-    b: { id: 'VM101 app-server (nginx), VM102 mon-server (Grafana, Prometheus, Loki), VM100 ai-server (LLM, agent).', en: 'VM101 app-server (nginx), VM102 mon-server (Grafana, Prometheus, Loki), VM100 ai-server (LLMs, agents).' },
-    m: { id: 'VM100 · VM101 · VM102', en: 'VM100 · VM101 · VM102' },
+    b: { id: 'Tiga VM Linux: satu untuk situs ini, dua untuk layanan internal.', en: 'Three Linux VMs: one for this site, two for internal services.' },
+    m: { id: '3 VM', en: '3 VMs' },
   },
   svc: {
     id: 'svc', k: '03',
     t: { id: 'L2 · Layanan', en: 'L2 · Services' },
-    b: { id: 'Nginx untuk situs ini, container monitoring, dan alur kerja agent — dijalankan sebagai unit systemd dan Docker.', en: 'Nginx for this site, monitoring containers, and agent workflows — run as systemd units and Docker containers.' },
-    m: { id: 'nginx · Docker · systemd', en: 'nginx · Docker · systemd' },
+    b: { id: 'Nginx untuk situs ini dan layanan internal di atas VM.', en: 'Nginx for this site and internal services on top of the VMs.' },
+    m: { id: 'nginx · layanan internal', en: 'nginx · internal services' },
   },
   edge: {
     id: 'edge', k: '04',
     t: { id: 'L3 · Cloudflare edge', en: 'L3 · Cloudflare edge' },
-    b: { id: 'dasril.my.id: DNS apex/www di Cloudflare, TLS di edge, lalu tunnel ke VM101. Tanpa port forward router.', en: 'dasril.my.id: apex/www DNS on Cloudflare, TLS at the edge, then a tunnel to VM101. No router port forwarding.' },
+    b: { id: 'dasril.my.id: DNS apex/www di Cloudflare, TLS di edge, lalu tunnel ke VM situs. Tanpa port forward router.', en: 'dasril.my.id: apex/www DNS on Cloudflare, TLS at the edge, then a tunnel to the site VM. No router port forwarding.' },
     m: { id: 'DNS · TLS · tunnel', en: 'DNS · TLS · tunnel' },
   },
 };
@@ -151,9 +151,9 @@ function build(canvas, info) {
   // ---- L1 tiga VM ----
   const L1 = layer('vms', 1, 0.345);
   const vms = [
-    { id: 'vms', x: -0.88, strip: TEAL, name: 'vm101' },
-    { id: 'vms', x: 0, strip: INK, name: 'vm102' },
-    { id: 'vms', x: 0.88, strip: AMBER, name: 'vm100' },
+    { id: 'vms', x: -0.88, strip: TEAL, name: 'vm1' },
+    { id: 'vms', x: 0, strip: INK, name: 'vm2' },
+    { id: 'vms', x: 0.88, strip: AMBER, name: 'vm3' },
   ];
   vms.forEach((v) => {
     const tile = new THREE.Mesh(rbox(0.72, 0.13, 1.08, 0.03), matOf(CREAM));
@@ -193,7 +193,7 @@ function build(canvas, info) {
   const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.06, 24), matOf(AMBER));
   addPart(L3, 'edge', hub);
 
-  // ---- paket turun di kolom nginx (x = -0.88) ----
+  // ---- paket turun di kolom VM situs (x = -0.88) ----
   const DOTN = 18;
   const dotGeo = new THREE.BoxGeometry(0.045, 0.045, 0.045);
   const dots = new THREE.InstancedMesh(dotGeo, new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }), DOTN);
@@ -332,7 +332,7 @@ function build(canvas, info) {
     camera.position.set(tgt.x + Math.sin(az) * Math.cos(elc) * rad, tgt.y + Math.sin(elc) * rad, tgt.z + Math.cos(az) * Math.cos(elc) * rad);
     camera.lookAt(tgt);
 
-    // paket turun di kolom nginx
+    // paket turun di kolom VM situs
     const yTop = layers.edge.g.position.y - 0.05;
     const yBot = layers.host.g.position.y + 0.1;
     for (let i = 0; i < DOTN; i++) {

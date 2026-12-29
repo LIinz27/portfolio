@@ -30,7 +30,7 @@
     <polygon class="fill-2 hl" points="130,250 280,202 430,250 280,298"/>
     <polygon class="fill-3" points="130,250 280,298 280,312 130,264"/>
     <polygon class="fill-3" points="280,298 430,250 430,264 280,312"/>
-    <text x="280" y="236" class="txs" text-anchor="middle">NGINX · GRAFANA · LLM</text>
+    <text x="280" y="236" class="txs" text-anchor="middle">NGINX · LAYANAN INTERNAL</text>
     <circle class="acc" cx="230" cy="272" r="11"/>
     <circle class="acc" cx="280" cy="272" r="11"/>
     <circle class="ghost hl" cx="330" cy="272" r="11"/>
@@ -58,7 +58,7 @@
     <polygon class="fill-2 hl" points="130,452 280,404 430,452 280,500"/>
     <polygon class="fill hl" points="130,452 280,500 280,526 130,478"/>
     <polygon class="fill hl" points="280,500 430,452 430,478 280,526"/>
-    <text x="280" y="464" class="ts" text-anchor="middle">PROXMOX · i3 · 16 GB</text>
+    <text x="280" y="464" class="ts" text-anchor="middle">PROXMOX VE</text>
   </g>
   <text x="20" y="458" class="t">L0</text>
   <text x="20" y="478" class="ts">host</text>

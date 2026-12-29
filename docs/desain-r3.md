@@ -4,10 +4,10 @@
 |---|---|
 | Versi | v1 — 2026-12-29 (WITA) |
 | Penulis | rupa (kartu `t_4a18c934`) |
-| Status | **LOKAL saja** — branch `r3-3d`, belum di-merge ke `main`, belum deploy ke VM101. `dasril.my.id` tetap r2-3+ sampai Sir memilih. **Sudah disaring** (hiasan dicabut): keputusan & tabel per interaksi ada di `docs/desain-r3-trim.md`. |
+| Status | **LOKAL saja** — branch `r3-3d`, belum di-merge ke `main`, belum deploy ke server produksi. `dasril.my.id` tetap r2-3+ sampai Sir memilih. **Sudah disaring** (hiasan dicabut): keputusan & tabel per interaksi ada di `docs/desain-r3-trim.md`. |
 | Input | `docs/riset-r3.md` (nara, `t_ee635f59`), `docs/riset-r2.md` §3.2, `docs/spec.md` v1.5, skill `threejs-scene` |
-| File | `docs/mockup/r3-1.html` … `r3-3.html` + `r3-<n>-error.html`; sumber `docs/mockup/r3-src/`; tangkapan `docs/mockup/shots/r3-*.png` |
-| Bukti | semua angka [T] diukur 2026-12-29 dari VM100 (Chromium 145 headless, SwiftShader, `--use-angle=swiftshader --enable-unsafe-swiftshader`) |
+| File | `docs/mockup/r3-1.html` … `r3-3.html` + `r3-<n>-error.html`; sumber `docs/mockup/r3-src/`; tangkapan `docs/mockup/shots/r3-*.png`; catatan sanitasi `docs/desain-r3-sanitasi.md` |
+| Bukti | semua angka [T] diukur 2026-12-29 di mesin kerja (Chromium 145 headless, SwiftShader, `--use-angle=swiftshader --enable-unsafe-swiftshader`) |
 
 **Brief, 8 baris.** (1) Arah ronde 3: Three.js jadi bintang — objek 3D bermakna, bukan latar shader. (2) Tiga kandidat baru, masing-masing satu file HTML mandiri + halaman error senada. (3) Niche tetap "Network & Infrastructure yang bisa koding": rak, topologi ruang, tumpukan homelab. (4) Interaksi wajib: orbit/drag, raycast hover/klik, scroll menggerakkan kamera/objek. (5) Konten nyata: nama, ringkasan, Prima Karya, 6 proyek + tautan repo, 6 sertifikat PDF, pendidikan, bahasa; ID/EN view-switch. (6) Wajib fallback: `prefers-reduced-motion` + layar kecil (tanpa WebGL) dan perilaku `webglcontextlost`. (7) Semua di lokal (branch `r3-3d`), tidak merge/deploy. (8) Laporan: path, ukuran, library, satu baris pembeda tiap kandidat, status lokal.
 
@@ -78,11 +78,11 @@
 
 **Library & lisensi.** three.js **0.169.0** (MIT, jsDelivr via importmap, di-import dinamis `loadThree()`), addon `RoomEnvironment` (MIT), `RoundedBoxGeometry` (MIT); Space Grotesk & IBM Plex Mono (SIL OFL 1.1, dari `assets/fonts/` repo). Tidak ada pustaka lain (tanpa GSAP/Lenis di mockup r3).
 
-**Ongkos byte / GPU.** HTML 164.333 B mentah / **65.752 B gzip**; three 687.458 B mentah / **138.123 B br** (170.205 gzip); addon ±2 KB br. Transfer desktop terukur (tanpa kompresi HTML di server lokal): **302 KB** (HTML 164 + three 135 + addon 2 + favicon 1); dengan gzip/br di nginx: **≈207 KB** (≤ target G-09 250 KB). Ponsel ≤760 px & reduced-motion: **hanya dokumen** (66 KB gzip) — three tidak diunduh (terukur `performance` → 0 resource). GPU: **243 draw call, 17.072 segitiga**, 1 directional berbayang + 1 fill + 1 point rim + hemi; shadow 2048 (1024 software); PMREM 1× saat init; rAF berhenti saat stage tak terlihat. (Anggaran skill: <300 call, <2 juta tri — lulus; 243 call adalah yang tertinggi dari tiga kandidat karena bayangan & banyak bagian rak.)
+**Ongkos byte / GPU.** HTML 163.977 B mentah / **65.639 B gzip**; three 687.458 B mentah / **138.123 B br** (170.205 gzip); addon ±2 KB br. Transfer desktop terukur (tanpa kompresi HTML di server lokal): **302 KB** (HTML 164 + three 135 + addon 2 + favicon 1); dengan gzip/br di nginx: **≈206 KB** (≤ target G-09 250 KB). Ponsel ≤760 px & reduced-motion: **hanya dokumen** (66 KB gzip) — three tidak diunduh (terukur `performance` → 0 resource). GPU: **243 draw call, 17.072 segitiga**, 1 directional berbayang + 1 fill + 1 point rim + hemi; shadow 2048 (1024 software); PMREM 1× saat init; rAF berhenti saat stage tak terlihat. (Anggaran skill: <300 call, <2 juta tri — lulus; 243 call adalah yang tertinggi dari tiga kandidat karena bayangan & banyak bagian rak.)
 
 **a11y.** Kanvas `aria-hidden=true`; seluruh isi ada di DOM (kartu info default + 6 tombol daftar perangkat + 6 kartu proyek + 5 kartu sertifikat/6 PDF); fallback SVG `role="img"` berlabel dwibahasa; `focus-visible` 2 px teal; target tombol/aksi ≥44 px; audit: 35 elemen interaktif terlihat di Home desktop, **3** di bawah 44 px — semuanya tautan teks inline (`mail` 37 px desktop / 27 px ponsel, 2 tautan footer 17 px) — dicatat, bukan tombol aksi; tidak ada scroll horizontal di 390 px (`scrollWidth 390 = innerWidth 390`).
 
-**Fallback.** State mesin `body[data-gl]`: `boot` (awal / tanpa JS) → `on` | `off` | `lost`. `off` bila `prefers-reduced-motion: reduce`, lebar ≤760 px, atau WebGL gagal: stage menampilkan **SVG rak** (`art1.svg`, 4.708 B) + flag amber ("Mode diam…" / "Layar kecil…" / "WebGL tidak tersedia…") + tombol **"Coba 3D"** (opt-in, memuat three saat diklik). `webglcontextlost`: `preventDefault()`, `disposeScene()`, kanvas ↔ SVG, flag "Konteks WebGL hilang — objek diganti gambar statis." + tombol **"Muat ulang"**, toast; `webglcontextrestored` mencoba boot lagi. Tanpa JS: `body[data-gl=boot]` → SVG + seluruh teks/tautan tetap terbaca.
+**Fallback.** State mesin `body[data-gl]`: `boot` (awal / tanpa JS) → `on` | `off` | `lost`. `off` bila `prefers-reduced-motion: reduce`, lebar ≤760 px, atau WebGL gagal: stage menampilkan **SVG rak** (`art1.svg`, 4.703 B) + flag amber ("Mode diam…" / "Layar kecil…" / "WebGL tidak tersedia…") + tombol **"Coba 3D"** (opt-in, memuat three saat diklik). `webglcontextlost`: `preventDefault()`, `disposeScene()`, kanvas ↔ SVG, flag "Konteks WebGL hilang — objek diganti gambar statis." + tombol **"Muat ulang"**, toast; `webglcontextrestored` mencoba boot lagi. Tanpa JS: `body[data-gl=boot]` → SVG + seluruh teks/tautan tetap terbaca.
 
 **Ditolak.** Pintu kaca `transmission` (biaya render & pass tambahan; rak terbuka lebih jujur); poster PNG `?record=1`; teks 3D/MSDF (label di DOM); rotasi otomatis tanpa masukan; Lenis/scroll-jacking; globe/topologi gaya K1; CDN tanpa versi pin.
 
@@ -90,7 +90,7 @@
 
 ## 3. Kandidat r3-2 — TITIK
 
-**Arah.** NOC malam: topologi ruang gelap — pengunjung (HP) → edge Cloudflare → tunnel → tiga VM di atas host Proxmox → lapangan Prima Karya (CCTV/PC), dengan **32 paket** berjalan di 8 kabel. **Alasan**: topologi adalah bahasa visual yang sudah dimiliki situs ini (halaman error r2 memakai traceroute 5 hop); tiap node = fakta CV/homelab nyata (VM101 nginx, VM102 Grafana/Prometheus/Loki, VM100 LLM/agent, host i3-10105 16 GB, lapangan 100+ CCTV). Ditempatkan sebagai arah gelap karena riset-r3 menandai risiko K1 — dibanding K1, three hanya diunduh saat 3D hidup dan tidak ada tarikan scroll virtual.
+**Arah.** NOC malam: topologi ruang gelap — pengunjung (HP) → edge Cloudflare → tunnel → tiga VM di atas host Proxmox → lapangan Prima Karya (CCTV/PC), dengan **32 paket** berjalan di 8 kabel. **Alasan**: topologi adalah bahasa visual yang sudah dimiliki situs ini (halaman error r2 memakai traceroute 5 hop); tiap node = fakta CV/homelab nyata pada tingkat generik (VM situs dengan nginx, layanan internal, host Proxmox, lapangan 100+ CCTV) — tanpa nama/nomor VM, layanan, atau perangkat keras internal (lihat `docs/desain-r3-sanitasi.md`). Ditempatkan sebagai arah gelap karena riset-r3 menandai risiko K1 — dibanding K1, three hanya diunduh saat 3D hidup dan tidak ada tarikan scroll virtual.
 
 **Token warna (`body.c2`)**.
 
@@ -126,19 +126,19 @@
 
 **Library & lisensi.** Sama dengan r3-1 (three 0.169.0 MIT + `RoomEnvironment`, `RoundedBoxGeometry` MIT; font OFL).
 
-**Ongkos byte / GPU.** HTML 165.792 B / **66.625 B gzip**; three sama (138 KiB br); desktop ≈207 KB br; ponsel & reduced = dokumen saja. GPU: **53 draw call, 16.032 segitiga**; 32 paket = 1 draw call; 8 kabel tabung = 8 draw call; 1 directional berbayang + 2 point + hemi; fog.
+**Ongkos byte / GPU.** HTML 165.260 B / **66.457 B gzip**; three sama (138 KiB br); desktop ≈206 KB br; ponsel & reduced = dokumen saja. GPU: **53 draw call, 16.032 segitiga**; 32 paket = 1 draw call; 8 kabel tabung = 8 draw call; 1 directional berbayang + 2 point + hemi; fog.
 
 **a11y.** 7 node dapat dipilih lewat daftar tombol (bahasa ID/EN, `aria-pressed`); label kanvas-ke-DOM `aria-hidden` (tidak dobel dibacakan); kanvas `aria-hidden`; kartu info default ada di DOM; kontras 8,2–16,6 : 1; fokus terlihat; target ≥44 px; tidak ada scroll horizontal 390 px; 36 elemen interaktif (3 tautan inline <44 px, sama seperti r3-1).
 
-**Fallback.** SVG `art2.svg` (3.699 B): 7 node + ghost 404/410 + legenda; flag + tombol "Coba 3D"; `lost` → SVG + "Muat ulang". Tanpa JS tetap terbaca.
+**Fallback.** SVG `art2.svg` (3.687 B): 7 node + ghost 404/410 + legenda; flag + tombol "Coba 3D"; `lost` → SVG + "Muat ulang". Tanpa JS tetap terbaca.
 
-**Ditolak.** Graf "POP Jakarta–Singapura" (tidak ada di CV — jangan karang); garis additive murni (sulit menampilkan perangkat; dipakai solid PBR + emissive); label MSDF di kanvas; scroll-jacking ala dunia 8–27 MB; lebih dari satu kanvas. **Catatan jujur**: label node yang bertumpuk disembunyikan (di overview 6 dari 7 tampil; label *Proxmox VE* bersembunyi di belakang label VM102) — node tetap bisa diklik + ada daftar 7 titik.
+**Ditolak.** Graf "POP Jakarta–Singapura" (tidak ada di CV — jangan karang); garis additive murni (sulit menampilkan perangkat; dipakai solid PBR + emissive); label MSDF di kanvas; scroll-jacking ala dunia 8–27 MB; lebih dari satu kanvas. **Catatan jujur**: label node yang bertumpuk disembunyikan (di overview 6 dari 7 tampil; label *Proxmox VE* bersembunyi di belakang label VM 2) — node tetap bisa diklik + ada daftar 7 titik.
 
 ---
 
 ## 4. Kandidat r3-3 — CETAK BIRU
 
-**Arah.** Kertas gambar biru-linen: tumpukan homelab **explodable** aksonometrik — L0 host Proxmox → L1 tiga VM → L2 layanan (nginx, Grafana/Loki, LLM) → L3 edge Cloudflare + 18 paket turun di kolom nginx. Scroll **merapatkan** tumpukan (exploded → rakitan); klik lapisan **mengisolasi** (naik 0,26 m, sisanya redup 0,26). **Alasan**: pola (f) explode/assemble + (c) metafora infra; tiap lapisan = fakta homelab nyata; rasa kertas teknik membedakan dari dua lainnya dan dari K1.
+**Arah.** Kertas gambar biru-linen: tumpukan homelab **explodable** aksonometrik — L0 host Proxmox → L1 tiga VM → L2 layanan (nginx, layanan internal) → L3 edge Cloudflare + 18 paket turun di kolom nginx. Scroll **merapatkan** tumpukan (exploded → rakitan); klik lapisan **mengisolasi** (naik 0,26 m, sisanya redup 0,26). **Alasan**: pola (f) explode/assemble + (c) metafora infra; tiap lapisan = fakta homelab nyata; rasa kertas teknik membedakan dari dua lainnya dan dari K1.
 
 **Token warna (`body.c3`)** — plus tekstur grid 34 px di bg (`background-blend-mode: multiply`).
 
@@ -173,11 +173,11 @@
 
 **Library & lisensi.** three 0.169.0 (MIT) + `RoundedBoxGeometry` (MIT) saja — tanpa `RoomEnvironment` (tidak pakai PMREM). Font OFL sama.
 
-**Ongkos byte / GPU.** HTML 154.140 B / **63.776 B gzip**; three sama; desktop ≈205 KB br. GPU: **86 draw call, 6.170 segitiga** — paling ringan dari tiga (tidak ada PMREM, tekstur kecil, 4 grup). Shadow 2048/1024, 18 instanced dot = 1 draw call.
+**Ongkos byte / GPU.** HTML 153.896 B / **63.695 B gzip**; three sama; desktop ≈204 KB br. GPU: **86 draw call, 6.170 segitiga** — paling ringan dari tiga (tidak ada PMREM, tekstur kecil, 4 grup). Shadow 2048/1024, 18 instanced dot = 1 draw call.
 
 **a11y.** 4 tombol daftar lapisan (DESC jelas: L0 host … L3 edge); kartu info default + hasil klik di DOM; kanvas `aria-hidden`; kontras 5,2–11,8 : 1; fokus terlihat; target ≥44 px; 33 elemen interaktif (3 tautan inline <44 px); tidak ada scroll horizontal 390 px.
 
-**Fallback.** SVG `art3.svg` (2.991 B): 4 pelat isometrik + label L0–L3 + garis bantu putus-putus; flag + "Coba 3D"; `lost` → SVG + "Muat ulang"; tanpa JS terbaca.
+**Fallback.** SVG `art3.svg` (2.981 B): 4 pelat isometrik + label L0–L3 + garis bantu putus-putus; flag + "Coba 3D"; `lost` → SVG + "Muat ulang"; tanpa JS terbaca.
 
 **Ditolak.** "Switch 1U raksasa" persis arah C riset (terlalu banyak sub-bagian PCB/kipas/PSU untuk satu putaran; tumpukan 4 lapisan lebih jujur ke data homelab); material transmissive/volumetrik; ortografis penuh (perspektif 26° menjaga tepi & label tetap terbaca tanpa distorsi); auto-rotate; teks 3D.
 
@@ -194,9 +194,9 @@
 | Raycast | 6 unit | 4 lapisan | 7 node (42 mesh) |
 | Label | kartu info DOM + daftar 6 | kartu info DOM + daftar 4 | 7 label HTML diproyeksikan + daftar 7 |
 | Draw call / tris [T] | 243 / 17.072 | 86 / 6.170 | 53 / 16.032 |
-| HTML mentah / gzip [T] | 164.333 / 65.752 B | 154.140 / 63.776 B | 165.792 / 66.625 B |
+| HTML mentah / gzip [T] | 163.977 / 65.639 B | 153.896 / 63.695 B | 165.260 / 66.457 B |
 | Muat 3D (br) [T] | three 138 KB + addon 2 KB | three 138 KB + 1 KB | three 138 KB + 2 KB |
-| Fallback | SVG rak 4.708 B | SVG tumpukan 2.991 B | SVG topologi 3.699 B |
+| Fallback | SVG rak 4.703 B | SVG tumpukan 2.981 B | SVG topologi 3.687 B |
 | Ponsel ≤760 px | SVG, three 0 KB | SVG, three 0 KB | SVG, three 0 KB |
 | Kekuatan | paling literal & mudah dibaca; highlight perangkat jelas | paling menjelaskan arsitektur homelab; paling ringan di GPU | paling "hidup" (paket) & paling dekat ke topologi yang sudah dikenal |
 | Risiko | 243 draw call (tertinggi); rak = benda umum | 4 lapisan bisa dibaca kurang seperti "rak" | paling dekat K1 yang pernah dicabut; label bertumpuk disembunyikan (6/7 di overview) |
@@ -207,9 +207,9 @@ Urutan pilihan pribadi (bukan keputusan): **r3-3 CETAK BIRU** (paling menjelaska
 
 ## 6. Halaman error (`r3-<n>-error.html`)
 
-- Satu templat per kandidat, palet & font sama dengan kandidatnya (body.c1/c2/c3), **tanpa WebGL & tanpa three** (85.108 / 84.143 / 83.440 B mentah; 48.392 B gzip untuk r3-1).
+- Satu templat per kandidat, palet & font sama dengan kandidatnya (body.c1/c2/c3), **tanpa WebGL & tanpa three** (85.103 / 84.101 / 83.430 B mentah; 48.388 B gzip untuk r3-1).
 - Pemilih kode **403, 404, 410, 500, 502, 503** (`aria-pressed`, min 44×44 px); teks ID/EN diambil dari tabel yang sama dengan r2-3+ (pesan nyata: 404 "Tidak ada rute ke alamat ini." → "berhenti di hop 4", 403 "ditahan di gerbang", 410 "node dimatikan", 500 "paket berbalik", 502 "hulu diam", 503 "menunggu maintenance"); ganti kode → kode besar, judul, pesan, baris `end`, dan **sorotan SVG** berganti (`[data-err]` → kelas `.is-err` + drop-shadow amber); ganti bahasa → seluruh blok `[data-l]` berganti, `document.title` ikut.
-- Ilustrasi = SVG fallback yang sama (`art1/2/3`) dengan grup `data-err` per kode: r3-1 → 403 router, 404 slot kosong (dashed), 410 unit yang dulu ada, 500 Proxmox, 502 switch, 503 PDU; r3-2 → 403 edge, 404 node "tidak dikenal", 410 node "dihapus", 500 VM101, 502 link tunnel, 503 host; r3-3 → 403 L3 edge, 404 pelat hantu, 410 L2 layanan, 500 L1 VM, 502 sambungan L3–L2, 503 L0 host.
+- Ilustrasi = SVG fallback yang sama (`art1/2/3`) dengan grup `data-err` per kode: r3-1 → 403 router, 404 slot kosong (dashed), 410 unit yang dulu ada, 500 Proxmox, 502 switch, 503 PDU; r3-2 → 403 edge, 404 node "tidak dikenal", 410 node "dihapus", 500 VM 1, 502 link tunnel, 503 host; r3-3 → 403 L3 edge, 404 pelat hantu, 410 L2 layanan, 500 L1 VM, 502 sambungan L3–L2, 503 L0 host.
 - Tombol: "Kembali ke beranda" → `r3-<n>.html#home`, + CV / Proyek, + footer "Kembali ke kandidat".
 
 Bukti interaksi [T]: r3-1 error — klik 503 → judul "Layanan sedang tidak tersedia.", end "menunggu maintenance", `[data-err].is-err = ['503']`; klik 502 di blok EN + toggle EN → "The gateway got no answer from upstream.", `lang=en`, title "502 · Bad Gateway · …", `is-err = ['502']`.
@@ -240,8 +240,8 @@ Semua diukur ulang pada build final di atas `http://127.0.0.1:8138` (Chromium 14
 - 1 `<h1>` terlihat per view (Home: `Muhammad Dasril Asdar`; Proyek: `Proyek`; CV: `Muhammad Dasril Asdar`); h1 halaman lain `display:none` (tidak di pohon a11y).
 - Tanpa scroll horizontal di 390 px: `scrollWidth 390 = innerWidth 390` (ketiga kandidat).
 - Kanvas `aria-hidden=true`; 1 `role="img"` (fallback SVG) per halaman; `#labels` `aria-hidden=true` + 7 tombol daftar sebagai jalur keyboard.
-- Fallback SVG ukuran: 4.708 / 3.699 / 2.991 B; render di 390 px pada skala ≈0,52–0,56 → label utama ≈11 px, sub-label ≈8 px (kecil; dicatat).
-- Byte: HTML gzip 63,8–66,6 KB; desktop + three br ≈207 KB (target G-09 ≤250 KB lulus **dengan kompresi**; tanpa kompresi 300–302 KB, melampaui target — wajib gzip/br di nginx); ponsel/reduced 63,8–66,6 KB.
+- Fallback SVG ukuran: 4.703 / 3.687 / 2.981 B; render di 390 px pada skala ≈0,52–0,56 → label utama ≈11 px, sub-label ≈8 px (kecil; dicatat).
+- Byte: HTML gzip 63,7–66,5 KB; desktop + three br ≈206 KB (target G-09 ≤250 KB lulus **dengan kompresi**; tanpa kompresi 300–302 KB, melampaui target — wajib gzip/br di nginx); ponsel/reduced 63,7–66,5 KB.
 - GPU: 53–243 draw call (≤300), 6.170–17.072 segitiga (≤2 juta), DPR ≤1,75 (1 di software), shadow ≤2048, rAF berhenti di luar viewport.
 
 ---
@@ -250,21 +250,22 @@ Semua diukur ulang pada build final di atas `http://127.0.0.1:8138` (Chromium 14
 
 | Berkas | Ukuran | Keterangan |
 |---|---|---|
-| `docs/mockup/r3-1.html` | 164.333 B (65.752 gz) | mandiri; CSS+font base64, modul core+scene1+shell inline, SVG inline, three dari CDN |
-| `docs/mockup/r3-2.html` | 165.792 B (66.625 gz) | idem, scene2 (gelap) |
-| `docs/mockup/r3-3.html` | 154.140 B (63.776 gz) | idem, scene3 (cetak biru) |
-| `docs/mockup/r3-1-error.html` … | 85.108 / 84.143 / 83.440 B | tanpa three; pemilih 6 kode; SVG yang sama dengan fallback |
+| `docs/mockup/r3-1.html` | 163.977 B (65.639 gz) | mandiri; CSS+font base64, modul core+scene1+shell inline, SVG inline, three dari CDN |
+| `docs/mockup/r3-2.html` | 165.260 B (66.457 gz) | idem, scene2 (gelap) |
+| `docs/mockup/r3-3.html` | 153.896 B (63.695 gz) | idem, scene3 (cetak biru) |
+| `docs/mockup/r3-1-error.html` … | 85.103 / 84.101 / 83.430 B | tanpa three; pemilih 6 kode; SVG yang sama dengan fallback |
 | `docs/mockup/r3-src/base.css` | 21.640 B | token + komponen |
 | `docs/mockup/r3-src/core.js` | 4.828 B | orbit, tween, makeInfo, deteksi renderer |
-| `docs/mockup/r3-src/scene1.js` | 23.882 B | rak 12U |
-| `docs/mockup/r3-src/scene2.js` | 25.979 B | topologi + paket |
-| `docs/mockup/r3-src/scene3.js` | 15.957 B | tumpukan explodable |
+| `docs/mockup/r3-src/scene1.js` | 23.531 B | rak 12U |
+| `docs/mockup/r3-src/scene2.js` | 25.506 B | topologi + paket |
+| `docs/mockup/r3-src/scene3.js` | 15.761 B | tumpukan explodable |
 | `docs/mockup/r3-src/shell.js` | 5.755 B | view/bahasa/state `data-gl`/contextlost/copy |
-| `docs/mockup/r3-src/art1.svg` … `art3.svg` | 4.708 / 3.699 / 2.991 B | ilustrasi tangan, palet token |
-| `docs/mockup/r3-src/build_r3.py` | 50.021 B | pembangun (konten nyata + perakitan bundle) |
+| `docs/mockup/r3-src/art1.svg` … `art3.svg` | 4.703 / 3.687 / 2.981 B | ilustrasi tangan, palet token |
+| `docs/mockup/r3-src/build_r3.py` | 49.991 B | pembangun (konten nyata + perakitan bundle) |
 | `docs/mockup/r3-src/cdp_shot.mjs` | 9.691 B | driver Chromium headless (screenshot + bukti) |
 | `docs/mockup/r3-src/fonts/*.woff2` | 22.288 + 14.904 B | salinan dari `assets/fonts/` (OFL) |
 | `docs/mockup/shots/r3-*.png` | 17 PNG (3.7M) | semua 1280×800 atau 390×844 |
+| `docs/desain-r3-sanitasi.md` | 4.2 KB | apa yang dihapus dari mockup (nomor VM, layanan internal, perangkat keras) + pola gate grep |
 
 **Shot** (`docs/mockup/shots/`): `r3-{1,2,3}-desktop.png` (1280×800), `r3-{1,2,3}-mobile.png` (390×844), `r3-{1,2,3}-404.png` (1280×800), `r3-{1,2,3}-active.png` (keadaan 3D aktif: drag + hover raycast + klik objek), plus bukti tambahan `r3-1-proyek.png`, `r3-2-cv.png`, `r3-1-en.png`, `r3-1-lost.png`, `r3-1-reduced.png`.
 
@@ -278,7 +279,7 @@ Cara bangun ulang: `python3 docs/mockup/r3-src/build_r3.py <dir_keluar>` → 6 H
 2. **Byte desktop 300–302 KB tanpa kompresi.** Dengan gzip/br ≈207 KB (lulus target 250 KB). Syarat: nginx mengirim gzip/br untuk HTML (font base64 ikut terkompresi). Jika tidak, target G-09 meleset.
 3. **GPU nyata belum diukur.** Semua angka render dari SwiftShader (CPU). Draw call/tris di bawah anggaran, tetapi FPS di laptop/ponsel harus diuji di perangkat nyata; tier kualitas otomatis (3 langkah ala skill) belum dibuat.
 4. **Fallback = SVG, bukan poster render.** Lebih kecil & tematik, tetapi tidak memperlihatkan material/bayangan 3D. Teks sekunder SVG ≈8 px pada 390 px (label utama ≈11 px).
-5. **Label r3-2 bertumpuk.** Di overview 6 dari 7 label tampil; label host (`Proxmox VE`) disembunyikan saat bertumpuk dengan VM102 (by design: urut jarak kamera). Jalur tetap: klik node atau daftar 7 titik.
+5. **Label r3-2 bertumpuk.** Di overview 6 dari 7 label tampil; label host (`Proxmox VE`) disembunyikan saat bertumpuk dengan VM 2 (by design: urut jarak kamera). Jalur tetap: klik node atau daftar 7 titik.
 6. **Tiga tautan inline < 44 px** (mail + 2 footer) — bukan tombol, tidak diubah.
 7. **`?record=1` / poster MP4** tidak dibuat; tangkapan diambil dari Chromium headless.
 8. **K1 check**: r3-2 adalah gelap-topologi. Pembeda dari K1 yang dicabut: tanpa Lenis, three diunduh dinamis (0 KB di ponsel/reduced), 1 kanvas tanpa scroll virtual, fallback SVG. Kalau Sir menilai ini tetap terlalu dekat K1, pilih r3-1 atau r3-3.

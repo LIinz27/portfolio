@@ -352,7 +352,7 @@ html.js[data-view="cv"] .page[data-v="cv"]{display:block}
       <p class="err-note">One template for 403, 404, 410, 500, 502, 503: only the code, one message line, and the highlight in the drawing change.</p>
     </div>
     </div>
-    <div class="err-art" role="img" aria-label="Gambar statis topologi: pengunjung, edge Cloudflare, VM101 nginx, VM102 monitoring, VM100 AI, host Proxmox, lapangan Prima Karya / Static topology drawing">
+    <div class="err-art" role="img" aria-label="Gambar statis topologi: pengunjung, edge Cloudflare, tiga VM di host Proxmox, lapangan Prima Karya / Static topology drawing">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 600" class="art" aria-hidden="true" focusable="false">
   <!-- r3-2 TITIK — topologi ruang statis (fallback + halaman error) -->
   <text x="20" y="30" class="ts">TITIK · TOPOLOGI DASRIL.MY.ID</text>
@@ -388,29 +388,29 @@ html.js[data-view="cv"] .page[data-v="cv"]{display:block}
   <text x="210" y="386" class="t" text-anchor="middle">EDGE</text>
   <text x="210" y="404" class="txs" text-anchor="middle">Cloudflare TLS</text>
 
-  <!-- node: VM102 -->
+  <!-- node: VM 2 -->
   <g>
     <rect class="fill" x="310" y="218" width="52" height="36" rx="8"/>
     <circle class="warm-f" cx="350" cy="230" r="3"/>
   </g>
-  <text x="336" y="188" class="t" text-anchor="middle">VM102</text>
-  <text x="336" y="206" class="txs" text-anchor="middle">Grafana · Loki</text>
+  <text x="336" y="188" class="t" text-anchor="middle">VM 2</text>
+  <text x="336" y="206" class="txs" text-anchor="middle">layanan internal</text>
 
-  <!-- node: VM101 -->
+  <!-- node: VM 1 -->
   <g data-err="500">
     <rect class="fill hl" x="200" y="272" width="52" height="36" rx="8"/>
     <circle class="warm-f" cx="240" cy="284" r="3"/>
   </g>
-  <text x="226" y="242" class="t" text-anchor="middle">VM101</text>
+  <text x="226" y="242" class="t" text-anchor="middle">VM 1</text>
   <text x="226" y="260" class="txs" text-anchor="middle">nginx</text>
 
-  <!-- node: VM100 -->
+  <!-- node: VM 3 -->
   <g>
     <rect class="fill" x="430" y="286" width="52" height="36" rx="8"/>
     <circle class="warm-f" cx="470" cy="298" r="3"/>
   </g>
-  <text x="456" y="256" class="t" text-anchor="middle">VM100</text>
-  <text x="456" y="274" class="txs" text-anchor="middle">LLM · agent</text>
+  <text x="456" y="256" class="t" text-anchor="middle">VM 3</text>
+  <text x="456" y="274" class="txs" text-anchor="middle">layanan internal</text>
 
   <!-- node: host -->
   <g data-err="503">
@@ -419,7 +419,7 @@ html.js[data-view="cv"] .page[data-v="cv"]{display:block}
     <path class="ln-thin" d="M310 516 h28 M310 524 h28"/>
   </g>
   <text x="330" y="556" class="t" text-anchor="middle">HOST</text>
-  <text x="330" y="574" class="ts" text-anchor="middle">Proxmox · i3 / 16 GB</text>
+  <text x="330" y="574" class="ts" text-anchor="middle">Proxmox VE</text>
 
   <!-- node: lapangan -->
   <g>

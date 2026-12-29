@@ -20,28 +20,28 @@ const DEV = {
     b: { id: 'DNS apex/www di Cloudflare, TLS di edge, lalu diteruskan lewat tunnel. Tanpa port forward di router.', en: 'Apex/www DNS on Cloudflare, TLS at the edge, then forwarded through the tunnel. No router port forwarding.' },
     m: { id: 'DNS · TLS · tunnel', en: 'DNS · TLS · tunnel' },
   },
-  vm101: {
-    id: 'vm101', k: '03',
-    t: { id: 'VM101 · app-server (nginx)', en: 'VM101 · app-server (nginx)' },
-    b: { id: 'VM Ubuntu di Proxmox VE. Nginx menyajikan berkas statis situs ini; dijalankan sebagai unit systemd.', en: 'Ubuntu VM on Proxmox VE. Nginx serves this static site; runs as a systemd unit.' },
-    m: { id: 'nginx · systemd', en: 'nginx · systemd' },
+  vm1: {
+    id: 'vm1', k: '03',
+    t: { id: 'VM 1 · app (nginx)', en: 'VM 1 · app (nginx)' },
+    b: { id: 'VM Linux di Proxmox VE. Nginx menyajikan berkas statis situs ini.', en: 'Linux VM on Proxmox VE. Nginx serves this static site.' },
+    m: { id: 'nginx · Linux', en: 'nginx · Linux' },
   },
-  vm102: {
-    id: 'vm102', k: '04',
-    t: { id: 'VM102 · mon-server', en: 'VM102 · mon-server' },
-    b: { id: 'Grafana, Prometheus, Loki — pemantauan homelab jalan di container Docker.', en: 'Grafana, Prometheus, Loki — homelab monitoring runs in Docker containers.' },
-    m: { id: 'Grafana · Prometheus · Loki', en: 'Grafana · Prometheus · Loki' },
+  vm2: {
+    id: 'vm2', k: '04',
+    t: { id: 'VM 2 · layanan internal', en: 'VM 2 · internal services' },
+    b: { id: 'Layanan pemantauan internal, dipisah dari VM situs.', en: 'Internal monitoring services, kept apart from the site VM.' },
+    m: { id: 'layanan internal', en: 'internal services' },
   },
-  vm100: {
-    id: 'vm100', k: '05',
-    t: { id: 'VM100 · ai-server', en: 'VM100 · ai-server' },
-    b: { id: 'LLM dan alur kerja agent; sesi ini sendiri disiapkan dari sini.', en: 'LLMs and agent workflows; this very session is staged from here.' },
-    m: { id: 'LLM · agent', en: 'LLM · agents' },
+  vm3: {
+    id: 'vm3', k: '05',
+    t: { id: 'VM 3 · layanan internal', en: 'VM 3 · internal services' },
+    b: { id: 'Alur kerja otomasi dan alat internal.', en: 'Automation workflows and internal tooling.' },
+    m: { id: 'otomasi internal', en: 'internal automation' },
   },
   host: {
     id: 'host', k: '06',
-    t: { id: 'Proxmox VE · DasrilServer', en: 'Proxmox VE · DasrilServer' },
-    b: { id: 'Satu host (Acer Veriton N4680G, i3-10105, 16 GB RAM): VM100, VM101, VM102.', en: 'One host (Acer Veriton N4680G, i3-10105, 16 GB RAM): VM100, VM101, VM102.' },
+    t: { id: 'Proxmox VE · host homelab', en: 'Proxmox VE · homelab host' },
+    b: { id: 'Satu host fisik menjalankan ketiga VM di atas Proxmox VE.', en: 'One physical host runs all three VMs on Proxmox VE.' },
     m: { id: '1 host · 3 VM', en: '1 host · 3 VMs' },
   },
   field: {
@@ -195,9 +195,9 @@ function build(canvas, info) {
   })();
 
   const vmDefs = [
-    { id: 'vm101', x: -0.56, z: 0.1, em: matTeal, label: 'VM101' },
-    { id: 'vm102', x: 0.02, z: -0.2, em: matAmber, label: 'VM102' },
-    { id: 'vm100', x: 0.6, z: 0.12, em: matTeal, label: 'VM100' },
+    { id: 'vm1', x: -0.56, z: 0.1, em: matTeal, label: 'VM 1' },
+    { id: 'vm2', x: 0.02, z: -0.2, em: matAmber, label: 'VM 2' },
+    { id: 'vm3', x: 0.6, z: 0.12, em: matTeal, label: 'VM 3' },
   ];
   vmDefs.forEach((v) => {
     const g = new THREE.Group();
@@ -268,17 +268,17 @@ function build(canvas, info) {
     scene.add(tube);
     return curve;
   }
-  const v101 = vmWorld('vm101'), v102 = vmWorld('vm102'), v100 = vmWorld('vm100');
+  const vm1p = vmWorld('vm1'), vm2p = vmWorld('vm2'), vm3p = vmWorld('vm3');
 
   const flows = [];
   // pengunjung → edge
   flows.push({ curve: addCable([[-2.45, 0.92, 0.92], [-2.1, 1.45, 0.78], [-1.62, 1.42, 0.62], [-1.2, 1.14, 0.44]]), n: 5, speed: 0.16, hex: AMBER });
-  // edge → VM101 (tunnel)
-  flows.push({ curve: addCable([[-1.26, 1.0, 0.42], [-1.0, 0.78, 0.34], [-0.56, 0.95, 0.22], [v101.x - 0.02, 0.62, v101.z + 0.06]]), n: 7, speed: 0.14, hex: AMBER });
-  // VM101 → VM102 (dalam host)
-  flows.push({ curve: addCable([[v101.x + 0.12, 0.55, v101.z], [v101.x + 0.3, 0.68, v101.z - 0.16], [v102.x, 0.68, v102.z], [v102.x - 0.04, 0.56, v102.z + 0.02]], cableMat, 0.008), n: 4, speed: 0.22, hex: TEAL });
-  // VM101 → VM100
-  flows.push({ curve: addCable([[v101.x + 0.1, 0.52, v101.z + 0.1], [0.0, 0.86, 0.34], [0.42, 0.86, 0.3], [v100.x - 0.06, 0.56, v100.z + 0.08]], cableMat, 0.008), n: 4, speed: 0.2, hex: TEAL });
+  // edge → VM 1 (tunnel)
+  flows.push({ curve: addCable([[-1.26, 1.0, 0.42], [-1.0, 0.78, 0.34], [-0.56, 0.95, 0.22], [vm1p.x - 0.02, 0.62, vm1p.z + 0.06]]), n: 7, speed: 0.14, hex: AMBER });
+  // VM 1 → VM 2 (dalam host)
+  flows.push({ curve: addCable([[vm1p.x + 0.12, 0.55, vm1p.z], [vm1p.x + 0.3, 0.68, vm1p.z - 0.16], [vm2p.x, 0.68, vm2p.z], [vm2p.x - 0.04, 0.56, vm2p.z + 0.02]], cableMat, 0.008), n: 4, speed: 0.22, hex: TEAL });
+  // VM 1 → VM 3
+  flows.push({ curve: addCable([[vm1p.x + 0.1, 0.52, vm1p.z + 0.1], [0.0, 0.86, 0.34], [0.42, 0.86, 0.3], [vm3p.x - 0.06, 0.56, vm3p.z + 0.08]], cableMat, 0.008), n: 4, speed: 0.2, hex: TEAL });
   // lapangan: CCTV → NVR
   flows.push({ curve: addCable([[2.34, 0.3, 0.8], [2.22, 0.44, 0.72], [2.02, 0.4, 0.82], [1.93, 0.3, 0.92]], cableMat, 0.008), n: 3, speed: 0.3, hex: TEAL });
   flows.push({ curve: addCable([[2.54, 0.3, 0.98], [2.38, 0.5, 0.86], [2.12, 0.42, 0.84], [1.96, 0.3, 0.88]], cableMat, 0.008), n: 3, speed: 0.26, hex: TEAL });

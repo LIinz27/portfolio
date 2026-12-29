@@ -25,8 +25,8 @@ const DEV = {
     id: 'proxmox', k: '02',
     t: { id: 'Proxmox VE — host homelab', en: 'Proxmox VE — homelab host' },
     b: {
-      id: 'Tiga VM di satu host: VM101 app-server (nginx, situs ini), VM102 mon-server (Grafana, Prometheus, Loki), VM100 ai-server.',
-      en: 'Three VMs on one host: VM101 app-server (nginx, this site), VM102 mon-server (Grafana, Prometheus, Loki), VM100 ai-server.',
+      id: 'Tiga VM di satu host: satu untuk situs ini, sisanya layanan internal.',
+      en: 'Three VMs on one host: one serves this site, the rest run internal services.',
     },
     m: { id: '3 VM · Linux · nginx', en: '3 VMs · Linux · nginx' },
   },

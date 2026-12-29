@@ -483,7 +483,7 @@ CANDS = [
         info_m='7 titik · paket berjalan · Three.js r169',
         hint_i='Seret memutar · klik node atau label · gulir mengikuti alur paket',
         hint_e='Drag to orbit · click a node or label · scroll follows the packet route',
-        fb_label='Gambar statis topologi: pengunjung, edge Cloudflare, VM101 nginx, VM102 monitoring, VM100 AI, host Proxmox, lapangan Prima Karya / Static topology drawing',
+        fb_label='Gambar statis topologi: pengunjung, edge Cloudflare, tiga VM di host Proxmox, lapangan Prima Karya / Static topology drawing',
         idx_title_i='Titik di topologi', idx_title_e='Nodes in the topology',
         idx_sub_i='7 titik · klik untuk menyorot', idx_sub_e='7 nodes · click to highlight',
         idx_aria='Daftar titik topologi / Topology nodes',
