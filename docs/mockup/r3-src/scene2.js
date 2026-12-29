@@ -491,20 +491,13 @@ function build(canvas, info) {
       }
     }
 
-    // highlight (emissive node naik, glow halus)
+    // highlight (emissive node naik saat hover/pilih; napas emissive + skala hover dicabut)
     Object.keys(hl).forEach((id) => {
       const on = id === selected ? 1 : id === hovered ? 0.75 : 0;
       hl[id].forEach((m) => {
         if (!m.userData.base) m.userData.base = m.material.emissiveIntensity || 1;
-        m.material.emissiveIntensity = m.userData.base * (1 + on * 1.6 + 0.12 * Math.sin(t * 3 + m.id));
+        m.material.emissiveIntensity = m.userData.base * (1 + on * 1.6);
       });
-      const root = nodeRoots[id];
-      if (root) {
-        const targetScale = 1 + on * 0.035;
-        root.scale.x += (targetScale - root.scale.x) * Math.min(1, dt * 9);
-        root.scale.y = root.scale.x;
-        root.scale.z = root.scale.x;
-      }
     });
 
     renderer.render(scene, camera);

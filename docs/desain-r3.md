@@ -4,7 +4,7 @@
 |---|---|
 | Versi | v1 — 2026-12-29 (WITA) |
 | Penulis | rupa (kartu `t_4a18c934`) |
-| Status | **LOKAL saja** — branch `r3-3d`, belum di-merge ke `main`, belum deploy ke VM101. `dasril.my.id` tetap r2-3+ sampai Sir memilih. |
+| Status | **LOKAL saja** — branch `r3-3d`, belum di-merge ke `main`, belum deploy ke VM101. `dasril.my.id` tetap r2-3+ sampai Sir memilih. **Sudah disaring** (hiasan dicabut): keputusan & tabel per interaksi ada di `docs/desain-r3-trim.md`. |
 | Input | `docs/riset-r3.md` (nara, `t_ee635f59`), `docs/riset-r2.md` §3.2, `docs/spec.md` v1.5, skill `threejs-scene` |
 | File | `docs/mockup/r3-1.html` … `r3-3.html` + `r3-<n>-error.html`; sumber `docs/mockup/r3-src/`; tangkapan `docs/mockup/shots/r3-*.png` |
 | Bukti | semua angka [T] diukur 2026-12-29 dari VM100 (Chromium 145 headless, SwiftShader, `--use-angle=swiftshader --enable-unsafe-swiftshader`) |

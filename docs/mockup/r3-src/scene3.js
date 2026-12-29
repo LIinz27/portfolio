@@ -308,10 +308,14 @@ function build(canvas, info) {
       L.active += (on - L.active) * Math.min(1, dt * 9);
       const lift = id === selected ? 0.26 : id === hovered ? 0.1 : 0;
       L.lift += (lift - L.lift) * Math.min(1, dt * 8);
-      L.g.position.y = L.restY + gap * L.k + L.lift + Math.sin(t * 0.6 + L.k) * 0.004;
+      L.g.position.y = L.restY + gap * L.k + L.lift;
       // redupkan lapisan lain saat ada yang dipilih
       const dim = selected && selected !== id ? 0.26 : 1;
-      L.mats.forEach((m) => { m.opacity += (dim - m.opacity) * Math.min(1, dt * 8); m.transparent = m.opacity < 0.99; });
+      L.mats.forEach((m) => {
+        m.opacity += (dim - m.opacity) * Math.min(1, dt * 8);
+        const tr = m.opacity < 0.99;
+        if (m.transparent !== tr) { m.transparent = tr; m.needsUpdate = true; } // toggle blended/opaque butuh recompile program
+      });
       L.lines.forEach((l) => { l.material.opacity = 0.2 + 0.65 * (selected && selected !== id ? 0.3 : 1) * (1 + L.active * 0.35); });
     });
 

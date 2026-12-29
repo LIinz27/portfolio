@@ -131,12 +131,11 @@ function build(canvas, info) {
   const matLedAmber = mkLed(AMBER);
   const matLedDim = new THREE.MeshStandardMaterial({ color: 0x18211f, roughness: 0.5, metalness: 0.2 });
 
-  const leds = [];
+  // LED statis (emissive tetap): kedipan LED dicabut — tidak membawa info (lihat docs/desain-r3-trim.md).
   const addLed = (parent, mat, x, y, z, w = 0.006, h = 0.006) => {
     const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.004), mat);
     m.position.set(x, y, z);
     parent.add(m);
-    leds.push({ mat: mat.clone ? mat : mat, base: 2.2, ph: Math.random() * 6.28, sp: 1.2 + Math.random() * 2.4 });
     return m;
   };
 
@@ -456,7 +455,7 @@ function build(canvas, info) {
   ro.observe(stage);
 
   // ---- loop ----
-  let raf = 0, t0 = performance.now(), t = 0, running = true, visible = true;
+  let raf = 0, t0 = performance.now(), running = true, visible = true;
   const io = new IntersectionObserver((es) => { visible = es[0].isIntersecting; }, { threshold: 0.02 });
   io.observe(stage);
 
@@ -465,7 +464,6 @@ function build(canvas, info) {
     const dt = Math.min(0.05, (now - t0) / 1000);
     t0 = now;
     if (!visible) return;
-    t += dt;
     orbit.step(dt);
     readScroll();
 
@@ -473,7 +471,7 @@ function build(canvas, info) {
     const sp = smooth(scrollP);
     let ty = lerp(0.555, 0.24, sp);
     let rr = lerp(1.92, 1.48, sp);
-    let az = lerp(-0.32, 0.42, sp) + Math.sin(t * 0.22) * 0.012;
+    let az = lerp(-0.32, 0.42, sp);
     let pol = lerp(1.30, 1.38, sp);
 
     // fokus ke perangkat
@@ -514,11 +512,6 @@ function build(canvas, info) {
         hl.veil.material.opacity = hlTarget[id] * 0.2;
         hl.edge.material.opacity = hlTarget[id] * 0.9;
       }
-    }
-    // LED berkedip
-    for (let i = 0; i < leds.length; i++) {
-      const L = leds[i];
-      L.mat.emissiveIntensity = L.base * (0.62 + 0.38 * Math.sin(t * L.sp + L.ph));
     }
     renderer.render(scene, camera);
   }
