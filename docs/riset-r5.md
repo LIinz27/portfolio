@@ -52,7 +52,7 @@
 
 ## 2. Arah yang SUDAH dipakai — dan kenapa dua arah ini bukan re-skin
 
-### 2.1 Daftar lengkap (25 nama; 8 di antaranya pernah jadi kandidat mockup)
+### 2.1 Daftar lengkap (25 nama; 7 di antaranya pernah jadi kandidat mockup)
 
 | # | Nama | Sumber | Terang/gelap | Material | Gerak khas | Dikirim? |
 |---|---|---|---|---|---|---|
@@ -129,7 +129,7 @@
 
 **Kalimat konsep.** Situs ini adalah **peta laut (chart) milik penjaga jalur** — Deretan angka CV adalah *sounding* (angka kedalaman), pengalaman adalah *log pelayaran*, proyek adalah *pelabuhan*, keahlian adalah *lapisan peta* yang bisa dinyalakan, dan 404 adalah **terra incognita**.
 
-### 3.1 Referensi terukur (5 inti + 3 pendukung), diakses 2026-12-30
+### 3.1 Referensi terukur (5 inti + 4 pendukung), diakses 2026-12-30
 
 Semua angka [T] dari probe statis. "Hex" = warna paling sering muncul di CSS yang terbaca, urut frekuensi.
 
@@ -156,7 +156,7 @@ Semua angka [T] dari probe statis. "Hex" = warna paling sering muncul di CSS yan
 
 **Pelajaran terukur dari tabel ini**
 
-- Yang "kartografis" di layar **bukan** gaya vintage: A1–A5 semuanya situs modern bersih dengan **1 keluarga sans/serif netral + 1 aksen**, bukan ornamen. Gaya lama ada di *aset peta*-nya (A4), bukan di UI.
+- Yang "kartografis" di layar **bukan** gaya vintage: A1–A5 semuanya situs modern bersih (satu sans/serif utama + satu aksen; A2 paling ramai: Matter + Hind + Noto Serif + Espuma, 33 `@font-face` [T]) — tanpa ornamen *old map*. Gaya lama ada di *aset peta*-nya (A4), bukan di UI.
 - **Tidak satu pun** dari 9 referensi memakai `animation-timeline` (scroll-driven CSS) — semua 0 [T]. Gerak mereka datang dari JS (GSAP/ScrollTrigger/slick/swiper/barba) atau tidak ada. Jadi kalau A ingin "rute menggambar ikut scroll" dengan CSS scroll-driven, A akan lebih baru dari referensinya.
 - Situs museum **paling berat** (CSS 4,4 MB) dan **paling sedikit reduksi gerak** (A1 0 aturan, A2 1 aturan) [T] — bukan model untuk diikuti.
 
