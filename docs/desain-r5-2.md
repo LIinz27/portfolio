@@ -4,7 +4,7 @@
 |---|---|
 | Versi | v1 — 2026-12-30 (WITA) |
 | Penulis | rupa (kartu `t_ec620613`) — **KANDIDAT 2 dari 3** |
-| Status | **TIDAK DIPILIH** — Sir memilih r5-3 KALIBER (2026-12-30); disimpan sebagai arsip kandidat. Awalnya lokal di branch `r5` (dari `r4`) |
+| Status | **Kandidat tidak terpilih** — Sir memilih r5-3 KALIBER (2026-12-30); disimpan sebagai arsip kandidat. Awalnya lokal di branch `r5` (dari `r4`) |
 | Konsep | Situs = **peta laut modern (chartplotter/ECDIS) milik penjaga jalur** — terang, hangat, mewah-tenang: vellum + tinta indigo + kuningan |
 | Dasar | `docs/riset-r5.md` (§3 A), `docs/desain-r3-plus.md` (daftar komponen), `docs/desain-r3-sanitasi.md` (gate infra), `docs/desain-r4.md` (yang tidak diulang) |
 | Hasil | `docs/mockup/r5-2.html` · `docs/mockup/r5-2-error.html` · sumber `docs/mockup/r5-2-src/` · **21 PNG** `docs/mockup/shots/r5-2-*.png` |

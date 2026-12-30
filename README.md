@@ -6,7 +6,12 @@ Situs portofolio pribadi **Muhammad Dasril Asdar** ([@LIinz27](https://github.co
 
 ## Stack
 
-Situs statis: HTML pra-render penuh (konten terbaca tanpa JS) + satu file CSS + satu file JS, **0 library JS** (vanilla + rAF + SVG + CSS; tanpa CDN, tanpa WebGL). Font di-host lokal, tanpa teks base64 per halaman. Nol request ke domain luar, tanpa analytics, tanpa cookie. Rancangan ada di [`docs/desain-r5-3.md`](docs/desain-r5-3.md) (terpilih 2026-12-30), riset [`docs/riset-r5.md`](docs/riset-r5.md), kandidat lain [`docs/desain-r5-2.md`](docs/desain-r5-2.md) (tidak dipilih); dokumen desain lama (r2/r3/r4) tetap di `docs/` sebagai arsip.
+Situs statis **KALIBER (r5-3)**: HTML pra-render penuh (konten terbaca tanpa JS) + satu file CSS (`assets/css/kaliber.css`) + satu file JS utama (`assets/js/kaliber.js`) + satu JS halaman error (`assets/js/kaliber-err.js`). **0 library JS** — vanilla + `requestAnimationFrame` + SVG + CSS (tanpa CDN, tanpa WebGL, tanpa build step). Font SIL OFL di-host sendiri di `assets/fonts/` (Bodoni Moda 400/600, Bodoni Moda SC, JetBrains Mono, Geist 400/500 — 6 woff2 + 4 lisensi `OFL-*.txt`), tanpa teks base64 per halaman. Semua halaman dihasilkan [`tools/gen.py`](tools/README.md) (Python 3 stdlib; 6 halaman + 6 error + `sitemap.xml`). Rancangan ada di [`docs/desain-r5-3.md`](docs/desain-r5-3.md) (terpilih 2026-12-30, ADR-15), riset [`docs/riset-r5.md`](docs/riset-r5.md), kandidat tidak terpilih [`docs/desain-r5-2.md`](docs/desain-r5-2.md) (PETA PELAYARAN) dan `docs/desain-r4.md` (KONSOL SHIFT, branch `r4`); dokumen desain lama (r2/r3) tetap di `docs/` sebagai arsip.
+
+Dua hal yang perlu ditulis apa adanya (temuan audit `docs/audit-r5-kaliber.md`, 2026-12-30):
+
+- **Tanpa analytics di repo — tetapi tidak nol request pihak ketiga di edge.** Repo ini tidak memuat analytics, tracker, atau cookie. Namun zona Cloudflare (CDN/tunnel) menyuntikkan beacon RUM `static.cloudflareinsights.com/beacon.min.js` ke respons HTML untuk request browser: satu request pihak ketiga per pageview yang **bukan dari repo** (berkas origin tetap byte-identik, +367 B sisipan di edge).
+- **Aset lama `assets/js/site.js` dan `assets/css/site.css` sudah dihapus dari repo** (sejak `5a8eec0`, sisa r2-3+), tetapi masih tersaji 200 dari cache edge (`cf-cache-status: HIT`, `max-age=604800`) sampai TTL habis atau di-purge — bukan dari repo lagi.
 
 ## Prasyarat
 

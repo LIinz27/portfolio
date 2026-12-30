@@ -319,7 +319,7 @@ Kursor kustom/`cursor:none` · marquee/kilau logam berulang · parallax guilloch
 
 ## 13. Status & berkas
 
-**LOKAL saja.** Branch `r5` (dari `r4`), commit di-push ke `origin/r5`; **`main` tidak disentuh** (`origin/main` tetap `7169d9f`), **tidak ada deploy**, tidak ada perubahan nginx/tunnel.
+**Terpasang & live di `dasril.my.id` sejak 2026-12-30** (`ca853e3`; perbaikan pasca-audit `t_ef57d174`). Awalnya dokumen ini ditulis saat kandidat masih lokal di branch `r5` (dari `r4`) — sebelum `main` disentuh, sebelum deploy.
 
 | Berkas | Isi |
 |---|---|

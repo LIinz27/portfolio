@@ -2,9 +2,10 @@
 
 | | |
 |---|---|
-| Versi | v1.5 — 2026-12-28 (v1.4: 2026-12-28; v1.3: 2026-12-22; v1.2: 2026-12-22; v1.1: 2026-12-22; v1: 2026-12-22) |
-| Penulis | karta (kartu kanban `t_33571316`; amandemen v1.2 `t_20d9b960`; v1.3 `t_985415aa`; v1.4 `t_7ec1c1a6`; v1.5 `t_8077826e`) |
-| Status | Diterima (semua ADR di bawah), kecuali yang ditandai **Digantikan** |
+| Versi | v1.6 — 2026-12-30 (v1.5: 2026-12-28; v1.4: 2026-12-28; v1.3: 2026-12-22; v1.2: 2026-12-22; v1.1: 2026-12-22; v1: 2026-12-22) |
+| Penulis | karta (kartu kanban `t_33571316`; amandemen v1.2 `t_20d9b960`; v1.3 `t_985415aa`; v1.4 `t_7ec1c1a6`; v1.5 `t_8077826e`; v1.6 `t_ad1da3b5`) |
+| Status | Diterima (semua ADR di bawah), kecuali yang ditandai **Digantikan** / **Usang** |
+| Revisi v1.6 | **ADR-15**: desain **r5-3 KALIBER** dipilih Sir 2026-12-30 menggantikan r2-3+ TERANG CAIR+ (menggantikan ADR-14; kandidat yang tidak dipilih: r4 KONSOL SHIFT, r5-2 PETA PELAYARAN) — gelap saja, **0 library JS** (vanilla + rAF + SVG + CSS), tanpa build step; **ADR-12 ditandai usang** (`assets/vendor/`, `tools/build-vendor.sh` dihapus). **Sanitasi P2-4 audit `aaac491`**: 4 baris ADR-02/06 (baris 51, 57, 70, 173) yang cocok gate `docs/desain-r3-sanitasi.md` §2 diganti istilah generik (tunnel VPN mesh). Angka CV tidak disentuh. |
 | Revisi v1.5 | **ADR-14**: desain **r2-3+ TERANG CAIR+** dipilih Sir menggantikan K1 (menggantikan ADR-10) — terang saja, satu palet gading + kanvas medan cair teal/amber, 20 interaksi, GSAP trio (Lenis + Three dilepas). ADR-10 ditandai digantikan; ADR-12 dicatat sebagian (daftar library); ADR-13 tidak berubah (tetap 6 kode; aksen traceroute kini 5 hop). Angka CV tidak disentuh. |
 | Revisi v1.4 | Empat ADR baru: **ADR-10** K1 KONSTELASI HOP dipilih menggantikan P1/P4 dua-mode (menggantikan ADR-09, mode gelap saja, toggle dilepas); **ADR-11** pencabutan batasan lama (Sir, 24 Des 2026); **ADR-12** vendor library GSAP/Lenis/Three + build step esbuild (menggantikan ADR-08, sebagian ADR-07); **ADR-13** halaman error via nginx `error_page` + batas Cloudflare Free. Semua **Diterima**, tanggal 2026-12-28 (rentang kartu 28–29 Des 2026). Angka CV tidak disentuh. |
 | Revisi v1.3 | Dua mode terang/gelap jadi keputusan desain final (keputusan Sir 2026-12-22: terang = P1 Editorial Ivory, gelap = P4 Charcoal Ivory). **ADR-09** ditambahkan: satu set token semantik dengan dua palet + satu toggle + skrip pra-paint, bukan dua situs/CSS terpisah. ADR-01 dan ADR-03 diberi catatan silang; ADR-07 diberi catatan P5 (13 animasi yang sama, jalan di dua mode), ADR-08 tidak berubah. Rujukan implementasi pindah dari P4 ke `mockup/premium-5.html`. **Angka CV dan arah visual tidak disentuh.** |
@@ -48,13 +49,13 @@ Format tiap ADR: **Konteks → Opsi → Keputusan → Alasan → Alternatif yang
 
 **Status:** Diterima.
 
-**Konteks.** VM app (Ubuntu 24.04.3 LTS, Docker aktif) milik Sir. Saat dicek 2026-12-22: tidak ada listener di port 80/443, `cloudflared` belum terpasang. Koneksi internet rumah memakai IP publik dinamis — terukur 2026-12-22 dari VM app dan VM otak, nilainya sengaja tidak dicatat di dokumen publik ini dan berubah antar pengukuran (dua pembacaan ±7 menit terpisah, oktet terakhir berbeda); status CGNAT tidak diverifikasi. Membuka port ke rumah adalah risiko tersendiri. Domain menyusul. Membuat situs ini hidup di homelab sekaligus **membuktikan** niche "network & infra". Catatan desain sebelumnya (2026-12-21): Tailscale Funnel + domain sendiri menghasilkan sertifikat TLS yang tidak cocok.
+**Konteks.** VM app (Ubuntu 24.04.3 LTS, Docker aktif) milik Sir. Saat dicek 2026-12-22: tidak ada listener di port 80/443, `cloudflared` belum terpasang. Koneksi internet rumah memakai IP publik dinamis — terukur 2026-12-22 dari VM app dan VM otak, nilainya sengaja tidak dicatat di dokumen publik ini dan berubah antar pengukuran (dua pembacaan ±7 menit terpisah, oktet terakhir berbeda); status CGNAT tidak diverifikasi. Membuka port ke rumah adalah risiko tersendiri. Domain menyusul. Membuat situs ini hidup di homelab sekaligus **membuktikan** niche "network & infra". Catatan desain sebelumnya (2026-12-21): tunnel publik dari penyedia VPN mesh (mode Funnel) + domain sendiri menghasilkan sertifikat TLS yang tidak cocok.
 
 **Opsi.**
 1. Homelab VM app di belakang **Cloudflare Tunnel** (`cloudflared`, outbound saja).
 2. Port forward router → VM app:80/443.
 3. Vercel / GitHub Pages.
-4. Tailscale Funnel + domain sendiri.
+4. Tunnel publik dari penyedia VPN mesh (mode Funnel) + domain sendiri.
 
 **Keputusan.** Opsi 1. Situs disajikan web server statis di VM app (nginx/caddy, diputuskan di kartu deploy), diakses lewat Cloudflare Tunnel ke domain.
 
@@ -67,7 +68,7 @@ Format tiap ADR: **Konteks → Opsi → Keputusan → Alasan → Alternatif yang
 **Alternatif yang ditolak.**
 - **Port forward:** mengekspos VM app ke internet, bergantung pada IP dinamis, dan memindahkan beban TLS/keamanan ke rumah. Ditambah lagi stack media lain berbagi host yang sama.
 - **Vercel/GitHub Pages:** gratis dan andal, tapi tidak menunjukkan kemampuan infra dan memakai pihak ketiga untuk hal yang bisa dikerjakan sendiri. Juga bertentangan dengan niat memakai homelab. (Mirror ke Cloudflare Pages tetap di backlog sebagai jaring pengaman dengan pemicu "homelab mati > 24 jam dua kali dalam 30 hari".)
-- **Tailscale Funnel + domain sendiri:** sertifikat TLS tidak cocok untuk domain kustom (catatan 2026-12-21).
+- **Tunnel publik dari penyedia VPN mesh (mode Funnel) + domain sendiri:** sertifikat TLS tidak cocok untuk domain kustom (catatan 2026-12-21).
 
 **Risiko yang diterima.** Situs mati kalau listrik/internet rumah mati. Mitigasi: `cloudflared` sebagai systemd service (`enable`), halaman statis kecil sehingga cepat pulih, dan mirror di backlog dengan pemicu uptime.
 
@@ -170,7 +171,7 @@ Format tiap ADR: **Konteks → Opsi → Keputusan → Alasan → Alternatif yang
 2. Beli/daftar domain dulu, baru deploy publik.
 3. Deploy tanpa domain via IP lokal saja (hanya untuk uji internal).
 
-**Keputusan.** Opsi 3 untuk uji internal (VM app diakses dari LAN/Tailscale), lalu Opsi 2 untuk publik. Situs tidak dicantumkan di lamaran sebelum domain tetap aktif.
+**Keputusan.** Opsi 3 untuk uji internal (VM app diakses dari LAN dan VPN mesh internal), lalu Opsi 2 untuk publik. Situs tidak dicantumkan di lamaran sebelum domain tetap aktif.
 
 **Alasan.**
 - URL `trycloudflare` bersifat sementara dan tidak layak dicetak di CV atau lamaran.
@@ -341,7 +342,7 @@ Format tiap ADR: **Konteks → Opsi → Keputusan → Alasan → Alternatif yang
 
 ## ADR-12: Library vendor (GSAP, Lenis, Three.js) + build step esbuild
 
-**Status:** Diterima (2026-12-28) — **sebagian dicatat ADR-14**: Lenis 1.3.32 dan Three.js 0.188.0 dilepas (r2-3+ tidak memakainya); yang tetap berlaku: library di-vendor lokal + build step esbuild, kini untuk GSAP trio saja.
+**Status:** **Usang (2026-12-30, ADR-15).** Diterima 2026-12-28; dicatat sebagian ADR-14 (Lenis 1.3.32 + Three.js 0.188.0 dilepas, GSAP trio + esbuild tetap). Sejak KALIBER live (`5a8eec0`) **tidak ada library JS sama sekali**: `assets/vendor/`, `tools/build-vendor.sh`, dan build step esbuild dihapus — tidak ada yang di-vendor, tidak ada yang di-bundle. Catatan ini dipertahankan sebagai sejarah.
 
 **Konteks.** K1 butuh timeline/scroll (GSAP ScrollTrigger + SplitText), smooth scroll (Lenis), dan kanvas 3D (Three.js). Mockup memakai CDN jsDelivr: Three.js 0.188.0 di sana 420,4 KB gzip (modul penuh), tree-shake ±134,8 KB. Situs di-host statis di VM app di belakang Cloudflare Tunnel; `desain-interaktif.md` §9.2/§10 menyarankan vendor + bundle untuk produksi. Batasan lama sudah dicabut (ADR-11).
 
@@ -415,13 +416,15 @@ Implementasi file: `83597c0` (`t_e761c8c2`); pemasangan nginx: kartu `t_54af6583
 - Naik ke paket Cloudflare berbayar = satu-satunya cara menampilkan halaman sendiri untuk 502/503 edge; keputusan itu belum diambil.
 - Temuan uji 2026-12-28: lewat edge Cloudflare Free, **502 yang keluar dari origin pun** diganti halaman Cloudflare (16 B); hanya 403/410/500/503/404 yang menampilkan templat kita. Dicatat di `docs/DEPLOY.md`.
 
+**Catatan (2026-12-30, ADR-15).** Sejak KALIBER (r5-3) templat halaman error menjadi **CALIBRE NOT FOUND**: dial berhenti, escape wheel macet di ring ruby putus-putus, chip 6 kode + `?code=`, tombol **Putar ulang mesin**; 6 kode, `noindex`, dan konfigurasi nginx `error_page` tidak berubah (file 18.438–18.485 B, tanpa JS tetap terbaca).
+
 **Catatan (2026-12-28, ADR-14).** Sejak r2-3+ aksen traceroute di halaman error menjadi **5 hop** (peramban → edge Cloudflare → tunnel cloudflared → nginx (VM app) → berkas statis) + tombol **Putar ulang**; 6 kode dan konfigurasi nginx `error_page` tidak berubah. File error 6.169–6.278 B; hop berhenti per kode: 403→2, 404/410→4, 500/503→5, 502→3.
 
 ---
 
 ## ADR-14: Desain r2-3+ TERANG CAIR+ dipilih — menggantikan K1 KONSTELASI HOP
 
-**Status:** Diterima (2026-12-28). **Menggantikan ADR-10.**
+**Status:** Diterima (2026-12-28). **Menggantikan ADR-10.** — **digantikan ADR-15 (2026-12-30)**.
 
 **Konteks.** Setelah K1 live (ADR-10), Sir meminta putaran desain baru. `docs/riset-r2.md` (nara, `t_63f204bb`) → tiga kandidat putaran 2 + mockup di `docs/desain-r2.md` (rupa, `t_9d3ec482`, commit `f898d7f`): r2-1 LEMBAR CETAK, r2-2 RUMAH GELAP, r2-3 TERANG CAIR. Sir memilih **r2-3 TERANG CAIR** lalu minta "tambahkan Interactive sebanyak mungkin" → perluasan r2-3+ (20 interaksi) di `docs/desain-r2-plus.md` (rupa, `t_19551498`, commit `2519319`). Implementasi ke situs live: laras `t_5629c306` (commit `5b4b2b2` + `dadb067` + `84e6ffc` + `47bbc11`).
 
@@ -452,3 +455,42 @@ Implementasi file: `83597c0` (`t_e761c8c2`); pemasangan nginx: kartu `t_54af6583
 - `design.md` naik ke **v4** (r2-3+; K1 turun ke §8 Sejarah); `spec.md` v1.5.
 - Verifikasi independent: audit sela `t_550c430b` (laporan `docs/audit-r2-k1.md`).
 - **Revisi (28 Des 2026, pasca-audit).** Interaksi **#17 kursor cincin dicabut** atas perintah Sir (commit `4d857d7`, kartu `t_ebcbbfa1`; commit menyebutnya "interaksi-12") — `#cur`/`initCursor()` dihapus, situs kembali ke kursor bawaan browser; r2-3+ live = **19 interaksi**. U-1 (`.skl` baris 44 px + gap 4 px) dan U-2 (`.prj.dim` .72 + token naik) pada `1191826`. Audit ulang `t_80f29b59` (`docs/audit-r2-k1-ulang.md`) **LULUS DENGAN CATATAN** (0 bloker, 2 catatan) atas fix `2ced028`; `spec.md` G-06 **LULUS**.
+
+
+---
+
+## ADR-15: Desain KALIBER (r5-3) dipilih — menggantikan r2-3+ TERANG CAIR+
+
+**Status:** Diterima (keputusan Sir 2026-12-30). **Menggantikan ADR-14. Menandai ADR-12 usang.**
+
+**Konteks.** Setelah r2-3+ live (ADR-14, 2026-12-28), Sir meminta putaran desain baru. `docs/riset-r5.md` (nara, `t_d29e8c9e`) memilih dua arah yang belum pernah dipakai kandidat mana pun — **A PETA PELAYARAN** (terang) dan **B KALIBER** (gelap); `rupa` membuat kandidat r5-2 PETA PELAYARAN (`t_ec620613`, `docs/desain-r5-2.md`) dan r5-3 KALIBER (`t_4a90c876`, `docs/desain-r5-3.md`). Kandidat ketiga yang ikut dinilai: **r4 KONSOL SHIFT** (`t_e1b70050`, `docs/desain-r4.md` — hanya di branch `r4`, belum pernah ke `main`). Sir memilih **r5-3 KALIBER** (2026-12-30).
+
+**Opsi.**
+1. **r5-3 KALIBER** — gelap (obsidian + champagne + ruby); situs = movement jam mekanis fiktif `CAL. DSR-01`; 0 library JS; 21 interaksi; error CALIBRE NOT FOUND.
+2. r5-2 PETA PELAYARAN — terang (vellum + indigo + kuningan); situs = peta laut; 0 library JS; 26 interaksi; mockup 313.168 B.
+3. r4 KONSOL SHIFT — gelap; konsol operator hijau phosphor; GSAP 3.13.0 inline 72.435 B; 41 komponen.
+4. Mempertahankan r2-3+ TERANG CAIR+ (status quo, ADR-14) — terang; kanvas medan cair WebGL; GSAP trio.
+
+**Keputusan.** Opsi 1: **r5-3 KALIBER**, tema **gelap saja**. ADR-14 digantikan. Implementasi ke `main`: `5a8eec0` (`tools/gen.py` baru, `assets/css/kaliber.css`, `assets/js/kaliber.js` + `kaliber-err.js`, 6 halaman + 6 error; aset r2-3+ — GSAP, `fl.js`, `site.js`, `site.css`, `err.js`, `assets/vendor/`, `tools/build-vendor.sh` — dihapus), `ca853e3` (gerbang sanitasi r3 dibawa ke `main`), audit independen sela `aaac491` (`docs/audit-r5-kaliber.md`), perbaikan pasca-audit `1145196` (kartu `t_ef57d174`).
+
+**Alasan.**
+- Sir memilih r5-3 dari tiga kandidat (r4, r5-2, r5-3) setelah menilai mockup + PNG + angka; **alasan penolakan r4/r5-2 oleh Sir tidak dicatat** di dokumen — yang ada risiko terukurnya (`desain-r5-3.md` §1, `desain-r5-2.md` §1).
+- Konsep mengikat semua permukaan, bukan ornamen: dial = waktu nyata (detik tersinkron WITA), mahkota = gulir berinersia + réserve, jembatan terangkat = pengalaman, 19 rubis = keahlian, 6 komplikasi = proyek (`desain-r5-3.md` §1–§2).
+- **0 library JS**: semua gerak tercapai dengan vanilla + rAF + SVG `transform` + CSS — GSAP 3.15.1 core/ScrollTrigger/SplitText (50.106 B gzip-9, audit `t_550c430b`) dan shader `fl.js` tidak lagi diunduh; tanpa WebGL, tanpa CDN, tanpa build step.
+- Berat di bawah anggaran desain (§8: 338.645 B / gzip 143.708 B beranda; 194.876 / 112.400 error): audit `aaac491` §4 → beranda **312.319 B mentah / 142.637 B setara-gzip**, error **164.568 / 110.263**. Setelah `1145196`: beranda 312.487 / 142.574 B.
+- Audit `aaac491` (sela, 2026-12-30): **LULUS DENGAN CATATAN** — 0 P0, 1 P1, 4 P2. P1 (deskripsi proyek menyebut GSAP/Lenis/Three.js) + P2 script `kaliber-err.js` dimuat 2× ditutup `1145196`; 3 P2 lain (beacon RUM Cloudflare, cache edge `site.js`/`site.css`, 4 baris `docs/adr.md`) dicatat di dokumen publik, bukan cacat kode.
+
+**Alternatif yang ditolak.**
+- **r5-2 PETA PELAYARAN:** tidak dipilih Sir; tetap 0 library, tetapi sumbunya ruang dan terang — disimpan sebagai arsip kandidat (`docs/desain-r5-2.md`, ditandai kandidat tidak terpilih).
+- **r4 KONSOL SHIFT:** tidak dipilih Sir; masih memakai GSAP inline 72.435 B dan hanya ada di branch `r4` (tidak pernah ke `main`).
+- **Mempertahankan r2-3+:** berarti merawat GSAP trio + shader WebGL untuk desain yang tidak lagi dipilih; digantikan.
+- **Menambah mode terang di KALIBER:** konsep terkunci gelap (`desain-r5-3.md` §1); rata-rata tema = ADR baru.
+
+**Konsekuensi.**
+- Tema: satu palet gelap — `--bg #0A0A0C` (obsidian), `--champagne #D4BC8B`, `--ruby #B4253B` (isi saja, bukan teks), `--fg #ECEAE4`; `color-scheme: dark`; tanpa toggle, tanpa `data-theme`, tanpa `localStorage` (`spec.md` §4).
+- **ADR-12 usang**: tidak ada `assets/vendor/`, tidak ada `tools/build-vendor.sh`, tidak ada esbuild. Aset runtime = 1 CSS (`kaliber.css`) + 1 JS utama (`kaliber.js`) + 1 JS error (`kaliber-err.js`); `tools/gen.py` (Python stdlib) menulis ulang 12 HTML + `sitemap.xml`.
+- Font: 6 woff2 OFL di `assets/fonts/` (Bodoni Moda 400/600, Bodoni Moda SC, JetBrains Mono, Geist 400/500) + 4 lisensi `OFL-*.txt` = 93.992 B; `@font-face` 6, `font-display: swap`.
+- Halaman error: 6 kode + nginx `error_page` tetap (ADR-13 berlaku); templat baru **CALIBRE NOT FOUND** (dial berhenti, chip 6 kode + `?code=`, tombol Putar ulang mesin), `noindex`.
+- Interaksi: **21** baris di `desain-r5-3.md` §5; otomatis penuh hanya di `pointer:fine` (loupe) dan rail gear ≥1280 px; RM mematikan semua gerak.
+- `design.md` naik ke **v5** (KALIBER; r2-3+ dan K1 di §8 Sejarah); `spec.md` **v1.6**.
+- Catatan terbuka: beacon RUM Cloudflare disuntikkan zona di edge (bukan dari repo) — dicatat jujur di README §Stack dan `spec.md` F-08; aset lama `site.js`/`site.css` masih 200 dari cache edge sampai TTL/purge.
