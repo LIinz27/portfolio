@@ -307,7 +307,7 @@
       RG[2].setAttribute('transform', 'rotate(' + (pr * 720).toFixed(1) + ' 24 170)');
     }
     var pct = Math.round(pr * 100);
-    if (RMINI) RMINI.textContent = 'R\u00c9S ' + pct + '%';
+    if (RMINI) RMINI.textContent = pct + '%';
     if (RS !== null) { if (RS.textContent !== String(pct)) RS.textContent = pct; }
     if (RB) RB.style.setProperty('--p', pct);
     if (RAPT) RAPT.textContent = pct + '%';
@@ -408,7 +408,7 @@
     return '<div class="lp-in"><p class="lp-k">N\u00b0 ' + p.no + ' \u00b7 ' + p.year + '</p>' +
       '<p class="lp-c">' + p.comp[L] + '</p>' +
       '<p class="lp-t">' + p.t[L] + '</p>' +
-      '<p class="lp-h">' + (L === 'id' ? 'Klik untuk membuka lembar' : 'Click to open the sheet') + ' \u2192</p></div>';
+      '<p class="lp-h">' + (L === 'id' ? 'Klik untuk membuka detail' : 'Click to open details') + ' \u2192</p></div>';
   }
   function lpShow(i, ev) {
     if (!LP.el || !fine() || window.innerWidth <= 980 || calm()) return;
@@ -469,7 +469,7 @@
     });
     var label = DATA.filters[cat] ? DATA.filters[cat][S.lang] : cat;
     $$('.flt-status').forEach(function (el) {
-      el.textContent = S.lang === 'id' ? (n + ' komplikasi ditampilkan \u00b7 filter ' + label) : (n + ' complications shown \u00b7 filter ' + label);
+      el.textContent = S.lang === 'id' ? (n + ' proyek ditampilkan \u00b7 filter ' + label) : (n + ' projects shown \u00b7 filter ' + label);
     });
     if (!silent) clearSkill();
   }
@@ -484,14 +484,14 @@
     var st = $('#skillStat'); if (!st) return;
     if (!key) {
       st.innerHTML = '<i class="dot" aria-hidden="true"></i><span>' +
-        (S.lang === 'id' ? 'Pilih satu rubis untuk menyorot komplikasi &amp; jembatan yang memakainya'
-          : 'Pick a ruby to highlight the complications &amp; bridges that use it') + '</span>';
+        (S.lang === 'id' ? 'Klik keahlian untuk menyorot proyek yang memakainya'
+          : 'Click a skill to highlight the projects that use it') + '</span>';
       return;
     }
     var m = DATA.skillmap[key] || { p: [], j: [] };
     st.innerHTML = '<i class="dot" aria-hidden="true"></i><span><b>' + m.p.length + '</b> ' +
-      (S.lang === 'id' ? 'komplikasi' : 'complications') + ' \u00b7 <b>' + m.j.length + '</b> ' +
-      (S.lang === 'id' ? 'jembatan disorot' : 'bridges highlighted') + '</span>';
+      (S.lang === 'id' ? 'proyek' : 'projects') + ' \u00b7 <b>' + m.j.length + '</b> ' +
+      (S.lang === 'id' ? 'pengalaman kerja' : 'work experience') + '</span>';
   }
   function setSkill(key) {
     if (S.skill === key) { clearSkill(); return; }
@@ -546,7 +546,7 @@
       '<p class="d-p">' + p.l[L] + '</p>' +
       '<div class="d-cta">' +
       '<a class="btn btn-pri" href="' + p.repo + '" target="_blank" rel="noopener">' + (L === 'id' ? 'Buka repo' : 'Open repo') + ' <span class="arr up" aria-hidden="true">\u2197</span></a>' +
-      '<button class="btn" type="button" data-copy="' + location.href.split('#')[0] + '#proyek-' + p.slug + '" data-copymsg="' + (L === 'id' ? 'Tautan lembar disalin' : 'Sheet link copied') + '">' + (L === 'id' ? 'Salin tautan' : 'Copy link') + '</button>' +
+      '<button class="btn" type="button" data-copy="' + location.href.split('#')[0] + '#proyek-' + p.slug + '" data-copymsg="' + (L === 'id' ? 'Tautan disalin' : 'Link copied') + '">' + (L === 'id' ? 'Salin tautan' : 'Copy link') + '</button>' +
       '</div>' +
       '<p class="d-f"><span class="mono">' + p.repo.replace('https://', '') + '</span></p>';
     var dlg = $('#ovl').querySelector('.dlg');
@@ -568,7 +568,7 @@
       }).join('') + '</div>';
     }
     $('#dlg-body').innerHTML =
-      '<p class="d-k">' + c.k + ' \u00b7 ' + (L === 'id' ? 'sertifikat terdaftar' : 'registered certificate') + '</p>' +
+      '<p class="d-k">' + c.k + ' \u00b7 ' + (L === 'id' ? 'sertifikat' : 'certificate') + '</p>' +
       '<h2 class="d-t" id="dlg-t">' + c.t + '</h2>' +
       '<p class="d-p">' + c.p[L] + '</p>' + tabs +
       '<div class="d-pdf" id="certPanel" role="tabpanel"><iframe id="certFrame" title="' + c.t + '" src="' + c.links[CERT.cur].href + '"></iframe></div>' +

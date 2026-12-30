@@ -192,7 +192,6 @@ kbd{font:400 10px var(--f-m);letter-spacing:.08em;color:var(--muted);border:1px 
 .dialbox svg{width:100%;max-width:500px;height:auto;filter:drop-shadow(0 34px 46px rgba(0,0,0,.62))}
 .dialcap{display:flex;align-items:baseline;gap:10px;margin-top:6px;font:400 11px var(--f-m);letter-spacing:.12em;color:var(--muted)}
 .dialcap .tnum{font-size:15px;color:var(--champagne);letter-spacing:.06em}
-.dialhint{margin-top:8px;font:400 11px var(--f-m);letter-spacing:.05em;color:var(--steel);text-align:center;max-width:44ch}
 
 /* ---------- dial SVG parts ---------- */
 #dial .case{fill:none;stroke:url(#gold);stroke-width:2.4}
@@ -433,8 +432,7 @@ kbd{font:400 10px var(--f-m);letter-spacing:.08em;color:var(--muted);border:1px 
 .wind{display:flex;flex-direction:column;gap:6px}
 .wind-v{font-family:var(--f-d);font-weight:400;font-size:64px;line-height:.95;color:var(--champagne);letter-spacing:-.01em}
 .wind-v span{font-size:22px;color:var(--champagne-2);margin-left:4px}
-.wind-p{font:400 14px/1.55 var(--f-b);color:var(--muted);margin-top:8px}
-.wind-a{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.wind-a{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:14px}
 
 /* ---------- view Proyek ---------- */
 .view{padding-bottom:20px}
@@ -544,7 +542,6 @@ kbd{font:400 10px var(--f-m);letter-spacing:.08em;color:var(--muted);border:1px 
 .er-side{display:flex;flex-direction:column;align-items:center;gap:10px}
 .er-side svg{width:100%;max-width:430px;height:auto;filter:drop-shadow(0 30px 44px rgba(0,0,0,.66))}
 .er-cap{font:400 10.5px var(--f-m);letter-spacing:.14em;color:var(--muted);text-align:center;text-transform:uppercase}
-.er-note{font:400 11px var(--f-m);letter-spacing:.05em;color:var(--steel);text-align:center;max-width:46ch;margin-top:4px}
 #eDial .case{fill:none;stroke:url(#gold);stroke-width:2.2}
 #eDial .bezel{fill:none;stroke:#2A2822;stroke-width:4.5}
 #eDial .face{fill:url(#dialGrad)}

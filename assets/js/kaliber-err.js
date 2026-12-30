@@ -41,7 +41,7 @@
     if (E.state) E.state.textContent = stateText(c);
   }
   function stateText(c) {
-    var pre = ST.lang === 'id' ? ('macet di beat 0' + c.beat + '/08') : ('jammed at beat 0' + c.beat + '/08');
+    var pre = ST.lang === 'id' ? ('berhenti di langkah 0' + c.beat + '/08') : ('stopped at step 0' + c.beat + '/08');
     var tail = c.s ? c.s[ST.lang] : (ST.lang === 'id' ? 'roda keseimbangan berhenti' : 'balance wheel stopped');
     return pre + ' \u00b7 ' + tail;
   }
@@ -59,7 +59,7 @@
     if (ST.run) { cancelAnimationFrame(ST.run); ST.run = 0; }
     if (calm()) { dialStatic(c); return; }
     if (E.jam) E.jam.setAttribute('opacity', '0');
-    if (E.state) E.state.textContent = ST.lang === 'id' ? 'memutar ulang mesin\u2026' : 'rewinding the movement\u2026';
+    if (E.state) E.state.textContent = ST.lang === 'id' ? 'menjalankan ulang\u2026' : 'restarting\u2026';
     var t0 = 0, DUR = 1150, beats = 0, lastBeat = -1;
     function frame(t) {
       if (!t0) t0 = t;

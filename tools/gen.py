@@ -39,27 +39,27 @@ def L(ii, ee):
 # Halaman: path, bahasa, view, judul, deskripsi, pasangan hreflang (id, en), path kanonik.
 PAGES = [
     ("index.html", "id", "home",
-     "Muhammad Dasril Asdar — Kaliber DSR-01",
+     "Muhammad Dasril Asdar — Teknisi Jaringan & Infrastruktur",
      "Portofolio Muhammad Dasril Asdar: teknisi jaringan dan infrastruktur bersertifikat MTCNA di Makassar yang juga menulis kode — 100+ titik CCTV, 20–40 kasus PC, IPK 3.61, 6 proyek, 5 sertifikasi, 19 keahlian.",
      ("/", "/en/"), "/"),
     ("en/index.html", "en", "home",
-     "Muhammad Dasril Asdar — Calibre DSR-01",
+     "Muhammad Dasril Asdar — Network & Infrastructure Technician",
      "Portfolio of Muhammad Dasril Asdar: MTCNA-certified network and infrastructure technician in Makassar who also writes web code — 100+ CCTV endpoints, 20–40 PC cases, GPA 3.61, 6 projects, 5 certificates, 19 skills.",
      ("/", "/en/"), "/en/"),
     ("proyek/index.html", "id", "proyek",
-     "Proyek — Kaliber DSR-01 · Muhammad Dasril Asdar",
+     "Proyek — Muhammad Dasril Asdar",
      "Proyek Muhammad Dasril Asdar: enam proyek dari CV dan repositori publik LIinz27 — POS, pemantau PC, keuangan Android, telemetri F1, deteksi kemiripan kode, situs portofolio.",
      ("/proyek/", "/en/projects/"), "/proyek/"),
     ("en/projects/index.html", "en", "proyek",
-     "Projects — Calibre DSR-01 · Muhammad Dasril Asdar",
+     "Projects — Muhammad Dasril Asdar",
      "Projects by Muhammad Dasril Asdar: six projects from the CV and LIinz27 public repositories — POS, PC monitoring, Android finance, F1 telemetry, code similarity, portfolio site.",
      ("/proyek/", "/en/projects/"), "/en/projects/"),
     ("cv/index.html", "id", "cv",
-     "CV — Fiche technique · Muhammad Dasril Asdar",
+     "CV — Muhammad Dasril Asdar",
      "CV Muhammad Dasril Asdar: teknisi IT support & jaringan bersertifikat MTCNA, Makassar.",
      ("/cv/", "/en/cv/"), "/cv/"),
     ("en/cv/index.html", "en", "cv",
-     "CV — Technical sheet · Muhammad Dasril Asdar",
+     "CV — Muhammad Dasril Asdar",
      "CV of Muhammad Dasril Asdar: MTCNA-certified IT support & network technician, Makassar.",
      ("/cv/", "/en/cv/"), "/en/cv/"),
 ]
@@ -108,7 +108,7 @@ STATS = [
          num='<b class="tnum"><span class="cnt" data-cnt="3.61" data-dec="2">3.61</span></b>',
          p=90.25, cls='',
          ti='S1 Informatika, Universitas Muhammadiyah Makassar &middot; lulus Jan 2026', te='Bachelor of Informatics, Universitas Muhammadiyah Makassar &middot; graduated Jan 2026',
-         li='ke roda gigi', le='to the wheel train'),
+         li='ke keahlian', le='to skills'),
     dict(k='S-04', jump='#s-sertifikat', kicker=('NO. 2602NA6309', 'NO. 2602NA6309'),
          num='<b>MTCNA</b>',
          p=100, cls='xs',
@@ -299,35 +299,35 @@ CV_PROJ = [
 ]
 
 ERR_CODES = [
-    dict(code='404', ti='Kaliber tidak ditemukan.', te='Calibre not found.',
-         pi='Alamat yang kamu buka tidak ada di katalog kaliber. Jarum berhenti di detik yang tidak pernah terpasang.',
-         pe='The address you opened is not in the calibre register. The hand stops at a second that was never fitted.',
+    dict(code='404', ti='Tidak ditemukan.', te='Page not found.',
+         pi='Alamat ini tidak ada di situs. Mungkin salah ketik, atau halamannya sudah pindah.',
+         pe='This address is not on the site. It may be a typo, or the page has moved.',
          si='jarum detik berhenti di nol', se='second hand stops at zero',
          beat=0, secDeg=0, escDeg=0, forkDeg=-8),
-    dict(code='403', ti='Kaca terkunci.', te='Caseback locked.',
-         pi='Kaliber ini ada di katalog, tetapi tidak dibuka untukmu. Memutar mahkota tidak akan menolong.',
-         pe='This calibre is in the register, but it is not opened for you. Winding the crown will not help.',
+    dict(code='403', ti='Akses ditolak.', te='Access denied.',
+         pi='Halaman ini ada, tapi tidak dibuka untuk umum.',
+         pe='This page exists, but it is not open to the public.',
          si='kaca terkunci rapat', se='caseback locked shut',
          beat=2, secDeg=42, escDeg=24, forkDeg=8),
-    dict(code='410', ti='Kaliber ditarik dari katalog.', te='Calibre withdrawn.',
-         pi='Halaman ini pernah dibuat, lalu ditarik dari katalog dan tidak diproduksi lagi.',
-         pe='This page was once made, then withdrawn from the catalogue and is no longer produced.',
+    dict(code='410', ti='Halaman sudah dihapus.', te='Page removed.',
+         pi='Halaman ini pernah ada dan sekarang sudah dihapus permanen.',
+         pe='This page used to exist and has now been removed for good.',
          si='ditarik dari katalog', se='withdrawn from the catalogue',
          beat=3, secDeg=180, escDeg=36, forkDeg=-8),
-    dict(code='500', ti='Roda keseimbangan pecah.', te='Balance wheel broken.',
-         pi='Permintaanmu sampai ke situs, tetapi mesin di dalam gagal menyelesaikan satu beat pun.',
-         pe='Your request reached the site, but the movement inside could not finish a single beat.',
-         si='roda keseimbangan pecah', se='balance wheel broken',
+    dict(code='500', ti='Kesalahan di server.', te='Server error.',
+         pi='Permintaanmu sampai ke situs, tapi server gagal memprosesnya. Coba lagi sebentar lagi.',
+         pe='Your request reached the site, but the server failed to process it. Try again in a moment.',
+         si='mesin berhenti mendadak', se='movement stopped dead',
          beat=4, secDeg=90, escDeg=48, forkDeg=8),
-    dict(code='502', ti='Jembatan tidak menjawab.', te='The bridge gives no answer.',
-         pi='Situs menerima permintaan, tetapi tidak ada jawaban dari bagian di belakangnya.',
-         pe='The site received the request, but nothing answered from behind it.',
-         si='jembatan diam', se='the bridge is silent',
+    dict(code='502', ti='Server tidak menjawab.', te='Server not responding.',
+         pi='Situs menerima permintaan, tapi layanan di belakangnya tidak memberi jawaban.',
+         pe='The site received the request, but the service behind it gave no answer.',
+         si='tidak ada jawaban', se='no answer',
          beat=5, secDeg=270, escDeg=60, forkDeg=-8),
-    dict(code='503', ti='Mainspring kendor.', te='Mainspring run down.',
-         pi='Situs sedang dirawat atau kelebihan muatan. Coba lagi beberapa menit.',
+    dict(code='503', ti='Situs tidak tersedia.', te='Site unavailable.',
+         pi='Situs sedang dirawat atau kelebihan beban. Coba lagi beberapa menit.',
          pe='The site is under maintenance or overloaded. Try again in a few minutes.',
-         si='angin habis', se='mainspring run down',
+         si='mesin kehabisan tenaga', se='movement out of power',
          beat=6, secDeg=312, escDeg=72, forkDeg=8),
 ]
 
@@ -574,13 +574,13 @@ def header_html(view, lang):
       {''.join(links)}
     </nav>
     <div class="tools">
-      <button class="tbtn" id="palBtn" type="button" data-pal-open aria-keyshortcuts="Control+K" data-ai="Cari indeks kaliber (Ctrl+K)" data-ae="Search the calibre index (Ctrl+K)" aria-label="Cari indeks kaliber (Ctrl+K)">{ic('search')}<span>{L('Cari', 'Search')}</span><kbd>Ctrl K</kbd></button>
+      <button class="tbtn" id="palBtn" type="button" data-pal-open aria-keyshortcuts="Control+K" data-ai="Cari di situs (Ctrl+K)" data-ae="Search the site (Ctrl+K)" aria-label="Cari di situs (Ctrl+K)">{ic('search')}<span>{L('Cari', 'Search')}</span><kbd>Ctrl K</kbd></button>
       <div class="seg" role="group" aria-label="Bahasa / Language">
         <a class="langbtn" href="{a(id_href)}" hreflang="id" lang="id" data-lang="id"{' aria-current="true"' if lang == 'id' else ''}>ID</a>
         <a class="langbtn" href="{a(en_href)}" hreflang="en" lang="en" data-lang="en"{' aria-current="true"' if lang == 'en' else ''}>EN</a>
       </div>
-      <button class="crown" id="crownBtn" type="button" data-ai="Mahkota &mdash; seret naik/turun untuk memutar halaman, atau panah atas/bawah saat fokus" data-ae="Crown &mdash; drag up/down to wind the page, or arrow up/down when focused" aria-label="Mahkota &mdash; seret naik/turun untuk memutar halaman, atau panah atas/bawah saat fokus">{crown_svg()}</button>
-      <span class="res-mini tnum" id="resMini" aria-hidden="true">R&Eacute;S 0%</span>
+      <button class="crown" id="crownBtn" type="button" data-ai="Mahkota &mdash; gulir halaman dengan panah atas/bawah" data-ae="Crown &mdash; scroll the page with arrow up/down" aria-label="Mahkota &mdash; gulir halaman dengan panah atas/bawah">{crown_svg()}</button>
+      <span class="res-mini tnum" id="resMini" aria-hidden="true">0%</span>
     </div>
   </div>
   <div class="prog" aria-hidden="true"><i id="prog"></i></div>
@@ -588,19 +588,19 @@ def header_html(view, lang):
 
 
 def hero_html(lang):
-    lead_i = ('Muhammad Dasril Asdar &mdash; teknisi jaringan &amp; infrastruktur di Makassar. Merawat 100+ titik CCTV, '
-              '20&ndash;40 kasus PC, dan homelab yang menyala 24/7: setiap bagian mengunci bagian lain, seperti roda gigi dalam satu kaliber.')
-    lead_e = ('Muhammad Dasril Asdar &mdash; network &amp; infrastructure technician in Makassar. Keeps 100+ CCTV endpoints, '
-              '20&ndash;40 PC repair cases, and a homelab running 24/7: every part locks into the next, like wheels in one calibre.')
+    lead_i = ('Muhammad Dasril Asdar &mdash; teknisi jaringan &amp; infrastruktur di Makassar. 100+ titik CCTV terpasang, '
+              '20&ndash;40 kasus PC ditangani, dan homelab sendiri yang menyala 24/7.')
+    lead_e = ('Muhammad Dasril Asdar &mdash; network &amp; infrastructure technician in Makassar. 100+ CCTV endpoints installed, '
+              '20&ndash;40 PC repair cases handled, and a homelab that runs 24/7.')
     return f'''<div class="hero">
   <div class="wrap hero-in">
     <div class="hero-c">
       <p class="kicker hero-k"><i class="dot" aria-hidden="true"></i><span>CAL. DSR-01</span><span class="sep">&middot;</span><span>28 800 A/h</span><span class="sep">&middot;</span><span>19 {L('RUBIS', 'JEWELS')}</span></p>
-      <h1 class="h1 split">{L('Mesin yang <em>tidak berhenti.</em>', 'A movement that <em>never stops.</em>')}</h1>
+      <h1 class="h1 split">{L('Teknisi jaringan, <em>penulis kode.</em>', 'Network tech, <em>code writer.</em>')}</h1>
       <p class="lead">{L(lead_i, lead_e)}</p>
       <div class="hero-cta">
-        <a class="btn btn-pri" href="#s-komplikasi">{L('Lihat komplikasi', 'See the complications')} <span class="arr" aria-hidden="true">&rarr;</span></a>
-        <a class="btn" href="{page_url('cv', lang)}" data-goto="cv">{L('Fiche CV', 'CV sheet')}</a>
+        <a class="btn btn-pri" href="#s-komplikasi">{L('Lihat proyek', 'See projects')} <span class="arr" aria-hidden="true">&rarr;</span></a>
+        <a class="btn" href="{page_url('cv', lang)}" data-goto="cv">{L('Lihat CV', 'View CV')}</a>
       </div>
       <ul class="facts">
         <li><b>MTCNA</b> 2602NA6309</li>
@@ -612,7 +612,6 @@ def hero_html(lang):
       <div class="dialbox">
         {dial_svg()}
         <p class="dialcap"><span>WITA &middot; MAKASSAR</span><span class="tnum" id="clk">--:--:--</span></p>
-        <p class="dialhint">{L('Seret mahkota di header (kanan atas) naik atau turun untuk memutar halaman &mdash; atau &uarr; &darr; saat mahkota difokus.', 'Drag the crown in the header (top right) up or down to wind through the page &mdash; or &uarr; &darr; while the crown is focused.')}</p>
       </div>
     </div>
   </div>
@@ -643,9 +642,9 @@ def sections_html():
   <header class="sh">
     <span class="sh-no" aria-hidden="true">01</span>
     <div class="sh-tx">
-      <p class="sh-k">SUBDIAL &middot; {L('EMPAT REGISTER', 'FOUR REGISTERS')}</p>
-      <h2 class="h2 split">{L('Empat angka, empat register.', 'Four figures, four registers.')}</h2>
-      <p class="sh-lead">{L('Setiap angka punya skalanya sendiri &mdash; dibaca seperti subdial: jarumnya penuh, angkanya nyata.', 'Each figure has its own scale &mdash; read like a subdial: the hand sweeps, the number is real.')}</p>
+      <p class="sh-k">{L('ANGKA KUNCI', 'KEY FIGURES')}</p>
+      <h2 class="h2 split">{L('Empat angka untuk rekruter.', 'Four numbers for recruiters.')}</h2>
+      <p class="sh-lead">{L('CCTV, perbaikan PC, IPK, dan sertifikasi MTCNA. Tiap angka menaut ke bagian rincinya.', 'CCTV, PC repairs, GPA, and MTCNA certification. Each figure links to the section behind it.')}</p>
     </div>
   </header>
   <div class="subs rv-g">
@@ -672,16 +671,16 @@ def sections_html():
   <header class="sh">
     <span class="sh-no" aria-hidden="true">02</span>
     <div class="sh-tx">
-      <p class="sh-k">MOUVEMENT &middot; {L('JEMBATAN &amp; RODA GIGI', 'BRIDGES &amp; WHEELS')}</p>
-      <h2 class="h2 split">{L('Dua jembatan, dua posisi.', 'Two bridges, two posts.')}</h2>
-      <p class="sh-lead">{L('Jembatan menahan poros roda gigi. Angkat jembatannya &mdash; tiap posisi menampilkan beban yang ditahan.', 'A bridge holds the wheel pivots. Lift them &mdash; each post shows the load it carries.')}</p>
+      <p class="sh-k">{L('PENGALAMAN', 'EXPERIENCE')}</p>
+      <h2 class="h2 split">{L('Pengalaman kerja.', 'Work experience.')}</h2>
+      <p class="sh-lead">{L('Dua posisi di Makassar: Prima Karya sejak Des 2025, dan PT Sinar Galesong Pratama (Okt&ndash;Des 2024).', 'Two roles in Makassar: Prima Karya since Dec 2025, and PT Sinar Galesong Pratama (Oct&ndash;Dec 2024).')}</p>
     </div>
   </header>
   <div class="mv" id="mvSec">
     <div class="mv-l">
       <div class="mv-stage">
         {mv_svg()}
-        <p class="mv-cap"><span>{L('MOUVEMENT CAL. DSR-01', 'MOUVEMENT CAL. DSR-01')} &middot; 4 ROUES</span><b>01 &mdash; 02</b></p>
+        <p class="mv-cap"><span>CAL. DSR-01 &middot; {L('4 RODA', '4 WHEELS')}</span><b>01 &mdash; 02</b></p>
       </div>
     </div>
     <div class="mv-r">{''.join(jobs)}</div>
@@ -695,23 +694,23 @@ def sections_html():
             f'<button class="chip" type="button" data-skill="{k}" aria-pressed="false"><i class="jd" aria-hidden="true"></i>{L(a, b)}</button>'
             for k, a, b in items)
         groups.append(f'''<div class="grp" data-grp="{gi}">
-  <p class="grp-h"><span class="grp-t">{L(ti, te)}</span><span class="grp-n tnum">{len(items):02d} RUBIS</span></p>
+  <p class="grp-h"><span class="grp-t">{L(ti, te)}</span><span class="grp-n tnum">{len(items):02d} {L('KEAHLIAN', 'SKILLS')}</span></p>
   <div class="chips">{chips}</div>
 </div>''')
     out.append(f'''<section class="sec" id="s-keahlian">
   <header class="sh">
     <span class="sh-no" aria-hidden="true">03</span>
     <div class="sh-tx">
-      <p class="sh-k">ROUAGE &amp; RUBIS &middot; {L('RODA GIGI &amp; PERMATA', 'WHEEL TRAIN &amp; JEWELS')}</p>
-      <h2 class="h2 split">{L('Satu rubis untuk tiap keahlian.', 'One ruby for every skill.')}</h2>
-      <p class="sh-lead">{L('19 rubis, 4 roda. Pilih rubisnya &mdash; komplikasi dan jembatan yang memakai keahlian itu ikut tersorot.', '19 jewels, 4 wheels. Pick a ruby &mdash; the complications and bridges that use that skill light up.')}</p>
+      <p class="sh-k">{L('KEAHLIAN', 'SKILLS')}</p>
+      <h2 class="h2 split">{L('Keahlian teknis.', 'Technical skills.')}</h2>
+      <p class="sh-lead">{L('19 keahlian dalam 4 kelompok: IT support, server &amp; jaringan, pemrograman, dan database.', '19 skills in four groups: IT support, servers &amp; networking, programming, and databases.')}</p>
     </div>
   </header>
   <p class="skstatus" id="skillStat" role="status" aria-live="polite"></p>
   <div class="sk">
     <div class="sk-l">
       {tr_svg()}
-      <p class="sk-cap">{L('4 roda &middot; 19 rubis = 19 keahlian', '4 wheels &middot; 19 jewels = 19 skills')}</p>
+      <p class="sk-cap">{L('19 keahlian', '19 skills')}</p>
     </div>
     <div class="sk-r">{''.join(groups)}</div>
   </div>
@@ -732,7 +731,7 @@ def sections_html():
   <p class="pc-s">{L(p['si'], p['se'])}</p>
   <p class="pc-st">{p['stack']}</p>
   <div class="pc-f">
-    <button class="btn btn-sm" type="button" data-open="{p['slug']}">{L('Lembar', 'Sheet')} <span class="arr" aria-hidden="true">&rarr;</span></button>
+    <button class="btn btn-sm" type="button" data-open="{p['slug']}">{L('Detail', 'Details')} <span class="arr" aria-hidden="true">&rarr;</span></button>
     <a class="lnk" href="{p['repo']}" target="_blank" rel="noopener">repo <span class="arr up" aria-hidden="true">&#8599;</span></a>
   </div>
 </article>''')
@@ -740,15 +739,15 @@ def sections_html():
   <header class="sh">
     <span class="sh-no" aria-hidden="true">04</span>
     <div class="sh-tx">
-      <p class="sh-k">COMPLICATIONS &middot; {L('ENAM PROYEK', 'SIX PROJECTS')}</p>
-      <h2 class="h2 split">{L('Enam komplikasi.', 'Six complications.')}</h2>
-      <p class="sh-lead">{L('Setiap proyek menambah fungsi, bukan hiasan &mdash; seperti komplikasi pada movement. Pilih kelompoknya, lalu buka lembarnya.', 'Every project adds function, not decoration &mdash; like a complication in a movement. Pick a group, then open its sheet.')}</p>
+      <p class="sh-k">{L('PROYEK', 'PROJECTS')}</p>
+      <h2 class="h2 split">{L('Enam proyek.', 'Six projects.')}</h2>
+      <p class="sh-lead">{L('POS resto, pemantau PC, keuangan Android, telemetri F1, detektor kemiripan kode, dan situs ini. Keenamnya punya repo publik.', 'Restaurant POS, PC monitor, Android finance, F1 telemetry, code similarity, and this site. All six have public repos.')}</p>
     </div>
   </header>
   <div class="flt" role="group" aria-label="Filter kategori / Filter by category">
-    <span class="flt-l">FILTRE</span>
+    <span class="flt-l">FILTER</span>
     {chips}
-    <span class="flt-status" role="status" aria-live="polite">{L('6 komplikasi ditampilkan &middot; filter Semua', '6 complications shown &middot; filter All')}</span>
+    <span class="flt-status" role="status" aria-live="polite">{L('6 proyek ditampilkan &middot; filter Semua', '6 projects shown &middot; filter All')}</span>
   </div>
   <div class="pcards" id="pcards">{''.join(cards)}</div>
 </section>''')
@@ -756,15 +755,15 @@ def sections_html():
     # 05 sertifikat
     certs = []
     for i, c in enumerate(CERTS):
-        d = f'<div><dt>S&Eacute;RIE</dt><dd class="tnum">{c["serial"]}</dd></div>' if c['serial'] else '<div><dt>S&Eacute;RIE</dt><dd class="none">&mdash;</dd></div>'
+        d = f'<div><dt>SERIAL</dt><dd class="tnum">{c["serial"]}</dd></div>' if c['serial'] else '<div><dt>SERIAL</dt><dd class="none">&mdash;</dd></div>'
         files = ' &middot; '.join(fn for fn, _a, _b in c['links'])
-        d += f'<div><dt>BERKAS</dt><dd class="fn">{files}</dd></div>'
+        d += f'<div><dt>{L("BERKAS", "FILE")}</dt><dd class="fn">{files}</dd></div>'
         bb = ''.join(
             f'<a class="btn btn-sm" href="{PDF}{fn}" data-cert="{i}" data-pdf="{k}" target="_blank" rel="noopener">{ic("pdf")}{L(a, b)}</a>'
             for k, (fn, a, b) in enumerate(c['links']))
         certs.append(f'''<article class="cert rv">
   <div class="cert-bg" aria-hidden="true">{rosette()}</div>
-  <p class="cert-k"><span>{c['k']}</span><span class="cert-tp">{L('SERTIFIKAT KEASLIAN', 'CERTIFICATE OF AUTHENTICITY')}</span></p>
+  <p class="cert-k"><span>{c['k']}</span><span class="cert-tp">{L('SERTIFIKAT', 'CERTIFICATE')}</span></p>
   <h3 class="cert-t">{c['t']}</h3>
   <p class="cert-p">{L(c['pi'], c['pe'])}</p>
   <dl class="cert-d">{d}</dl>
@@ -774,9 +773,9 @@ def sections_html():
   <header class="sh">
     <span class="sh-no" aria-hidden="true">05</span>
     <div class="sh-tx">
-      <p class="sh-k">CERTIFICATS &middot; {L('SERTIFIKAT KEASLIAN', 'CERTIFICATES OF AUTHENTICITY')}</p>
-      <h2 class="h2 split">{L('Bernomor seri, bisa diperiksa.', 'Serial-numbered, open to inspection.')}</h2>
-      <p class="sh-lead">{L('Nomor seri hanya ditulis kalau memang ada &mdash; MTCNA 2602NA6309. Sisanya menyebut berkas PDF-nya apa adanya.', 'A serial is printed only where one exists &mdash; MTCNA 2602NA6309. The rest name their PDF file as it is.')}</p>
+      <p class="sh-k">{L('SERTIFIKAT', 'CERTIFICATES')}</p>
+      <h2 class="h2 split">{L('Lima sertifikat, semua ada PDF-nya.', 'Five certificates, all with PDFs.')}</h2>
+      <p class="sh-lead">{L('MTCNA 2602NA6309, EF SET C1 (66/100), Oracle Academy, Digitalent VSGA, dan Prokerna.', 'MTCNA 2602NA6309, EF SET C1 (66/100), Oracle Academy, Digitalent VSGA, and Prokerna.')}</p>
     </div>
   </header>
   <div class="certs">{''.join(certs)}</div>
@@ -787,14 +786,14 @@ def sections_html():
   <header class="sh">
     <span class="sh-no" aria-hidden="true">06</span>
     <div class="sh-tx">
-      <p class="sh-k">PLATINES &middot; {L('PELAT GRAFIT', 'GRAPHITE PLATES')}</p>
-      <h2 class="h2 split">{L('Terukir di pelat.', 'Engraved on the plate.')}</h2>
-      <p class="sh-lead">{L('Pendidikan dan bahasa: dua baris yang tidak berubah sejak awal.', 'Education and languages: two lines unchanged since the start.')}</p>
+      <p class="sh-k">{L('PENDIDIKAN &amp; BAHASA', 'EDUCATION &amp; LANGUAGES')}</p>
+      <h2 class="h2 split">{L('Pendidikan dan bahasa.', 'Education and languages.')}</h2>
+      <p class="sh-lead">{L('S1 Informatika, IPK 3.61. Inggris C1, skor EF SET 66/100.', 'Bachelor of Informatics, GPA 3.61. English C1, EF SET score 66/100.')}</p>
     </div>
   </header>
   <div class="plates rv-g">
     <article class="plate rv">
-      <p class="plate-k">{L('FORMASI', 'EDUCATION')}</p>
+      <p class="plate-k">{L('PENDIDIKAN', 'EDUCATION')}</p>
       <div class="plate-row">
         <div class="gpa">
           <svg viewBox="0 0 92 92" aria-hidden="true">
@@ -816,7 +815,7 @@ def sections_html():
       </div>
     </article>
     <article class="plate rv">
-      <p class="plate-k">LANGUES</p>
+      <p class="plate-k">{L('BAHASA', 'LANGUAGES')}</p>
       <div class="lang">
         <p class="lang-h"><b>Indonesia</b><span class="tnum">100</span></p>
         <div class="bar" role="progressbar" aria-label="Indonesia" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i style="--p:100"></i></div>
@@ -835,29 +834,28 @@ def sections_html():
   <header class="sh">
     <span class="sh-no" aria-hidden="true">07</span>
     <div class="sh-tx">
-      <p class="sh-k">REGISTRE &amp; REMONTOIR &middot; {L('KONTAK', 'CONTACT')}</p>
-      <h2 class="h2 split">{L('Kartu registrasi &amp; angin.', 'Registration card &amp; winding.')}</h2>
-      <p class="sh-lead">{L('Kartu jaminan untuk pekerjaan IT support, jaringan, dan pengembangan web. R&eacute;serve di kanan = posisi gulirmu &mdash; diputar oleh mahkota di kanan atas.', 'A warranty card for IT support, networking, and web development work. The r&eacute;serve on the right is your scroll position &mdash; wound by the crown at the top right.')}</p>
+      <p class="sh-k">{L('KONTAK', 'CONTACT')}</p>
+      <h2 class="h2 split">{L('Email, CV, dan GitHub.', 'Email, CV, and GitHub.')}</h2>
+      <p class="sh-lead">{L('Terbuka untuk pekerjaan on-call dan proyek. Makassar, Sulawesi Selatan.', 'Open to on-call work and projects. Makassar, South Sulawesi.')}</p>
     </div>
   </header>
   <div class="reg rv-g">
     <article class="regc rv">
-      <p class="regc-k">CARTE DE REGISTRE &middot; <span class="tnum">DSR-01</span></p>
+      <p class="regc-k">{L('KARTU KONTAK', 'CONTACT CARD')} &middot; <span class="tnum">DSR-01</span></p>
       <dl class="regc-d">
         <div><dt>EMAIL</dt><dd><a class="mono" href="mailto:{MAIL}">{MAIL}</a><button class="copybtn" type="button" data-mail data-ai="Salin email" data-ae="Copy email" aria-label="Salin email">{ic('copy')}</button></dd></div>
         <div><dt>CV</dt><dd><a class="lnk" href="{CV_PDF}" target="_blank" rel="noopener">cv-dasril-2026-12.pdf <span class="arr up" aria-hidden="true">&#8599;</span></a></dd></div>
-        <div><dt>CODE</dt><dd><a class="lnk" href="{GH}" target="_blank" rel="noopener">github.com/LIinz27 <span class="arr up" aria-hidden="true">&#8599;</span></a></dd></div>
-        <div><dt>LIEU</dt><dd>{L('Makassar, Sulawesi Selatan', 'Makassar, South Sulawesi')}</dd></div>
-        <div><dt>STATUT</dt><dd><i class="dot" aria-hidden="true"></i>{L('Tersedia &mdash; on-call &amp; proyek', 'Available &mdash; on-call &amp; projects')}</dd></div>
+        <div><dt>GITHUB</dt><dd><a class="lnk" href="{GH}" target="_blank" rel="noopener">github.com/LIinz27 <span class="arr up" aria-hidden="true">&#8599;</span></a></dd></div>
+        <div><dt>{L('LOKASI', 'LOCATION')}</dt><dd>{L('Makassar, Sulawesi Selatan', 'Makassar, South Sulawesi')}</dd></div>
+        <div><dt>{L('STATUS', 'STATUS')}</dt><dd><i class="dot" aria-hidden="true"></i>{L('Tersedia &mdash; on-call &amp; proyek', 'Available &mdash; on-call &amp; projects')}</dd></div>
       </dl>
     </article>
     <article class="wind rv">
-      <p class="wind-k">REMONTOIR &middot; R&Eacute;SERVE</p>
+      <p class="wind-k">{L('POSISI GULIR', 'SCROLL POSITION')}</p>
       <p class="wind-v"><b class="tnum" id="resBig">0</b><span>%</span></p>
       <div class="bar bar-lg" aria-hidden="true"><i id="resBar" style="--p:0"></i></div>
-      <p class="wind-p">{L('R&eacute;serve = posisi gulir halaman ini. Mahkota di kanan atas memutar halaman (seret naik/turun, atau panah atas/bawah saat fokus). Tombol di bawah: jalur sentuh &amp; tanpa gerak.', 'R&eacute;serve = your scroll position on this page. The crown at the top right winds the page (drag up/down, or arrow up/down when focused). The buttons below are the touch &amp; no-motion route.')}</p>
       <div class="wind-a">
-        <button class="btn btn-sm" type="button" id="wind10">{L('Putar +10%', 'Wind +10%')}</button>
+        <button class="btn btn-sm" type="button" id="wind10">{L('Gulir +10%', 'Scroll +10%')}</button>
         <button class="btn btn-sm" type="button" id="windEnd">{L('Ke akhir', 'To the end')}</button>
         <button class="btn btn-sm" type="button" id="windTop">{L('Ke atas', 'To the top')}</button>
       </div>
@@ -873,9 +871,9 @@ def filters_html():
         f'<button class="fchip" type="button" data-cat="{k}" aria-pressed="{"true" if k == "all" else "false"}">{L(a, b)} <i class="tnum">{n}</i></button>'
         for k, a, b, n in FILTERS)
     return f'''<div class="flt" role="group" aria-label="Filter kategori / Filter by category">
-  <span class="flt-l">FILTRE</span>
+  <span class="flt-l">FILTER</span>
   {chips}
-  <span class="flt-status" role="status" aria-live="polite">{L('6 komplikasi ditampilkan &middot; filter Semua', '6 complications shown &middot; filter All')}</span>
+  <span class="flt-status" role="status" aria-live="polite">{L('6 proyek ditampilkan &middot; filter Semua', '6 projects shown &middot; filter All')}</span>
 </div>'''
 
 
@@ -884,7 +882,7 @@ def proyek_view(hidden=False):
     for p in PROJECTS:
         rows.append(f'''<tr class="prow" data-cats="{','.join(p['cats'])}" data-slug="{p['slug']}">
   <td class="c-no" data-th="N&deg;">{p['no']}</td>
-  <td data-th="Komplikasi / Complication"><span class="sp-comp">{p['comp']}</span><button class="sp-t" type="button" data-open="{p['slug']}">{L(p['ti'], p['te'])}</button></td>
+  <td data-th="Proyek / Project"><span class="sp-comp">{p['comp']}</span><button class="sp-t" type="button" data-open="{p['slug']}">{L(p['ti'], p['te'])}</button></td>
   <td data-th="Peran / Role">{L(p['ri'], p['re_'])}</td>
   <td class="c-stack" data-th="Stack">{p['stack']}</td>
   <td class="c-yr" data-th="Tahun / Year">{p['year']}</td>
@@ -892,14 +890,14 @@ def proyek_view(hidden=False):
 </tr>''')
     return f'''<section class="view" id="v-proyek" data-view="proyek"{' hidden' if hidden else ''}>
   <div class="wrap vhead">
-    <p class="kicker">FICHE TECHNIQUE &middot; COMPLICATIONS</p>
-    <h1 class="h1 split">{L('Enam komplikasi.', 'Six complications.')}</h1>
-    <p class="lead">{L('Daftar lengkap seperti lembar spesifikasi movement: setiap proyek adalah komplikasi yang menambah fungsi, bukan hiasan. Filter untuk memilih kelompoknya, lalu buka lembar tiap proyek.', 'The full register as a movement spec sheet: every project is a complication that adds function, not decoration. Filter to pick a group, then open each project sheet.')}</p>
+    <p class="kicker">{L('DAFTAR PROYEK', 'PROJECT LIST')}</p>
+    <h1 class="h1 split">{L('Enam proyek.', 'Six projects.')}</h1>
+    <p class="lead">{L('Dari aplikasi kasir sampai situs ini sendiri. Klik nama proyek untuk membuka detailnya.', 'From a cashier app to this site itself. Click a project name to open its details.')}</p>
   </div>
   <div class="wrap">
     {filters_html()}
     <table class="spec">
-      <thead><tr><th class="c-no">N&deg;</th><th>{L('Komplikasi / Proyek', 'Complication / Project')}</th><th>{L('Peran', 'Role')}</th><th>Stack</th><th>{L('Tahun', 'Year')}</th><th>{L('Tautan', 'Links')}</th></tr></thead>
+      <thead><tr><th class="c-no">N&deg;</th><th>{L('Proyek', 'Project')}</th><th>{L('Peran', 'Role')}</th><th>Stack</th><th>{L('Tahun', 'Year')}</th><th>{L('Tautan', 'Links')}</th></tr></thead>
       <tbody>{''.join(rows)}</tbody>
     </table>
   </div>
@@ -928,7 +926,7 @@ def cv_view(hidden=False):
     certs = []
     for c in CERTS:
         lk = ''.join(f'<a class="lnk" href="{PDF}{fn}" target="_blank" rel="noopener">{L(a, b)} <span class="arr up" aria-hidden="true">&#8599;</span></a>' for fn, a, b in c['links'])
-        ser = f'<span class="mono"> &middot; S&Eacute;RIE {c["serial"]}</span>' if c['serial'] else ''
+        ser = f'<span class="mono"> &middot; {L("SERI", "SERIAL")} {c["serial"]}</span>' if c['serial'] else ''
         certs.append(f'''<div class="cvp">
   <h3>{c['t']}{ser}</h3>
   <p>{L(c['pi'], c['pe'])}</p>
@@ -936,22 +934,21 @@ def cv_view(hidden=False):
 </div>''')
     return f'''<section class="view" id="v-cv" data-view="cv"{' hidden' if hidden else ''}>
   <div class="wrap vhead">
-    <p class="kicker">FICHE TECHNIQUE &middot; CAL. DSR-01</p>
-    <h1 class="h1 split">{L('Spesifikasi kaliber.', 'Movement specification.')}</h1>
-    <p class="lead">{L('Satu halaman, setara lembar CV: identitas, pengalaman, komplikasi terpilih, sertifikat, pelat pendidikan, dan kontak.', 'One page, equal to the CV sheet: identity, experience, selected complications, certificates, education plates, and contact.')}</p>
+    <p class="kicker">CAL. DSR-01</p>
+    <h1 class="h1 split">{L('Curriculum vitae.', 'Curriculum vitae.')}</h1>
+    <p class="lead">{L('Identitas, pengalaman, proyek, sertifikat, pendidikan, dan kontak dalam satu halaman.', 'Identity, experience, projects, certificates, education, and contact on one page.')}</p>
   </div>
   <div class="wrap cv">
     <aside class="cv-l">
       <dl class="cvspec">
-        <div><dt>CALIBRE</dt><dd>Muhammad Dasril Asdar</dd></div>
-        <div><dt>FONCTION</dt><dd>{L('Teknisi IT Support &amp; Jaringan', 'IT support &amp; network technician')}</dd></div>
-        <div><dt>RUBIS</dt><dd>19</dd></div>
-        <div><dt>FR&Eacute;QUENCE</dt><dd>28 800 A/h &middot; 4 Hz</dd></div>
-        <div><dt>CERTIFICATION</dt><dd><span class="mono">MTCNA 2602NA6309</span></dd></div>
-        <div><dt>GARANTIE</dt><dd>{L('Feb 2026 &mdash; Feb 2029', 'Feb 2026 &mdash; Feb 2029')}</dd></div>
-        <div><dt>FORMATION</dt><dd>{L('S1 Informatika &middot; IPK 3.61', 'Bachelor of Informatics &middot; GPA 3.61')}</dd></div>
-        <div><dt>ORIGINE</dt><dd>Makassar</dd></div>
-        <div><dt>CONTACT</dt><dd><a class="mono" href="mailto:{MAIL}">{MAIL}</a></dd></div>
+        <div><dt>{L('NAMA', 'NAME')}</dt><dd>Muhammad Dasril Asdar</dd></div>
+        <div><dt>{L('PERAN', 'ROLE')}</dt><dd>{L('Teknisi IT Support &amp; Jaringan', 'IT support &amp; network technician')}</dd></div>
+        <div><dt>{L('KEAHLIAN', 'SKILLS')}</dt><dd>19</dd></div>
+        <div><dt>{L('SERTIFIKASI', 'CERTIFICATION')}</dt><dd><span class="mono">MTCNA 2602NA6309</span></dd></div>
+        <div><dt>{L('BERLAKU', 'VALID')}</dt><dd>{L('Feb 2026 &mdash; Feb 2029', 'Feb 2026 &mdash; Feb 2029')}</dd></div>
+        <div><dt>{L('PENDIDIKAN', 'EDUCATION')}</dt><dd>{L('S1 Informatika &middot; IPK 3.61', 'Bachelor of Informatics &middot; GPA 3.61')}</dd></div>
+        <div><dt>{L('LOKASI', 'LOCATION')}</dt><dd>Makassar</dd></div>
+        <div><dt>{L('KONTAK', 'CONTACT')}</dt><dd><a class="mono" href="mailto:{MAIL}">{MAIL}</a></dd></div>
       </dl>
     </aside>
     <div class="cvb">
@@ -964,7 +961,7 @@ def cv_view(hidden=False):
         {''.join(jobs)}
       </section>
       <section>
-        <h2>{L('Komplikasi terpilih', 'Selected complications')}</h2>
+        <h2>{L('Proyek terpilih', 'Selected projects')}</h2>
         {''.join(projs)}
       </section>
       <section>
@@ -997,7 +994,7 @@ def footer_html():
     <span><b>CAL. DSR-01</b> &middot; 19 RUBIS &middot; 28 800 A/h</span>
     <span>&copy; 2026 Muhammad Dasril Asdar</span>
     <span>dasril.my.id</span>
-    <span class="sp">{L('KALIBER FIKTIF &mdash; BAGIAN DARI KONSEP DESAIN', 'FICTIONAL CALIBRE &mdash; PART OF THE DESIGN CONCEPT')}</span>
+    <span class="sp">{L('KALIBER FIKTIF', 'FICTIONAL CALIBRE')}</span>
   </div>
 </footer>'''
 
@@ -1013,12 +1010,12 @@ def overlays_html():
 </div>
 <div class="pal" id="pal" hidden>
   <div class="ovl-bd"></div>
-  <div class="pal-box" role="dialog" aria-modal="true" aria-label="Indeks kaliber / Calibre index">
+  <div class="pal-box" role="dialog" aria-modal="true" aria-label="Pencarian situs / Site search">
     <div class="pal-in">
       {ic('search')}
       <input id="palIn" type="text" role="combobox" aria-expanded="true" aria-controls="palList" aria-autocomplete="list"
-             aria-label="Cari di indeks kaliber" data-ai="Cari di indeks kaliber" data-ae="Search the calibre index"
-             placeholder="Cari bagian, komplikasi, keahlian, sertifikat&hellip;" data-pi="Cari bagian, komplikasi, keahlian, sertifikat&hellip;" data-pe="Search sections, complications, skills, certificates&hellip;"
+             aria-label="Cari di situs" data-ai="Cari di situs" data-ae="Search the site"
+             placeholder="Cari bagian, proyek, keahlian, sertifikat&hellip;" data-pi="Cari bagian, proyek, keahlian, sertifikat&hellip;" data-pe="Search sections, projects, skills, certificates&hellip;"
              autocomplete="off" spellcheck="false">
       <kbd>Esc</kbd>
     </div>
@@ -1049,15 +1046,15 @@ def jdata():
 
 def pdata():
     items = []
-    for vid, ti, te in (('home', 'Beranda', 'Home'), ('proyek', 'Proyek', 'Projects'), ('cv', 'Fiche CV', 'CV sheet')):
+    for vid, ti, te in (('home', 'Beranda', 'Home'), ('proyek', 'Proyek', 'Projects'), ('cv', 'CV', 'CV')):
         items.append(dict(k='view', id=vid, t={'id': ti, 'en': te}, sb={'id': 'tampilan', 'en': 'view'}, ic='V'))
-    secs = [('s-subdial', 'Subdial — 4 angka', 'Subdial — 4 figures'),
-            ('s-pengalaman', 'Jembatan & roda gigi — pengalaman', 'Bridges & wheels — experience'),
-            ('s-keahlian', 'Rubis — keahlian', 'Jewels — skills'),
-            ('s-komplikasi', 'Komplikasi — proyek', 'Complications — projects'),
-            ('s-sertifikat', 'Sertifikat keaslian', 'Certificates of authenticity'),
-            ('s-pelat', 'Pelat grafit — pendidikan, bahasa', 'Graphite plates — education, languages'),
-            ('s-kontak', 'Registre & remontoir — kontak', 'Register & winding — contact')]
+    secs = [('s-subdial', 'Angka kunci', 'Key figures'),
+            ('s-pengalaman', 'Pengalaman kerja', 'Work experience'),
+            ('s-keahlian', 'Keahlian', 'Skills'),
+            ('s-komplikasi', 'Proyek', 'Projects'),
+            ('s-sertifikat', 'Sertifikat', 'Certificates'),
+            ('s-pelat', 'Pendidikan & bahasa', 'Education & languages'),
+            ('s-kontak', 'Kontak', 'Contact')]
     for sid, ti, te in secs:
         items.append(dict(k='sec', id=sid, t={'id': ti, 'en': te}, sb={'id': 'bagian', 'en': 'section'}, ic='&sect;'))
     for p in PROJECTS:
@@ -1274,22 +1271,21 @@ def error_doc(code):
         '        <div class="er-cta">',
         '          <a class="btn btn-pri" href="/" data-l="id">Kembali ke beranda <span class="arr" aria-hidden="true">&rarr;</span></a>',
         '          <a class="btn btn-pri" href="/en/" data-l="en">Back to home <span class="arr" aria-hidden="true">&rarr;</span></a>',
-        '          <button class="btn" type="button" id="replay">%s%s</button>' % (ic('replay'), L('Putar ulang mesin', 'Rewind the movement')),
+        '          <button class="btn" type="button" id="replay">%s%s</button>' % (ic('replay'), L('Putar ulang animasi', 'Replay animation')),
         '        </div>',
         '      </div>',
         '      <div class="er-side">',
         '        %s' % edial_svg(),
         '        <p class="er-cap">%s</p>' % L('MESIN BERHENTI &middot; GIGI MACET', 'MOVEMENT STOPPED &middot; GEARS JAMMED'),
-        '        <p class="er-note">%s</p>' % L('Satu templat untuk 403, 404, 410, 500, 502, 503 &mdash; pilih kodenya di atas atau pakai ?code=404.', 'One template for 403, 404, 410, 500, 502, 503 &mdash; pick a code above or use ?code=404.'),
         '      </div>',
         '    </div>',
         '  </main>',
         '  <footer class="ftr">',
         '    <div class="ftr-in">',
-        '      <span><b>SHEET 00</b> &middot; %s</span>' % L('GALAT KALIBER', 'CALIBRE FAULT'),
+        '      <span><b>SHEET 00</b> &middot; %s</span>' % L('HALAMAN GALAT', 'ERROR PAGE'),
         '      <span>&copy; 2026 Muhammad Dasril Asdar</span>',
         '      <span>dasril.my.id</span>',
-        '      <span class="sp">%s</span>' % L('KALIBER FIKTIF &mdash; BAGIAN DARI KONSEP DESAIN', 'FICTIONAL CALIBRE &mdash; PART OF THE DESIGN CONCEPT'),
+        '      <span class="sp">%s</span>' % L('KALIBER FIKTIF', 'FICTIONAL CALIBRE'),
         '    </div>',
         '  </footer>',
         '</div>',
