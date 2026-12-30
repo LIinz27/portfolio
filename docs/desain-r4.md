@@ -4,7 +4,7 @@
 |---|---|
 | Versi | v1 — 2026-12-29 (WITA) |
 | Penulis | rupa (kartu `t_e1b70050`) |
-| Status | **belum live** — branch `r4` (dari `r3-3d`), sudah ada di origin (`origin/r4`), **belum merge ke `main`, belum deploy** |
+| Status | **Kandidat tidak terpilih** — Sir memilih r5-3 KALIBER (2026-12-30). Tidak pernah di-merge ke `main` dan tidak pernah di-deploy; tinggal di branch `r4` (dari `r3-3d`) sebagai arsip kandidat |
 | Dasar | brief r4 · `docs/desain-r3-plus.md` (daftar komponen) · `docs/desain-r3-sanitasi.md` (gate infra) |
 | Hasil | `docs/mockup/r4.html` · `docs/mockup/r4-error.html` · sumber `docs/mockup/r4-src/` · 19 PNG `docs/mockup/shots/r4-*.png` |
 | Library | **GSAP 3.13.0** (core, di-vendor inline, 72.435 B, *GSAP Standard License* — https://gsap.com/standard-license). Tidak ada library lain. |
