@@ -80,7 +80,7 @@ Perilaku yang diminta, bukan niat. L1 = wajib untuk rilis publik pertama. L2 = n
 | `/proyek/` | `/en/projects/` | Proyek terkurasi + filter + dialog detail (F-03, F-10) |
 | `403.html` `404.html` `410.html` `500.html` `502.html` `503.html` | (dua bahasa dalam satu file) | Halaman error (F-13) |
 
-Aset bersama: `assets/css/kaliber.css` (45.343 B), `assets/js/kaliber.js` (38.031 B), `assets/js/kaliber-err.js` (6.681 B), `assets/fonts/` (6 woff2 OFL + 4 lisensi, 93.992 B), `assets/cv/cv-dasril-2026-12.pdf`, `assets/sertifikat/` (6 PDF), `robots.txt`, `sitemap.xml`. Generator: `tools/gen.py` (6 halaman + 6 error + sitemap dari satu sumber; Python 3 stdlib). Aset dirujuk dengan hash isi `?h=<8 hex pertama sha1>`. **0 library, 0 vendor, 0 build step.**
+Aset bersama: `assets/css/kaliber.css` (45.343 B), `assets/js/kaliber.js` (38.031 B), `assets/js/kaliber-err.js` (6.681 B), `assets/fonts/` (6 woff2 OFL + 4 lisensi, 93.992 B), `assets/cv/cv-dasril-2026-12.pdf`, `assets/sertifikat/` (6 PDF), `robots.txt`, `sitemap.xml`. Generator: `tools/gen.py` (6 halaman + 6 error dari satu sumber; Python 3 stdlib); `sitemap.xml` berkas statis terpisah. Aset dirujuk dengan hash isi `?h=<8 hex pertama sha1>`. **0 library, 0 vendor, 0 build step.**
 
 **Positioning (boleh dipakai, penyuntingan akhir di kartu desain):**
 - ID: "Teknisi jaringan & infrastruktur yang juga menulis kode."

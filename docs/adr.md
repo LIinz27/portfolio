@@ -488,7 +488,7 @@ Implementasi file: `83597c0` (`t_e761c8c2`); pemasangan nginx: kartu `t_54af6583
 
 **Konsekuensi.**
 - Tema: satu palet gelap — `--bg #0A0A0C` (obsidian), `--champagne #D4BC8B`, `--ruby #B4253B` (isi saja, bukan teks), `--fg #ECEAE4`; `color-scheme: dark`; tanpa toggle, tanpa `data-theme`, tanpa `localStorage` (`spec.md` §4).
-- **ADR-12 usang**: tidak ada `assets/vendor/`, tidak ada `tools/build-vendor.sh`, tidak ada esbuild. Aset runtime = 1 CSS (`kaliber.css`) + 1 JS utama (`kaliber.js`) + 1 JS error (`kaliber-err.js`); `tools/gen.py` (Python stdlib) menulis ulang 12 HTML + `sitemap.xml`.
+- **ADR-12 usang**: tidak ada `assets/vendor/`, tidak ada `tools/build-vendor.sh`, tidak ada esbuild. Aset runtime = 1 CSS (`kaliber.css`) + 1 JS utama (`kaliber.js`) + 1 JS error (`kaliber-err.js`); `tools/gen.py` (Python stdlib) menulis ulang 12 HTML (`sitemap.xml` berkas statis terpisah).
 - Font: 6 woff2 OFL di `assets/fonts/` (Bodoni Moda 400/600, Bodoni Moda SC, JetBrains Mono, Geist 400/500) + 4 lisensi `OFL-*.txt` = 93.992 B; `@font-face` 6, `font-display: swap`.
 - Halaman error: 6 kode + nginx `error_page` tetap (ADR-13 berlaku); templat baru **CALIBRE NOT FOUND** (dial berhenti, chip 6 kode + `?code=`, tombol Putar ulang mesin), `noindex`.
 - Interaksi: **21** baris di `desain-r5-3.md` §5; otomatis penuh hanya di `pointer:fine` (loupe) dan rail gear ≥1280 px; RM mematikan semua gerak.

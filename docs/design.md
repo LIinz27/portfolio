@@ -104,7 +104,7 @@ Semua kontrol `<button>`/`<a href>` asli; `:focus-visible` 2 px champagne (offse
 
 ## 4. Yang dibangun (`5a8eec0` + `1145196`)
 
-Sumber kebenaran: `tools/gen.py` (menulis ulang 6 halaman + 6 error + `sitemap.xml`) + `assets/css/kaliber.css` + `assets/js/kaliber.js` + `assets/js/kaliber-err.js` + `assets/fonts/`. **Jangan sunting HTML hasil generate.**
+Sumber kebenaran: `tools/gen.py` (menulis ulang 6 halaman + 6 error; `sitemap.xml` berkas statis terpisah) + `assets/css/kaliber.css` + `assets/js/kaliber.js` + `assets/js/kaliber-err.js` + `assets/fonts/`. **Jangan sunting HTML hasil generate.**
 
 | Berkas | mentah | `gzip -9` |
 |---|---|---|
