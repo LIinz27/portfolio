@@ -1,0 +1,297 @@
+[
+ {
+  "url": "http://127.0.0.1:8138/docs/mockup/r5-3.html",
+  "out": "/tmp/t-e.png",
+  "w": 1280,
+  "h": 800,
+  "wait": 3600,
+  "actions": [
+   {
+    "type": "eval",
+    "key": "_p",
+    "expr": "document.querySelector('.nav a[data-view=\"proyek\"]').click()"
+   },
+   {
+    "type": "wait",
+    "ms": 900
+   },
+   {
+    "type": "eval",
+    "key": "v1",
+    "expr": "({homeHidden:document.querySelector('#v-home').hidden,proyekHidden:document.querySelector('#v-proyek').hidden,hash:location.hash,h1:document.querySelector('#v-proyek .h1').innerText.replace(/\\n/g,' '),rows:document.querySelectorAll('#v-proyek .prow').length,title:document.title,cur:document.querySelector('.nav a[aria-current]').dataset.view,sw:document.documentElement.scrollWidth,cw:document.documentElement.clientWidth})"
+   },
+   {
+    "type": "eval",
+    "key": "_f",
+    "expr": "document.querySelector('#v-proyek .fchip[data-cat=\"python\"]').click()"
+   },
+   {
+    "type": "wait",
+    "ms": 300
+   },
+   {
+    "type": "eval",
+    "key": "v2",
+    "expr": "({vis:[...document.querySelectorAll('#v-proyek .prow')].filter(e=>!e.hidden).length,status:document.querySelector('#v-proyek .flt-status').textContent,homeVis:[...document.querySelectorAll('#v-home .pcard')].filter(e=>!e.hidden).length})"
+   },
+   {
+    "type": "eval",
+    "key": "_o",
+    "expr": "document.querySelector('#v-proyek .prow:not([hidden]) .sp-t').click()"
+   },
+   {
+    "type": "wait",
+    "ms": 600
+   },
+   {
+    "type": "eval",
+    "key": "v3",
+    "expr": "({open:!document.querySelector('#ovl').hidden,title:document.querySelector('#dlg-t').textContent,k:document.querySelector('.d-k').textContent,hash:location.hash,repo:document.querySelector('.d-cta a').href})"
+   },
+   {
+    "type": "key",
+    "key": "Escape",
+    "wait": 400
+   },
+   {
+    "type": "eval",
+    "key": "_c",
+    "expr": "document.querySelector('.nav a[data-view=\"cv\"]').click()"
+   },
+   {
+    "type": "wait",
+    "ms": 900
+   },
+   {
+    "type": "eval",
+    "key": "v4",
+    "expr": "({cvHidden:document.querySelector('#v-cv').hidden,h1:document.querySelector('#v-cv .h1').innerText.replace(/\\n/g,' '),pdf:document.querySelectorAll('#v-cv a[href*=\"assets/sertifikat\"]').length,spec:[...document.querySelectorAll('.cvspec dd')].slice(0,4).map(e=>e.textContent.trim()),hasPrima:document.querySelector('#v-cv').innerText.includes('Prima Karya'),hasMTCNA:document.querySelector('#v-cv').innerText.includes('2602NA6309'),sw:document.documentElement.scrollWidth,cw:document.documentElement.clientWidth,title:document.title})"
+   },
+   {
+    "type": "eval",
+    "key": "_en",
+    "expr": "document.querySelector('.langbtn[data-lang=\"en\"]').click()"
+   },
+   {
+    "type": "wait",
+    "ms": 900
+   },
+   {
+    "type": "eval",
+    "key": "v5",
+    "expr": "({lang:document.documentElement.lang,h1:document.querySelector('#v-cv .h1').innerText.replace(/\\n/g,' '),title:document.title,hddt:document.querySelector('.cvb h2').textContent})"
+   },
+   {
+    "type": "eval",
+    "key": "_h",
+    "expr": "document.querySelector('.nav a[data-view=\"home\"]').click()"
+   },
+   {
+    "type": "wait",
+    "ms": 900
+   },
+   {
+    "type": "eval",
+    "key": "v6",
+    "expr": "({h1:document.querySelector('#v-home .h1').innerText.replace(/\\n/g,' '),lead:document.querySelector('#v-home .lead').textContent.slice(0,60),title:document.title,status:document.querySelector('#skillStat').textContent,flt:document.querySelector('#v-home .flt-status').textContent})"
+   }
+  ]
+ },
+ {
+  "url": "http://127.0.0.1:8138/docs/mockup/r5-3.html",
+  "out": "/tmp/t-f.png",
+  "w": 1280,
+  "h": 800,
+  "wait": 3600,
+  "actions": [
+   {
+    "type": "eval",
+    "key": "_s",
+    "expr": "document.querySelector('#s-komplikasi').scrollIntoView({block:'center',behavior:'instant'})"
+   },
+   {
+    "type": "wait",
+    "ms": 700
+   },
+   {
+    "type": "hoverSel",
+    "sel": ".pcard[data-slug=\"kedaiin\"]",
+    "fx": 0.4,
+    "fy": 0.5,
+    "wait": 700
+   },
+   {
+    "type": "eval",
+    "key": "lp1",
+    "expr": "({on:document.querySelector('#loupe').classList.contains('on'),txt:document.querySelector('#loupe').innerText.replace(/\\n/g,' | '),tr:document.querySelector('#loupe').style.transform})"
+   },
+   {
+    "type": "hoverSel",
+    "sel": "#s-keahlian .h2",
+    "wait": 500
+   },
+   {
+    "type": "eval",
+    "key": "lp2",
+    "expr": "({on:document.querySelector('#loupe').classList.contains('on')})"
+   }
+  ]
+ },
+ {
+  "url": "http://127.0.0.1:8138/docs/mockup/r5-3-error.html",
+  "out": "/tmp/t-g.png",
+  "w": 1280,
+  "h": 800,
+  "wait": 2800,
+  "actions": [
+   {
+    "type": "eval",
+    "key": "e1",
+    "expr": "({code:document.querySelector('#erCode').textContent,t:document.querySelector('#erT').textContent,state:document.querySelector('#erState').textContent,apt:document.querySelector('#eApt').textContent,sec:document.querySelector('#eSec').getAttribute('transform'),jam:document.querySelector('#eJam').getAttribute('opacity'),title:document.title,caseStroke:getComputedStyle(document.querySelector('#eDial .case')).stroke})"
+   },
+   {
+    "type": "eval",
+    "key": "_5",
+    "expr": "document.querySelector('.ecode[data-code=\"500\"]').click()"
+   },
+   {
+    "type": "wait",
+    "ms": 500
+   },
+   {
+    "type": "eval",
+    "key": "e2",
+    "expr": "({code:document.querySelector('#erCode').textContent,t:document.querySelector('#erT').textContent,state:document.querySelector('#erState').textContent,apt:document.querySelector('#eApt').textContent,sec:document.querySelector('#eSec').getAttribute('transform'),hash:location.search,pressed:document.querySelector('.ecode[aria-pressed=\"true\"]').dataset.code})"
+   },
+   {
+    "type": "eval",
+    "key": "_rp",
+    "expr": "document.querySelector('#replay').click()"
+   },
+   {
+    "type": "wait",
+    "ms": 450
+   },
+   {
+    "type": "eval",
+    "key": "e3",
+    "expr": "({state:document.querySelector('#erState').textContent,crown:document.querySelector('#eCrown').getAttribute('transform'),jam:document.querySelector('#eJam').getAttribute('opacity'),esc:document.querySelector('#eEsc').getAttribute('transform')})"
+   },
+   {
+    "type": "wait",
+    "ms": 1100
+   },
+   {
+    "type": "eval",
+    "key": "e4",
+    "expr": "({state:document.querySelector('#erState').textContent,jam:document.querySelector('#eJam').getAttribute('opacity'),esc:document.querySelector('#eEsc').getAttribute('transform'),sec:document.querySelector('#eSec').getAttribute('transform'),shake:document.querySelector('#eShake').getAttribute('transform')})"
+   },
+   {
+    "type": "eval",
+    "key": "_en",
+    "expr": "document.querySelector('.langbtn[data-lang=\"en\"]').click()"
+   },
+   {
+    "type": "wait",
+    "ms": 300
+   },
+   {
+    "type": "eval",
+    "key": "e5",
+    "expr": "({lang:document.documentElement.lang,t:document.querySelector('#erT').textContent,p:document.querySelector('#erP').textContent.slice(0,50),state:document.querySelector('#erState').textContent,title:document.title})"
+   },
+   {
+    "type": "eval",
+    "key": "_p",
+    "expr": "document.querySelector('.ecode[data-code=\"403\"]').click()"
+   },
+   {
+    "type": "wait",
+    "ms": 300
+   },
+   {
+    "type": "eval",
+    "key": "e6",
+    "expr": "({t:document.querySelector('#erT').textContent,beat:document.querySelector('#erState').textContent,sec:document.querySelector('#eSec').getAttribute('transform')})"
+   }
+  ]
+ },
+ {
+  "url": "http://127.0.0.1:8138/docs/mockup/r5-3-error.html?code=503",
+  "out": "/tmp/t-g2.png",
+  "w": 1280,
+  "h": 800,
+  "wait": 2600,
+  "actions": [
+   {
+    "type": "eval",
+    "key": "q1",
+    "expr": "({code:document.querySelector('#erCode').textContent,t:document.querySelector('#erT').textContent,state:document.querySelector('#erState').textContent,pressed:document.querySelector('.ecode[aria-pressed=\"true\"]').dataset.code})"
+   }
+  ]
+ },
+ {
+  "url": "http://127.0.0.1:8138/docs/mockup/r5-3.html",
+  "out": "/tmp/t-h.png",
+  "w": 1280,
+  "h": 800,
+  "wait": 2600,
+  "media": [
+   {
+    "name": "prefers-reduced-motion",
+    "value": "reduce"
+   }
+  ],
+  "actions": [
+   {
+    "type": "eval",
+    "key": "r1",
+    "expr": "({rvHidden:[...document.querySelectorAll('#v-home .rv')].filter(e=>getComputedStyle(e).opacity==='0').length,rvAll:document.querySelectorAll('#v-home .rv').length,wi:getComputedStyle(document.querySelector('.split .wi')).transform,veil:getComputedStyle(document.querySelector('#veil')).display,loupe:getComputedStyle(document.querySelector('#loupe')).display,rail:getComputedStyle(document.querySelector('.rail')).display,clk:document.querySelector('#clk').textContent,sec:document.querySelector('#hSec').getAttribute('transform'),mvA:document.querySelector('#mvA').getAttribute('transform'),xpOn:document.querySelectorAll('.xp.is-on').length,gauge:getComputedStyle(document.querySelector('.sub .g-ar')).strokeDashoffset})"
+   },
+   {
+    "type": "scroll",
+    "y": 1500,
+    "wait": 500
+   },
+   {
+    "type": "eval",
+    "key": "r2",
+    "expr": "({res:document.querySelector('#resBig').textContent,sec:document.querySelector('#hSec').getAttribute('transform'),clk:document.querySelector('#clk').textContent,crown:document.querySelector('#crownBtn').style.getPropertyValue('--cr')})"
+   }
+  ]
+ },
+ {
+  "url": "http://127.0.0.1:8138/docs/mockup/r5-3.html",
+  "out": "/tmp/t-i.png",
+  "w": 390,
+  "h": 844,
+  "wait": 3600,
+  "mobile": true,
+  "actions": [
+   {
+    "type": "eval",
+    "key": "m1",
+    "expr": "({sw:document.documentElement.scrollWidth,cw:document.documentElement.clientWidth,hdr:document.querySelector('.hdr').offsetHeight,dialW:Math.round(document.querySelector('#dial').getBoundingClientRect().width),h1fs:getComputedStyle(document.querySelector('#v-home .h1')).fontSize,h1w:Math.round(document.querySelector('#v-home .h1').getBoundingClientRect().width)})"
+   },
+   {
+    "type": "eval",
+    "key": "m2",
+    "expr": "(()=>{const out=[];document.querySelectorAll('button,a[href],input').forEach(el=>{if(el.closest('[hidden]'))return;const r=el.getBoundingClientRect();if(r.width===0&&r.height===0)return;if(r.height<43.5||r.width<43.5)out.push({tag:el.tagName,cls:(el.className||'').toString().slice(0,18),w:Math.round(r.width),h:Math.round(r.height)});});return out;})()"
+   },
+   {
+    "type": "eval",
+    "key": "_s",
+    "expr": "document.querySelector('#s-komplikasi').scrollIntoView({block:'start',behavior:'instant'})"
+   },
+   {
+    "type": "wait",
+    "ms": 700
+   },
+   {
+    "type": "eval",
+    "key": "m3",
+    "expr": "({sw:document.documentElement.scrollWidth,cw:document.documentElement.clientWidth,cardW:Math.round(document.querySelector('.pcard').getBoundingClientRect().width),cards:[...document.querySelectorAll('.pcard')].filter(e=>!e.hidden).length})"
+   }
+  ]
+ }
+]
