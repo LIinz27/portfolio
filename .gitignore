@@ -1,8 +1,6 @@
 # Dependencies
 node_modules/
 vendor/
-!assets/vendor/
-!assets/vendor/**
 
 # Build output
 dist/

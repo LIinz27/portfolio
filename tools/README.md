@@ -1,7 +1,7 @@
-# tools/ — generator halaman + build library vendor
+# tools/ — generator halaman + deploy
 
 Runtime situs tetap statis: yang disajikan adalah HTML, CSS, JS, dan aset di repo apa adanya.
-Dua skrip di sini hanya untuk mengubah isi/aset.
+Dua skrip di sini hanya untuk mengubah isi atau mengirim ke web server.
 
 ## gen.py — generator halaman
 
@@ -18,18 +18,22 @@ Menulis ulang 12 file dari satu sumber:
 | `cv/index.html`, `en/cv/index.html` | halaman CV ID / EN |
 | `403.html` `404.html` `410.html` `500.html` `502.html` `503.html` | halaman error (dua bahasa dalam satu file, `noindex`) |
 
-Isi halaman (`BODY`, konten dari r2-3+) dan templat ada di dalam `gen.py` (`UI`, `header`,
-`overlay`, `ERR`, `ERR_UI`). Ubah teks di sana lalu jalankan ulang — jangan sunting HTML hasil generate.
+Tiap halaman utama memuat ketiga view (Beranda/Proyek/CV) dan dua bahasa dalam satu dokumen —
+view/bahasa aktif ditentukan server lewat `<html lang data-view>` + atribut `hidden` — sehingga
+tukar view/bahasa dengan JS tidak perlu reload, sementara tanpa JS tetap terbaca halaman yang benar.
+Isi halaman (`STATS`, `SKILLS`, `PROJECTS`, `CERTS`, `JOBS`, `CV_PROJ`, `ERR_CODES`) dan templat
+(`header_html`, `sections_html`, `proyek_view`, `cv_view`, `error_doc`, …) ada di dalam `gen.py`.
+Ubah teks di sana lalu jalankan ulang — jangan sunting HTML hasil generate.
 
-## build-vendor.sh — library di `assets/vendor/`
+Aset statis yang dirujuk (bukan hasil generate): `assets/css/kaliber.css`, `assets/js/kaliber.js`,
+`assets/js/kaliber-err.js`, `assets/fonts/*` — semua URL aset diberi `?h=<sha1-8>` isi berkas.
+
+## deploy.sh — kirim ke web server
 
 ```bash
-bash tools/build-vendor.sh   # butuh Node + npm; hanya saat membangun ulang
+export DEPLOY_HOST=<alias Host di ~/.ssh/config>   # nilai: catatan operasional di vault (privat)
+bash tools/deploy.sh
 ```
 
-| Berkas | Sumber | Lisensi |
-|---|---|---|
-| `gsap.min.js`, `ScrollTrigger.min.js`, `SplitText.min.js` | gsap@3.15.1 (dist resmi) | Standard "no charge" — `assets/vendor/LICENSE-gsap.txt` |
-
-Shader medan cair (`assets/js/fl.js`) ditulis sendiri di repo (bukan library), ~4 KB.
-Font lokal di `assets/fonts/` (OFL): Space Grotesk (variable 300–700) + IBM Plex Mono 500.
+rsync ke `/srv/portofolio` dengan exclude `/.git /docs /tools` + pagar yang gagal kalau ada yang
+terlewat ter-deploy. `tools/` dan `docs/` tidak pernah ikut ter-deploy.

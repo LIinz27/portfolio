@@ -14,8 +14,8 @@ if [ -z "$HOST" ]; then
 fi
 
 # Tidak boleh publik: .git, docs/ (audit, mockup, screenshot), tools/ (gen.py,
-# build-vendor.sh), README.md/.gitignore, plus sisa build/cache. Pola diawali "/"
-# supaya hanya kena di root repo (tanpa itu `vendor` ikut membuang assets/vendor/).
+# deploy.sh), README.md/.gitignore, plus sisa build/cache. Pola diawali "/"
+# supaya hanya kena di root repo.
 # --delete-excluded: yang ter-exclude juga dihapus dari VM app, jadi sisa deploy lama
 # (mis. tools/) ikut bersih — --delete biasa tidak menyentuh file ter-exclude.
 EXCLUDES=(
@@ -34,6 +34,6 @@ rsync -a --delete --delete-excluded --itemize-changes "${EXCLUDES[@]}" \
   ./ "$HOST":/srv/portofolio/
 
 # Pagar: gagal kalau ada yang terlewat ter-deploy.
-ssh "$HOST" 'for p in tools docs .git tools/gen.py tools/build-vendor.sh; do
+ssh "$HOST" 'for p in tools docs .git tools/gen.py; do
   if [ -e "/srv/portofolio/$p" ]; then echo "GAGAL: /srv/portofolio/$p masih ada" >&2; exit 1; fi
 done; echo "OK: /srv/portofolio bersih dari tools/ dan docs/"'
